@@ -1,0 +1,79 @@
+{
+  "id": "shopify",
+  "name": "OA-Shopify",
+  "version": "1.0.8",
+  "description": "A cohesive Shopify AI dashboard. Connect a store with provider-specific Shopify app credentials; the plugin fetches products, orders, customers, inventory, and profile data through real Shopify Admin API tools, then caches normalized dashboard state in output/shopify/state/shopify.json. The account view shows store KPIs, the catalog, and analysis questions; the canvas composes a store dashboard on request.",
+  "home": {
+    "menu": ["settings", "reset", "docs"],
+    "banner": {
+      "images": ["assets/banner-shopify.svg"],
+      "fit": "cover"
+    }
+  },
+  "icon": "shopify",
+  "templateProfile": "system",
+  "default": true,
+  "publishTool": "",
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.status-chip",
+    "display.empty-state",
+    "composite.result-card",
+    "atomic.button"
+  ],
+  "references": [],
+  "appContract": {
+    "version": "2",
+    "role": "major_app",
+    "intent": "Operate the Shopify manager through provider-specific Shopify store credentials, local cached store state, products feature, and output/shopify dashboard canvas.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": [
+        "setup",
+        "credentials",
+        "input",
+        "apps",
+        "dashboard",
+        "reports",
+        "artifact"
+      ]
+    },
+    "sockets": [
+      {
+        "id": "shopify-store-credentials",
+        "label": "Shopify Store Credentials",
+        "capability": "shopify:admin-api",
+        "status": "available",
+        "required": true,
+        "provider": "shopify",
+        "description": "The plugin uses saved Shopify store credentials for real Admin API reads and confirmation-gated writes. This is not a Product Suite handle."
+      },
+      {
+        "id": "shopify-local-snapshot",
+        "label": "Shopify Local Snapshot",
+        "capability": "shopify:workspace-state",
+        "status": "available",
+        "required": true,
+        "description": "Fetched provider data and derived recommendations stay in output/shopify cached state."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "shopify-dashboard-canvas",
+        "label": "Shopify Dashboard Canvas",
+        "capability": "dashboard:compose",
+        "status": "available",
+        "actions": [
+          "shopify.compose_dashboard",
+          "shopify.compose_resolve"
+        ],
+        "description": "OA-Shopify composes its own store dashboard and action matrix from cached Shopify data."
+      }
+    ]
+  }
+}

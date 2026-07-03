@@ -1,0 +1,28 @@
+{
+  "title": "OA-Shopify",
+  "description": "Connect Shopify store credentials, cache products, orders, customers, inventory, and campaigns into output/shopify data, then turn that state into operational dashboards.",
+  "banner": {
+    "images": ["assets/banner-shopify.svg"],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "tools": [
+    {
+      "label": "Connect Shopify",
+      "description": "Use provider-specific Shopify store credentials and the connection-status tools."
+    },
+    {
+      "label": "Sync store snapshot",
+      "description": "Fetch provider data through the Shopify Admin API and cache it in local analysis state."
+    },
+    {
+      "label": "Compose dashboard",
+      "description": "Create revenue, product, campaign, customer, and action-matrix dashboards from the cached snapshot."
+    }
+  ],
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for Shopify connection, sync, product, or dashboard issues."
+  }
+}

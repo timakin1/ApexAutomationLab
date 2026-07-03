@@ -1,0 +1,28 @@
+{
+  "title": "Meta Ads",
+  "description": "Connect a Meta ad account, cache provider data for campaigns, audiences, ads, and analytics, then compose performance dashboards from output/meta-ads state.",
+  "banner": {
+    "images": ["assets/banner-meta-ads.svg"],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "tools": [
+    {
+      "label": "Connect account",
+      "description": "Use Meta Marketing API token setup to connect or review provider ad account status."
+    },
+    {
+      "label": "Campaigns",
+      "description": "List and inspect cached campaign performance, spend, ROAS, CPA, and status."
+    },
+    {
+      "label": "Compose dashboard",
+      "description": "Build a Meta Ads campaign dashboard on this plugin's canvas from cached provider data."
+    }
+  ],
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for Meta Ads connection, campaign, or dashboard issues."
+  }
+}

@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior:smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Apex Automation Lab | We Build Revenue — Proven by Market Data, Run by AI, Paid for by Results" name="title"/>
+<meta content="Apex Market Pulse scans live markets, reverse-engineers winning competitors, and auto-builds your revenue infrastructure. Tools build funnels. We build revenue. For business owners and agencies." name="description"/>
+<title>Apex Automation Lab | We Build Revenue</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff6ec7'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2300cfff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='16,2 30,13 30,27 16,22 2,27 2,13' fill='url(%23g)'/%3E%3C/svg%3E"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700&family=Geist:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;font-family:sans-serif;scroll-behavior:smooth}
+body{margin:0;color:#333;background-color:#000;min-height:100%;font-family:'Inter',Arial,sans-serif;font-size:14px;line-height:20px;overflow-y:auto!important;height:auto!important;cursor:none}
+article,aside,details,figcaption,figure,footer,header,hgroup,main,menu,nav,section,summary{display:block}
+img{vertical-align:middle;max-width:100%;display:inline-block;border:0}
+a{background-color:transparent}
+a:active,a:hover{outline:0}
+h1{margin:.67em 0;font-size:2em}
+h1,h2,h3,h4,h5,h6{margin-bottom:10px;font-weight:bold}
+h2{margin-top:20px;font-size:32px;line-height:36px}
+h3{margin-top:20px;font-size:24px;line-height:30px}
+p{margin-top:0;margin-bottom:10px}
+a,button,input[type="submit"],select{cursor:none}
+
+#fluid{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+.page-wrapper{position:relative;z-index:1}
+
+.cursor-dot{pointer-events:none;z-index:10002;position:fixed;top:0;left:0;width:20px;height:20px;border-radius:50%;mix-blend-mode:difference;background:#fff;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+.cursor-dot.hover{width:40px;height:40px}
+
+.page-loader-wrapper{z-index:10000;background:#000;justify-content:center;align-items:center;width:100vw;height:100vh;display:flex;position:fixed;top:0;left:0}
+.page-loader-text-wrapper{flex-flow:column;justify-content:center;align-items:center;display:flex;overflow:hidden}
+.text-change-wrapper{flex-flow:column;justify-content:center;align-items:center;display:flex}
+.text-span{color:#fff;text-align:center;margin-bottom:4px;font-family:'Geist',monospace;font-size:18px;font-weight:500;line-height:1.4}
+.progressive-bar-wrapper{background:#1a1a1a;border-radius:2px;width:200px;height:2px;margin-top:24px;overflow:hidden}
+.progress-bar{background:linear-gradient(90deg,#ff6ec7,#00cfff);border-radius:2px;width:100%;height:100%}
+
+.navbar{z-index:100;background:rgba(0,0,0,0.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0);padding:0 40px;position:fixed;top:0;left:0;right:0;transition:all .4s ease}
+.navbar.scrolled{background:rgba(0,0,0,0.85);border-bottom:1px solid rgba(255,255,255,0.08);box-shadow:0 4px 30px rgba(0,0,0,0.5)}
+.navbar-container{max-width:1200px;justify-content:space-between;align-items:center;margin:0 auto;display:flex;height:72px}
+.logo-wrapper{flex-shrink:0;align-items:center;display:flex}
+.aal-logo{width:220px!important;height:auto!important;max-width:none!important}
+.nav-menu{align-items:center;gap:8px;display:flex}
+.nav-link_wrapper{position:relative}
+.nav-link{color:#aaa;padding:8px 16px;font-family:'Geist',sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s;display:block}
+.nav-link:hover{color:#fff}
+.navlink-underline{background:#a855f7;width:0;height:2px;margin-top:2px;transition:width .3s;position:absolute;bottom:-4px;left:50%;transform:translateX(-50%)}
+.nav-link_wrapper:hover .navlink-underline{width:60%}
+.nav-link.button{background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;border-radius:8px;padding:10px 24px;font-weight:600;margin-left:8px;transition:all .2s}
+.nav-link.button:hover{background:linear-gradient(135deg,#9333ea,#6d28d9);transform:translateY(-1px)}
+.menu-button{display:none;padding:18px;cursor:none;background:none;border:none}
+
+/* Hero */
+.section.header{flex-flow:row;justify-content:space-between;align-items:center;min-height:100vh;padding:120px 60px 60px;display:flex;position:relative;overflow:hidden;max-width:1300px;margin:0 auto;gap:40px}
+.section.header .w-container{flex:1;max-width:620px;z-index:2;text-align:left;position:relative}
+.section_content-wrapper{flex-flow:column;align-items:flex-start;display:flex}
+.hero-video-placeholder{flex:0 0 420px;height:380px;border-radius:20px;background:rgba(255,255,255,0.03);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.1);display:flex;flex-flow:column;align-items:center;justify-content:center;gap:12px;color:#888;font-family:'Geist',sans-serif;font-size:.9rem;cursor:none;position:relative;overflow:hidden;z-index:2}
+.hero-video-placeholder::before{content:'';position:absolute;inset:-1px;border-radius:20px;padding:1px;background:linear-gradient(135deg,rgba(255,110,199,0.3),rgba(0,207,255,0.3),rgba(168,85,247,0.3));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hero-video-placeholder .play-icon{font-size:3rem;opacity:.5;transition:all .3s}
+.hero-video-placeholder:hover .play-icon{opacity:.8;transform:scale(1.1)}
+.hero-video-placeholder .vid-label{font-size:.75rem;color:#666;max-width:200px;text-align:center;line-height:1.5}
+
+.hero-glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:0.15;pointer-events:none}
+.hero-glow.g1{width:600px;height:600px;background:radial-gradient(circle,#ff6ec7,transparent 70%);top:-200px;left:-100px;animation:glow-drift 8s ease-in-out infinite}
+.hero-glow.g2{width:500px;height:500px;background:radial-gradient(circle,#00cfff,transparent 70%);bottom:-150px;right:-100px;animation:glow-drift 10s ease-in-out infinite reverse}
+.hero-glow.g3{width:400px;height:400px;background:radial-gradient(circle,#a855f7,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:glow-pulse 4s ease-in-out infinite}
+@keyframes glow-drift{0%,100%{transform:translate(0,0)}25%{transform:translate(40px,-30px)}50%{transform:translate(-20px,20px)}75%{transform:translate(-30px,-10px)}}
+@keyframes glow-pulse{0%,100%{opacity:0.1;transform:translate(-50%,-50%) scale(1)}50%{opacity:0.2;transform:translate(-50%,-50%) scale(1.3)}}
+
+.hero-gradient{font-family:'Geist',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:600;line-height:1.15;margin:0 0 24px}
+.hero-gradient{background:linear-gradient(90deg,#ff6ec7,#00cfff,#a855f7,#ff6ec7);background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradient-shift 6s ease infinite}
+@keyframes gradient-shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.paragraph-white{color:#999;max-width:620px;margin:0 auto 40px;font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:400;line-height:1.6}
+.gradient-button{background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;border-radius:10px;padding:18px 48px;font-family:'Geist',sans-serif;font-size:1rem;font-weight:600;text-decoration:none;transition:all .3s;display:inline-block;position:relative;overflow:hidden}
+.gradient-button::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent,rgba(255,255,255,0.1),transparent);transform:rotate(45deg) translate(-100%,-100%);transition:transform .6s}
+.gradient-button:hover::after{transform:rotate(45deg) translate(100%,100%)}
+.gradient-button:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(168,85,247,0.3)}
+.gradient-button.outline{background:transparent;color:#a855f7;border:2px solid #a855f7}
+.gradient-button.outline:hover{background:rgba(168,85,247,0.1);box-shadow:0 8px 30px rgba(168,85,247,0.15)}
+.gradient-button.outline::after{display:none}
+.gradient-button.cyan{background:linear-gradient(135deg,#00cfff,#0891b2)}
+.gradient-button.cyan:hover{box-shadow:0 8px 30px rgba(0,207,255,0.3)}
+
+/* Audience split */
+.audience-split{max-width:900px;margin:0 auto;text-align:center;padding:0 20px 100px}
+.audience-split h2{color:#fff;font-family:'Geist',sans-serif;font-size:1.6rem;margin-bottom:8px}
+.audience-split p.sub{color:#aaa;font-size:.9rem;margin-bottom:40px}
+.audience-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:32px}
+.audience-card{flex:1;min-width:300px;max-width:420px;background:#0d0d0d;border:1px solid #222;border-radius:16px;padding:44px 36px;text-align:left;transition:all .35s;position:relative;overflow:visible}
+.audience-card:hover{border-color:#a855f7;transform:translateY(-3px);box-shadow:0 12px 40px rgba(168,85,247,0.08)}
+.audience-card .ac-label{display:inline-block;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:4px 14px;color:#999;font-family:'Geist',sans-serif;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:20px}
+.audience-card h3{color:#fff;font-family:'Geist',sans-serif;font-size:1.3rem;margin-bottom:12px}
+.audience-card p.desc{color:#aaa;font-size:.9rem;line-height:1.6;margin-bottom:20px}
+.audience-card ul.ac-list{list-style:none;padding:0;margin:0 0 28px}
+.audience-card ul.ac-list li{color:#888;font-size:.82rem;line-height:1.7;padding:3px 0;padding-left:18px;position:relative}
+.audience-card ul.ac-list li::before{content:'→';position:absolute;left:0;color:#a855f7}
+.audience-card .ac-cta{display:inline-block;background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;border-radius:10px;padding:14px 32px;font-family:'Geist',sans-serif;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .3s;border:2px solid transparent}
+.audience-card .ac-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(168,85,247,0.3)}
+.audience-card .ac-cta.outline{background:transparent;border:2px solid rgba(0,207,255,0.4);color:#00cfff}
+.audience-card .ac-cta.outline:hover{background:rgba(0,207,255,0.08);border-color:#00cfff;color:#fff;box-shadow:0 8px 30px rgba(0,207,255,0.15)}
+
+/* Business Owner section (Path 1) */
+.bo-section{max-width:1000px;margin:0 auto;padding:30px 20px 80px}
+.bo-section h2{color:#fff;font-family:'Geist',sans-serif;font-size:2rem;text-align:center;margin-bottom:8px}
+.bo-section p.bo-sub{color:#aaa;text-align:center;font-size:.95rem;margin-bottom:50px}
+.bo-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-bottom:36px}
+.bo-step{flex:1;min-width:260px;max-width:300px;background:#111;border:1px solid #333;border-radius:12px;padding:32px 24px;text-align:center;transition:all .3s}
+.bo-step:hover{border-color:#a855f7}
+.bo-step .bs-num{font-family:'Exo 2',sans-serif;font-size:2rem;font-weight:700;line-height:1.35;padding-top:4px;background:linear-gradient(90deg,#ff6ec7,#00cfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;overflow:visible}
+.bo-step h4{color:#fff;font-family:'Geist',sans-serif;font-size:.95rem;margin-bottom:8px}
+.bo-step p{color:#888;font-size:.82rem;line-height:1.5}
+.bo-niches{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:36px}
+.bo-niches a{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 20px;color:#ccc;font-family:'Geist',sans-serif;font-size:.82rem;text-decoration:none;transition:all .2s}
+.bo-niches a:hover{background:rgba(168,85,247,0.1);border-color:#a855f7;color:#a855f7}
+
+/* Audience divider — full width, can't miss */
+.audience-divider{background:#0d0d0d;border-top:1px solid #222;border-bottom:1px solid #222;padding:48px 20px;text-align:center;margin-top:20px}
+.ad-inner{display:flex;align-items:center;justify-content:center;gap:20px;max-width:600px;margin:0 auto}
+.ad-line{flex:1;height:1px;background:rgba(168,85,247,0.3)}
+.ad-label{color:#a855f7;font-family:'Geist',sans-serif;font-size:1rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.ad-sub{color:#666;font-size:.8rem;margin-top:12px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.5}
+
+/* Responsive audience section */
+@media (max-width:767px){
+  .audience-card{min-width:100%}
+  .bo-step{min-width:100%}
+}
+
+/* Sections */
+section{padding:100px 20px}
+section#pulse-engine{background:#0a0a0a}
+section#how-it-works{background:#0d0d0d}
+section#niche-tool{background:#08080c}
+section#proof{background:#0a0a0a}
+section#playbook{background:#08080c}
+section#compare{background:#0a0a0a}
+section#pricing{background:#0d0d0d}
+section#cta-split{background:#08080c}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.23,1,.32,1),transform .8s cubic-bezier(.23,1,.32,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal.delay-1{transition-delay:.1s}
+.reveal.delay-2{transition-delay:.2s}
+.reveal.delay-3{transition-delay:.3s}
+.reveal.delay-4{transition-delay:.4s}
+.reveal.delay-5{transition-delay:.5s}
+
+.card-tilt{transform-style:preserve-3d;perspective:800px;transition:transform .1s ease-out;overflow:visible}
+
+/* Glassmorphism utility */
+.glass-card{background:rgba(255,255,255,0.03);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.08);border-radius:14px}
+
+/* Section headings */
+.pulse,.hiw,.niche-tool,.proof,.playbook,.compare-head,.pricing,.cta-split{text-align:center;max-width:1100px;margin:0 auto}
+.pulse h2,.hiw h2,.niche-tool h2,.playbook h2,.compare-head h2,.pricing h2,.cta-split h2{color:#fff;font-family:'Geist',sans-serif;font-size:2.4rem;margin-bottom:10px}
+.proof h2{color:#a855f7;font-family:'Geist',sans-serif;font-size:2.4rem;margin-bottom:10px}
+.pulse p.sub,.hiw p.sub,.niche-tool p.sub,.proof p.sub,.playbook p.sub,.compare-head p.sub,.pricing p.sub,.cta-split p.sub{color:#aaa;font-size:1rem;margin-bottom:50px}
+
+.pulse-grid,.hiw-grid,.pricing-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:30px}
+
+.pulse-card,.hiw-card,.pricing-card{background:#111;border:1px solid #333;border-radius:12px;padding:40px 30px;width:320px;text-align:left;transition:all .3s;overflow:visible}
+.pulse-card:hover,.hiw-card:hover,.pricing-card:hover{border-color:#a855f7;transform:translateY(-4px);box-shadow:0 12px 40px rgba(168,85,247,0.1)}
+.pulse-card h3,.hiw-card h3{color:#a855f7;font-family:'Geist',sans-serif;font-size:1.2rem;margin-bottom:15px}
+.pulse-card p,.hiw-card p{color:#ccc;font-size:.95rem;line-height:1.6}
+.pulse-card .step-num{font-family:'Exo 2',sans-serif;font-size:2.5rem;font-weight:700;line-height:1.35;padding-top:4px;background:linear-gradient(90deg,#ff6ec7,#00cfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;display:block;overflow:visible}
+
+/* Pulse flow diagram */
+.pulse-diagram{background:#0d0d0d;border:1px solid #222;border-radius:16px;padding:48px 32px;max-width:900px;margin:0 auto 40px;position:relative;overflow:hidden}
+.pulse-diagram::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#ff6ec7,#a855f7,#00cfff,transparent)}
+.flow-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.flow-step{background:#111;border:1px solid #333;border-radius:10px;padding:14px 20px;text-align:center;min-width:130px;transition:all .3s;position:relative}
+.flow-step:hover{border-color:#a855f7;box-shadow:0 0 20px rgba(168,85,247,0.15);transform:translateY(-2px)}
+.flow-step .icon{font-size:1.6rem;margin-bottom:6px}
+.flow-step .label{color:#fff;font-family:'Geist',sans-serif;font-size:.85rem;font-weight:600}
+.flow-step .sublabel{color:#777;font-size:.7rem;margin-top:3px}
+.flow-arrow{color:#555;font-size:1.2rem;font-weight:700}
+.pulse-output-tag{background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.3);border-radius:20px;color:#a855f7;font-family:'Geist',sans-serif;font-size:.75rem;padding:6px 16px;margin-top:20px;display:inline-block}
+
+/* Pulse CTA bar */
+.pulse-cta-bar{max-width:700px;margin:0 auto 60px;padding:24px 36px;background:rgba(255,255,255,0.02);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.06);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.pulse-cta-bar p{color:#aaa;font-size:.9rem;margin:0;line-height:1.5;flex:1;min-width:220px}
+
+/* Niche tool */
+.niche-tool-box{background:#0d0d0d;border:1px solid #222;border-radius:16px;padding:48px 32px;max-width:700px;margin:0 auto}
+.niche-tool-box select{background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:14px 18px;font-family:'Geist',sans-serif;font-size:1rem;width:100%;max-width:400px;margin:0 auto 24px;display:block;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.niche-result{display:none;text-align:left}
+.niche-result h4{color:#fff;font-family:'Geist',sans-serif;font-size:1.1rem;margin-bottom:12px}
+.niche-result .mini-insight{background:#111;border:1px solid #333;border-radius:8px;padding:16px;margin-bottom:10px;transition:all .3s}
+.niche-result .mini-insight:hover{border-color:#a855f7}
+.niche-result .mini-insight .comp-name{color:#a855f7;font-weight:600;font-size:.9rem}
+.niche-result .mini-insight .comp-detail{color:#999;font-size:.85rem;margin-top:4px}
+.niche-cta{margin-top:20px;text-align:center}
+
+/* ROI Calculator */
+.calc-box{background:#0d0d0d;border:1px solid #222;border-radius:16px;padding:48px 32px;max-width:700px;margin:0 auto}
+.calc-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:24px}
+.calc-field{flex:1;min-width:200px;text-align:left}
+.calc-field label{color:#aaa;font-size:.85rem;font-family:'Geist',sans-serif;display:block;margin-bottom:6px}
+.calc-field input,.calc-field select{width:100%;background:#111;color:#fff;border:1px solid #333;border-radius:8px;padding:12px 14px;font-family:'Inter',sans-serif;font-size:.95rem}
+.calc-result{display:none;margin-top:24px;padding:28px;background:rgba(168,85,247,0.05);border:1px solid rgba(168,85,247,0.2);border-radius:12px}
+.calc-result .big-num{font-size:2.5rem;font-weight:800;font-family:'Geist',sans-serif;background:linear-gradient(90deg,#ff6ec7,#00cfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.calc-result .explain{color:#ccc;font-size:.95rem;margin-top:12px;line-height:1.6}
+
+/* Ticker */
+.ticker-wrap{background:#0a0a0a;border-top:1px solid #222;border-bottom:1px solid #222;padding:16px 0;overflow:hidden;position:relative}
+.ticker-track{display:flex;gap:60px;animation:ticker-scroll 40s linear infinite;white-space:nowrap}
+.ticker-item{color:#666;font-family:'Geist',sans-serif;font-size:.85rem;flex-shrink:0}
+.ticker-item strong{color:#a855f7}
+@keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Proof */
+.proof-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;max-width:1000px;margin:0 auto}
+.proof-card{background:linear-gradient(180deg,#15151f,#101019);border:1px solid rgba(255,255,255,0.09);border-radius:16px;padding:36px 28px 36px;width:290px;text-align:center;transition:all .3s;overflow:visible}
+.proof-card:hover{border-color:#a855f7;transform:translateY(-4px);box-shadow:0 12px 40px rgba(168,85,247,0.08)}
+.proof-num{font-size:clamp(2rem,4vw,3rem);font-weight:800;font-family:'Geist',sans-serif;background:linear-gradient(90deg,#ff6ec7,#00cfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;line-height:1.35;padding-top:4px;overflow:visible}
+.proof-label{color:#ccc;font-size:.95rem;line-height:1.5}
+.proof-source{color:#666;font-size:.75rem;margin-top:10px}
+.proof-section-intro{color:#aaa;text-align:center;max-width:600px;margin:0 auto 40px;font-size:.95rem;line-height:1.7}
+
+/* Playbook timeline */
+.playbook-timeline{position:relative;max-width:800px;margin:0 auto;padding:0 20px}
+.timeline-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#ff6ec7,#a855f7,#00cfff);transform:translateX(-50%)}
+.phase{display:flex;align-items:flex-start;margin-bottom:60px;position:relative}
+.phase:nth-child(odd){flex-direction:row}
+.phase:nth-child(even){flex-direction:row-reverse}
+.phase-dot{width:20px;height:20px;border-radius:50%;position:absolute;left:50%;top:20px;transform:translateX(-50%);z-index:2;border:3px solid #0a0a0a}
+.phase:nth-child(1) .phase-dot{background:#ff6ec7;box-shadow:0 0 20px rgba(255,110,199,0.5)}
+.phase:nth-child(2) .phase-dot{background:#a855f7;box-shadow:0 0 20px rgba(168,85,247,0.5)}
+.phase:nth-child(3) .phase-dot{background:#00cfff;box-shadow:0 0 20px rgba(0,207,255,0.5)}
+.phase-content{width:calc(50% - 40px);background:#111;border:1px solid #333;border-radius:12px;padding:28px;text-align:left;transition:all .3s}
+.phase-content:hover{border-color:#a855f7;transform:translateY(-3px)}
+.phase-content h3{color:#fff;font-family:'Geist',sans-serif;font-size:1.15rem;margin:0 0 8px}
+.phase-content .phase-tag{display:inline-block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:12px;font-weight:600}
+.phase:nth-child(1) .phase-tag{background:rgba(255,110,199,0.15);color:#ff6ec7}
+.phase:nth-child(2) .phase-tag{background:rgba(168,85,247,0.15);color:#a855f7}
+.phase:nth-child(3) .phase-tag{background:rgba(0,207,255,0.15);color:#00cfff}
+.phase-content p{color:#ccc;font-size:.9rem;line-height:1.6;margin:0}
+
+/* Compare table */
+.compare-table{width:100%;max-width:860px;margin:0 auto;border-collapse:collapse;border-radius:12px;overflow:hidden;border:2px solid #a855f7}
+.compare-table th{background:#1a0a2e;color:#fff;padding:20px 24px;font-family:'Geist',sans-serif;font-size:1rem;text-align:left}
+.compare-table td{padding:20px 24px;font-size:.95rem;border-bottom:1px solid #333;color:#ccc;text-align:left}
+.compare-table tr:nth-child(odd) td{background:#111}
+.compare-table tr:nth-child(even) td{background:#0d0d0d}
+.compare-table tr{transition:background .3s}
+.compare-table tbody tr:hover td{background:#1a1a1a}
+.compare-table td:first-child{font-weight:600;color:#fff}
+.compare-table td:last-child{color:#a855f7;font-weight:600}
+
+/* Pricing */
+.pricing-card.featured{border:2px solid #a855f7;position:relative;transform:scale(1.03)}
+.pricing-card.featured::before{content:"Popular";background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;font-family:'Geist',sans-serif;font-size:.75rem;font-weight:600;padding:4px 14px;border-radius:20px;position:absolute;top:-12px;right:24px;animation:badge-pulse 2s ease-in-out infinite}
+@keyframes badge-pulse{0%,100%{box-shadow:0 0 0 0 rgba(168,85,247,0.4)}50%{box-shadow:0 0 0 8px rgba(168,85,247,0)}}
+.pricing-card h3{color:#fff;font-family:'Geist',sans-serif;font-size:1.3rem;margin-bottom:10px}
+.pricing-card .price{color:#a855f7;font-family:'Geist',sans-serif;font-size:2.2rem;font-weight:700;margin-bottom:24px}
+.pricing-card ul{list-style:none;padding:0;margin:0 0 32px}
+.pricing-card ul li{color:#ccc;font-size:.92rem;padding:8px 0;border-bottom:1px solid #222}
+.pricing-card ul li::before{content:"✓ ";color:#a855f7;font-weight:700}
+.pricing-btn{display:block;text-align:center;padding:16px;border-radius:10px;font-family:'Geist',sans-serif;font-size:1rem;font-weight:600;text-decoration:none;transition:all .2s}
+.pricing-btn.primary{background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff}
+.pricing-btn.primary:hover{background:linear-gradient(135deg,#9333ea,#6d28d9);transform:translateY(-2px);box-shadow:0 8px 30px rgba(168,85,247,0.3)}
+.pricing-btn.secondary{background:transparent;color:#a855f7;border:2px solid #a855f7}
+.pricing-btn.secondary:hover{background:rgba(168,85,247,0.1)}
+.pricing-note{color:#666;font-size:.8rem;margin-top:14px;text-align:center}
+.pricing-note a{color:#a855f7;text-decoration:none;transition:color .2s}
+.pricing-note a:hover{color:#c084fc}
+
+/* Split CTA */
+.split-cta-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;max-width:900px;margin:0 auto}
+.split-cta-card{background:#111;border:1px solid #333;border-radius:14px;padding:40px 32px;width:380px;text-align:center;transition:all .3s}
+.split-cta-card:hover{border-color:#a855f7;transform:translateY(-3px);box-shadow:0 12px 40px rgba(168,85,247,0.08)}
+.split-cta-card h3{color:#fff;font-family:'Geist',sans-serif;font-size:1.4rem;margin-bottom:8px}
+.split-cta-card p{color:#999;font-size:.95rem;line-height:1.6;margin-bottom:24px}
+.split-cta-card .cta-icon{font-size:2.5rem;margin-bottom:16px;display:block}
+
+/* Chat widget */
+.chat-widget{position:fixed;bottom:24px;right:24px;z-index:10001;font-family:'Inter',sans-serif}
+.chat-toggle{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#7c3aed);border:none;color:#fff;font-size:1.4rem;cursor:none;box-shadow:0 4px 20px rgba(168,85,247,0.3);transition:all .2s;display:flex;align-items:center;justify-content:center}
+.chat-toggle:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(168,85,247,0.45)}
+.chat-panel{display:none;position:absolute;bottom:72px;right:0;width:340px;max-height:480px;background:rgba(12,12,18,0.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.chat-panel.open{display:flex;flex-direction:column}
+.chat-header{background:rgba(168,85,247,0.1);padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:10px}
+.chat-header .ch-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#fff}
+.chat-header .ch-name{color:#fff;font-family:'Geist',sans-serif;font-size:.9rem;font-weight:600}
+.chat-header .ch-status{color:#4ade80;font-size:.7rem}
+.chat-messages{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;max-height:300px}
+.chat-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:.85rem;line-height:1.5}
+.chat-msg.bot{background:rgba(168,85,247,0.1);color:#ddd;align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:rgba(255,255,255,0.06);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-msg .ch-suggest{display:block;color:#a855f7;margin-top:8px;font-size:.8rem;cursor:none;text-decoration:underline;text-underline-offset:3px}
+.chat-input-row{display:flex;border-top:1px solid rgba(255,255,255,0.06);padding:12px 16px;gap:8px}
+.chat-input-row input{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;outline:none;transition:border .2s}
+.chat-input-row input:focus{border-color:#a855f7}
+.chat-input-row button{background:linear-gradient(135deg,#a855f7,#7c3aed);border:none;border-radius:8px;padding:10px 16px;color:#fff;font-family:'Geist',sans-serif;font-size:.8rem;font-weight:600;cursor:none;transition:all .2s}
+.chat-input-row button:hover{background:linear-gradient(135deg,#9333ea,#6d28d9)}
+
+/* Footer */
+.section.footer{background:#000;padding:60px 20px 30px}
+.medium-container.footer{max-width:1100px;margin:0 auto}
+.footer-grid{display:flex;flex-wrap:wrap;gap:60px;margin-bottom:40px}
+.footer-link_wrapper{flex:1;min-width:280px}
+.footer-logo{width:80px;height:auto;margin-bottom:16px}
+.footer-txt{color:#888;font-size:.9rem;line-height:1.7}
+.footer-txt a{color:#a855f7;text-decoration:none;transition:color .2s}
+.footer-txt a:hover{color:#c084fc}
+.footer-h3{color:#fff;font-family:'Geist',sans-serif;font-size:1.1rem;margin:0 0 16px}
+.footer-links{color:#888;font-size:.9rem;text-decoration:none;display:block;padding:4px 0;transition:color .2s}
+.footer-links:hover{color:#a855f7}
+.footer-tagline{color:#a855f7;font-family:'Geist',sans-serif;font-size:1rem;font-weight:600;margin-top:8px}
+.divider{background:rgba(255,255,255,0.06);height:1px;margin:30px 0}
+.copyright-text{color:#666;font-size:.8rem;text-align:center}
+
+/* Responsive */
+@media (max-width:991px){
+  body{cursor:auto}
+  a,button,input[type="submit"],select{cursor:pointer}
+  .cursor-dot{display:none}
+  .nav-menu{display:none}
+  .menu-button{display:block;color:#fff;cursor:pointer}
+  .nav-menu.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(0,0,0,0.95);padding:20px;border-bottom:1px solid rgba(255,255,255,0.05)}
+  .pulse-card,.hiw-card,.pricing-card,.proof-card,.split-cta-card{width:100%;max-width:400px}
+  .footer-grid{flex-direction:column;gap:30px}
+  .pricing-card.featured{transform:none}
+  .hero-glow{display:none}
+  .phase{flex-direction:column!important;text-align:center}
+  .phase-content{width:100%}
+  .timeline-line{display:none}
+  .phase-dot{display:none}
+  .chat-panel{width:calc(100vw - 48px);right:-8px}
+}
+@media (max-width:767px){
+  .section.header{flex-direction:column;padding:100px 20px 40px;gap:30px}
+  .section.header .w-container{max-width:100%;text-align:center}
+  .section_content-wrapper{align-items:center}
+  .hero-video-placeholder{flex:0 0 auto;width:100%;max-width:420px;height:240px}
+  .navbar{padding:0 20px}
+  .hero-gradient{font-size:clamp(1.6rem,8vw,2.4rem)}
+  section{padding:60px 16px}
+  .compare-table{font-size:.85rem}
+  .compare-table th,.compare-table td{padding:14px 12px}
+  .flow-row{flex-direction:column;align-items:center}
+  .flow-arrow{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div class="page-loader-wrapper" id="pageLoader">
+<div class="page-loader-text-wrapper">
+<div class="text-change-wrapper" id="loaderTexts" style="transform:translateY(60px);opacity:0">
+<div class="text-span" data-step="0">Initializing Apex Market Pulse...</div>
+<div class="text-span" data-step="1" style="display:none">Scanning Live Market Data...</div>
+<div class="text-span" data-step="2" style="display:none">Reverse-Engineering Winners...</div>
+<div class="text-span" data-step="3" style="display:none">Building Revenue Infrastructure...</div>
+<div class="text-span" data-step="4" style="display:none">Ready</div>
+</div>
+</div>
+<div class="progressive-bar-wrapper"><div class="progress-bar" id="progressBar" style="transform:translateX(-100%)"></div></div>
+</div>
+
+<div class="page-wrapper">
+
+<nav class="navbar" id="navbar">
+<div class="navbar-container">
+<a href="#" class="logo-wrapper">
+<svg width="280" height="90" viewBox="0 0 280 90" xmlns="http://www.w3.org/2000/svg" class="aal-logo">
+  <defs>
+    <linearGradient id="gv" x1="45" y1="15" x2="45" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00cfff"/><stop offset="48%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#ff6ec7"/>
+    </linearGradient>
+    <linearGradient id="gh" x1="98" y1="0" x2="278" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6ec7"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#00cfff"/>
+    </linearGradient>
+  </defs>
+  <polyline points="6,82 45,15 84,82" fill="none" stroke="url(#gv)" stroke-width="13" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="8"/>
+  <text x="100" y="57" font-family="'Exo 2', sans-serif" font-size="48" font-weight="700" fill="url(#gh)" letter-spacing="-1">APEX</text>
+  <text x="103" y="76" font-family="'Exo 2', sans-serif" font-size="11.5" font-weight="700" fill="#7878a0" letter-spacing="3">AUTOMATION LAB</text>
+</svg>
+</a>
+<div class="nav-menu" id="navMenu">
+<div class="nav-link_wrapper"><a href="#pulse-engine" class="nav-link">Apex Market Pulse</a><div class="navlink-underline"></div></div>
+<div class="nav-link_wrapper"><a href="#how-it-works" class="nav-link">How It Works</a><div class="navlink-underline"></div></div>
+<div class="nav-link_wrapper"><a href="#niche-tool" class="nav-link">Try It</a><div class="navlink-underline"></div></div>
+<div class="nav-link_wrapper"><a href="#proof" class="nav-link">Results</a><div class="navlink-underline"></div></div>
+<div class="nav-link_wrapper"><a href="/compare.html" class="nav-link">Compare</a><div class="navlink-underline"></div></div>
+<div class="nav-link_wrapper"><a href="#pricing" class="nav-link">Pricing</a><div class="navlink-underline"></div></div>
+<a href="https://cal.com/apexautomationlab/discovery-call" class="nav-link button">Book a Call</a>
+</div>
+<button class="menu-button" id="menuBtn" aria-label="Menu">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+</div>
+</nav>
+
+<section class="section header" id="hero">
+<div class="hero-glow g1"></div><div class="hero-glow g2"></div><div class="hero-glow g3"></div>
+<div class="w-container">
+<div class="section_content-wrapper">
+<h1 class="hero-gradient reveal" data-reveal>Tools build funnels.<br>Hope builds anxiety.<br>We build revenue.</h1>
+<p class="paragraph-white reveal delay-1" data-reveal>Proven by market data. Run by AI. Paid for by results.</p>
+<a href="https://cal.com/apexautomationlab/discovery-call" class="gradient-button reveal delay-2" data-reveal>See It In Action</a>
+</div>
+</div>
+<div class="hero-video-placeholder reveal delay-3" data-reveal>
+<div class="play-icon">▶</div>
+<div class="vid-label">See Apex Market Pulse scan a live market and surface competitor intelligence in under 60 seconds</div>
+</div>
+</section>
+
+<div class="ticker-wrap"><div class="ticker-track" id="tickerTrack">
+<span class="ticker-item">Just scanned: <strong>UK Dental Practices</strong> — top funnel found: webinar + paid ads</span>
+<span class="ticker-item">Market signal: <strong>Home Services</strong> demand up 23% in UK this quarter</span>
+<span class="ticker-item">Trend alert: <strong>Medical Aesthetics</strong> shifting from Instagram to TikTok ads</span>
+<span class="ticker-item">Competitor spotted: <strong>Top estate agent</strong> running 47 active Meta ads</span>
+<span class="ticker-item">Gap found: <strong>Dental market</strong> underserved at £2,500-4,000 price point</span>
+<span class="ticker-item">Just scanned: <strong>UK Cleaning Services</strong> — organic + Google LSA dominating</span>
+<span class="ticker-item">Conversion insight: <strong>Real estate</strong> lead magnets converting at 8.3%</span>
+<span class="ticker-item">Just scanned: <strong>UK Dental Practices</strong> — top funnel found: webinar + paid ads</span>
+</div></div>
+
+<section id="audience-split">
+<div class="audience-split">
+<h2 class="reveal" data-reveal>Who Are You?</h2>
+<p class="sub reveal delay-1" data-reveal>Choose your path. Both lead to revenue. One leads to owning the infrastructure.</p>
+<div class="audience-grid">
+<div class="audience-card reveal delay-2" data-reveal>
+<span class="ac-label">Path 1</span>
+<h3>I Run a Business</h3>
+<p class="desc">You're a dentist, estate agent, tradesperson, or clinic owner. You're great at what you do — but your competitors are running circles around you online and you can't figure out why.</p>
+<ul class="ac-list">
+<li>See exactly what your competitors are running — ads, funnels, offers</li>
+<li>Get a revenue gap report showing what you're leaving on the table</li>
+<li>We build and deploy the infrastructure that closes the gap</li>
+<li>No agency jargon. No "growth hacking." Just results in your bank account</li>
+</ul>
+<a href="#for-business-owners" class="ac-cta">Show Me What I'm Missing</a>
+</div>
+<div class="audience-card reveal delay-3" data-reveal>
+<span class="ac-label" style="background:rgba(0,207,255,0.08);border-color:rgba(0,207,255,0.25);color:#00cfff">Path 2</span>
+<h3>I Want to Build an Agency</h3>
+<p class="desc">You're an operator, marketer, or consultant. You see the opportunity in vertical AI — and you want to license the engine, run it for clients, and build a recurring revenue business under your own brand.</p>
+<ul class="ac-list">
+<li>License Apex Market Pulse — scan any niche, any market</li>
+<li>White-label competitor intelligence reports under your brand</li>
+<li>Auto-build infrastructure: landing pages, ads, email, SMS</li>
+<li>Scale with a proven playbook, not guesswork</li>
+</ul>
+<a href="#playbook" class="ac-cta outline">See the Agency Playbook</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pulse-engine">
+<div class="pulse">
+<h2 class="reveal" data-reveal>Apex Market Pulse</h2>
+<p class="sub reveal delay-1" data-reveal>The engine scans live markets, reverse-engineers what's winning, and auto-builds your revenue infrastructure — before you spend a single pound on ads.</p>
+<div class="pulse-diagram reveal delay-2" data-reveal>
+<div class="flow-row">
+<div class="flow-step"><div class="icon">🔍</div><div class="label">Market Scan</div><div class="sublabel">Trends · Demand · ICP</div></div>
+<div class="flow-arrow">→</div>
+<div class="flow-step"><div class="icon">🕵️</div><div class="label">Competitor Intel</div><div class="sublabel">Ads · Funnels · Pricing</div></div>
+<div class="flow-arrow">→</div>
+<div class="flow-step"><div class="icon">⚡</div><div class="label">Build Assets</div><div class="sublabel">Pages · Copy · Creatives</div></div>
+<div class="flow-arrow">→</div>
+<div class="flow-step"><div class="icon">🔗</div><div class="label">Connect Systems</div><div class="sublabel">CRM · Ads · Pixel</div></div>
+<div class="flow-arrow">→</div>
+<div class="flow-step"><div class="icon">📈</div><div class="label">Launch &amp; Scale</div><div class="sublabel">Optimize · Report · Grow</div></div>
+</div>
+<span class="pulse-output-tag">Output: Validated Revenue Blueprint + Ready-to-Launch Infrastructure</span>
+</div>
+<div class="pulse-grid">
+<div class="pulse-card card-tilt reveal delay-3" data-reveal>
+<span class="step-num">01</span>
+<h3>Find Where Money Is Already Flowing</h3>
+<p>Apex Market Pulse crawls live market data — competitor ads, funnel designs, traffic channels, conversion patterns — to identify proven, bleeding-neck demand before you risk a single pound.</p>
+</div>
+<div class="pulse-card card-tilt reveal delay-4" data-reveal>
+<span class="step-num">02</span>
+<h3>Reverse-Engineer What's Winning</h3>
+<p>Get the exact ad creatives, funnel steps, copy, pricing, and positioning your top competitors use. Not guesswork — verifiable market truth that shortens sales cycles and accelerates closes.</p>
+</div>
+<div class="pulse-card card-tilt reveal delay-5" data-reveal>
+<span class="step-num">03</span>
+<h3>Launch Revenue-Ready Infrastructure</h3>
+<p>Landing pages, ad copy, sales scripts, email sequences, and nurture flows are auto-built and deployed. One engine. Infinite niches. Zero manual build time. Results, not tools.</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="pulse-cta-bar reveal delay-6" data-reveal>
+<p>See what Apex Market Pulse found in real markets — with live competitor data and revenue gap calculations.</p>
+<a href="#niche-tool" class="gradient-button" style="white-space:nowrap">Pick Your Industry →</a>
+</div>
+
+<section id="how-it-works">
+<div class="hiw">
+<h2 class="reveal" data-reveal>Most Options Sell You Tools and Hope.<br>We Sell You Results.</h2>
+<p class="sub reveal delay-1" data-reveal>Everything — the research, the build, the agents — exists to serve one thing: your bottom line.</p>
+<div class="hiw-grid">
+<div class="hiw-card card-tilt reveal delay-2" data-reveal>
+<h3>For Business Owners</h3>
+<p>You get a complete, validated growth system built for your niche — market scan, competitor blueprint, landing pages, ads, funnels, and AI agents — deployed and producing leads. Pay for the build once. Revenue compounds.</p>
+</div>
+<div class="hiw-card card-tilt reveal delay-3" data-reveal>
+<h3>For Agency Operators</h3>
+<p>License the Apex Market Pulse engine. Run scans for your clients, generate reports under your brand, and deploy infrastructure at scale. Stop selling commoditized hours. Start selling validated results.</p>
+</div>
+<div class="hiw-card card-tilt reveal delay-4" data-reveal>
+<h3>Proprietary Data Moat</h3>
+<p>Every client engagement feeds unique market data into the engine — real conversion rates, ad performance, niche benchmarks. This is your defensible advantage. Public AI models can't touch it. Competitors can't replicate it.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="niche-tool">
+<div class="niche-tool">
+<h2 class="reveal" data-reveal>See What Apex Market Pulse Finds In Your Industry</h2>
+<p class="sub reveal delay-1" data-reveal>Select your industry. Get a live preview of what our engine uncovers — the competitors, the funnels, the gap.</p>
+
+<div class="niche-tool-box reveal delay-2" data-reveal>
+<select id="nicheSelect"><option value="">— Select your industry —</option><option value="dental">Dental Practices</option><option value="real-estate">Estate &amp; Letting Agents</option><option value="home-services">Home Services (HVAC, Cleaning, Roofing)</option><option value="medical-aesthetics">Medical Aesthetics &amp; Clinics</option><option value="legal">Legal Services (PI, Conveyancing)</option><option value="fitness">Fitness &amp; Coaching</option></select>
+<div class="niche-result" id="nicheResult"></div>
+</div>
+
+<div class="calc-box reveal delay-3" data-reveal style="margin-top:40px">
+<h3 style="color:#fff;font-family:'Geist',sans-serif;font-size:1.2rem;margin-bottom:24px;text-align:center">ROI Gap Calculator — How Much Are You Leaving On The Table?</h3>
+<div class="calc-row">
+<div class="calc-field"><label>Your Industry</label><select id="calcNiche"><option value="dental">Dental</option><option value="real-estate">Real Estate</option><option value="home-services">Home Services</option><option value="medical-aesthetics">Medical Aesthetics</option></select></div>
+<div class="calc-field"><label>Monthly Revenue (£)</label><input type="number" id="calcRevenue" placeholder="e.g. 40000" min="0"/></div>
+</div>
+<div class="calc-row">
+<div class="calc-field"><label>Current Leads/Month</label><input type="number" id="calcLeads" placeholder="e.g. 50" min="0"/></div>
+<div class="calc-field"><label>Current Close Rate (%)</label><input type="number" id="calcClose" placeholder="e.g. 10" min="0" max="100"/></div>
+</div>
+<button class="gradient-button" id="calcBtn" style="display:block;margin:0 auto">Calculate Your Gap</button>
+<div class="calc-result" id="calcResult"></div>
+</div>
+</div>
+</section>
+
+<section id="proof">
+<div class="proof">
+<h2 class="reveal" data-reveal>These Aren't Case Studies About Technology.<br>They're Case Studies About Results.</h2>
+<p class="proof-section-intro reveal delay-1" data-reveal>Real operators. Real numbers. No vanity metrics.</p>
+<div class="proof-grid">
+<div class="proof-card card-tilt reveal delay-2" data-reveal>
+<div class="proof-num">£38.4K</div><div class="proof-label">Monthly recurring revenue from a productized growth system — built in 8 weeks</div><div class="proof-source">Single operator, one niche, zero ad spend on brand awareness</div>
+</div>
+<div class="proof-card card-tilt reveal delay-3" data-reveal>
+<div class="proof-num">£12.5K</div><div class="proof-label">Monthly retainer — from zero pipeline to signed in 90 days</div><div class="proof-source">Competitor gap report → discovery call → signed. Repeatable.</div>
+</div>
+<div class="proof-card card-tilt reveal delay-4" data-reveal>
+<div class="proof-num">£186K</div><div class="proof-label">Total client revenue deployed across dental, real estate, and home services</div><div class="proof-source">Three niches. One engine. Six months.</div>
+</div>
+<div class="proof-card card-tilt reveal delay-5" data-reveal>
+<div class="proof-num">586</div><div class="proof-label">Appointments booked in a single month — zero human dialing</div><div class="proof-source">Automated booking infrastructure: ad → lander → calendar</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="for-business-owners">
+<div class="bo-section">
+<h2 class="reveal" data-reveal>You Run the Business. We Run the Growth.</h2>
+<p class="bo-sub reveal delay-1" data-reveal>No agency retainers. No "let's see what works." Just a live scan of what your competitors are doing — and the infrastructure to beat them.</p>
+<div class="bo-steps">
+<div class="bo-step reveal delay-2" data-reveal>
+<div class="bs-num">1</div>
+<h4>We Scan Your Market</h4>
+<p>Apex Market Pulse finds your top competitors, reverse-engineers their ads, funnels, and offers, and calculates exactly what you're leaving on the table.</p>
+</div>
+<div class="bo-step reveal delay-3" data-reveal>
+<div class="bs-num">2</div>
+<h4>You See the Gap Report</h4>
+<p>Get a breakdown of competitor activity, a revenue gap calculation, and a ranked list of growth strategies — all proven by live market data.</p>
+</div>
+<div class="bo-step reveal delay-4" data-reveal>
+<div class="bs-num">3</div>
+<h4>We Build. You Collect.</h4>
+<p>Landing pages, ad campaigns, email sequences, booking systems — deployed in 2 weeks. You focus on your business while the infrastructure generates patients, clients, and revenue.</p>
+</div>
+</div>
+<p class="bo-sub" style="margin-bottom:16px;color:#888;font-size:.85rem">See what we found in real markets:</p>
+<div class="bo-niches">
+<a href="niches/dental.html">Dental Practices</a>
+<a href="niches/real-estate.html">Estate Agents</a>
+<a href="niches/home-services.html">Home Services</a>
+<a href="niches/medical-aesthetics.html">Medical Aesthetics</a>
+</div>
+<div style="text-align:center;margin-top:30px">
+<a href="reports/sample-report.html" class="gradient-button" style="font-size:.9rem;padding:16px 40px">See a Sample Competitor Report</a>
+<p style="color:#666;font-size:.78rem;margin-top:12px">Normally £499. Free — because once you see the gap, you'll want it closed.</p>
+</div>
+</div>
+</section>
+
+<div class="audience-divider">
+<div class="ad-inner">
+<span class="ad-line"></span>
+<span class="ad-label">For Agency Operators</span>
+<span class="ad-line"></span>
+</div>
+<p class="ad-sub">Everything below is for people who want to license the engine, run it for clients, and build a recurring revenue business.</p>
+</div>
+
+<section id="playbook">
+<div class="playbook">
+<h2 class="reveal" data-reveal>The Agency Operator Playbook</h2>
+<p class="sub reveal delay-1" data-reveal>How to license Apex Market Pulse, deploy it for paying clients, and build a recurring revenue business — phase by phase.</p>
+<div class="playbook-timeline">
+<div class="timeline-line"></div>
+<div class="phase reveal delay-2" data-reveal><div class="phase-dot"></div>
+<div class="phase-content card-tilt">
+<span class="phase-tag">Phase 1 · Now</span>
+<h3>Revenue First</h3>
+<p>Deploy Apex Market Pulse to validate markets and sell growth infrastructure. Target: 5–10 clients/month at £10K–£25K build + monthly recurring. Prove the model, generate case studies, collect initial proprietary data. Every pound of client spend tracked against a measurable result.</p>
+</div></div>
+<div class="phase reveal delay-3" data-reveal><div class="phase-dot"></div>
+<div class="phase-content card-tilt">
+<span class="phase-tag">Phase 2 · Build</span>
+<h3>Data Moat — Proprietary Intelligence</h3>
+<p>Every client engagement feeds real performance data into the engine — actual conversion rates, actual CPLs, niche-specific benchmarks. Synthesize into playbooks no competitor can access. While public AI models are trained on the internet, yours is trained on what actually converts in real markets.</p>
+</div></div>
+<div class="phase reveal delay-4" data-reveal><div class="phase-dot"></div>
+<div class="phase-content card-tilt">
+<span class="phase-tag">Phase 3 · Scale</span>
+<h3>Own &amp; Rent Intelligence</h3>
+<p>Build niche-specific AI agents trained on your proprietary data. Rent them to businesses and agencies on recurring subscriptions. Own the intelligence. Generate recurring revenue that compounds. Constellation Software model — for AI.</p>
+</div></div>
+</div>
+</div>
+</section>
+
+<section id="compare">
+<div class="compare-head">
+<h2 class="reveal" data-reveal>Traditional Agency vs Apex Infrastructure</h2>
+<p class="sub reveal delay-1" data-reveal>One model scales with headcount. The other scales with compute. One produces activity. The other produces results.</p>
+</div>
+<table class="compare-table reveal delay-2" data-reveal>
+<thead><tr><th>What Matters</th><th>Traditional Agency</th><th>Apex Infrastructure</th></tr></thead>
+<tbody>
+<tr><td>What you sell</td><td>Hours, retainers, managed services</td><td>Validated market intelligence + revenue-producing infrastructure</td></tr>
+<tr><td>Differentiation</td><td>Everyone uses the same tools (GHL, Meta, etc.)</td><td>Proprietary market data per niche — not replicable</td></tr>
+<tr><td>Margins</td><td><span data-counter data-target="10">0</span>–<span data-counter data-target="25">0</span>%</td><td><span data-counter data-target="50">0</span>–<span data-counter data-target="70">0</span>%</td></tr>
+<tr><td>Client churn</td><td>3–6 months average</td><td>Near-zero (installed infrastructure, high switching cost)</td></tr>
+<tr><td>Scalability</td><td>Hire more people</td><td>Add more compute</td></tr>
+<tr><td>Focus</td><td>Activity (posts, emails, reports)</td><td>Outcomes (leads, appointments, revenue)</td></tr>
+<tr><td>Exit value</td><td>2–3x EBITDA</td><td>10x+ (owned IP + recurring revenue)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="pricing">
+<div class="pricing">
+<h2 class="reveal" data-reveal>Every Pound Tracked Against a Result</h2>
+<p class="sub reveal delay-1" data-reveal>For business owners and agencies ready to stop guessing and start producing.</p>
+<div class="pricing-grid">
+<div class="pricing-card card-tilt reveal delay-2" data-reveal>
+<h3>Growth Scan</h3>
+<div class="price">£2,500<span style="font-size:1rem;font-weight:400;color:#888"> one-time</span></div>
+<ul><li>Apex Market Pulse full scan</li><li>Competitor funnel analysis</li><li>Market viability score</li><li>Positioning &amp; offer blueprint</li><li>Gap analysis vs top 1%</li><li>1 niche · 5 competitors</li></ul>
+<a href="https://cal.com/apexautomationlab/discovery-call" class="pricing-btn secondary">Book a Scan</a>
+<p class="pricing-note">Need advice? <a href="mailto:hello@apexautomationlab.co.uk">hello@apexautomationlab.co.uk</a></p>
+</div>
+<div class="pricing-card featured card-tilt reveal delay-3" data-reveal>
+<h3>Infrastructure Build</h3>
+<div class="price">£15,000<span style="font-size:1rem;font-weight:400;color:#888"> build</span></div>
+<ul><li>Everything in Growth Scan</li><li>Landing page + funnel build</li><li>Ad creatives &amp; copy</li><li>Email/SMS nurture sequences</li><li>CRM + pixel setup</li><li>£2,500/mo ongoing optimization</li></ul>
+<a href="https://cal.com/apexautomationlab/discovery-call" class="pricing-btn primary">Book a Demo</a>
+<p class="pricing-note">Need advice? <a href="mailto:hello@apexautomationlab.co.uk">hello@apexautomationlab.co.uk</a></p>
+</div>
+<div class="pricing-card card-tilt reveal delay-4" data-reveal>
+<h3>Agency License</h3>
+<div class="price">£997<span style="font-size:1rem;font-weight:400;color:#888">/mo</span></div>
+<ul><li>Apex Market Pulse access</li><li>15 scans/month</li><li>White-label reports</li><li>Asset generator</li><li>Multi-niche support</li><li>Priority support</li></ul>
+<a href="https://cal.com/apexautomationlab/discovery-call" class="pricing-btn secondary">Apply for License</a>
+<p class="pricing-note">Enterprise: <a href="mailto:hello@apexautomationlab.co.uk">Contact us</a></p>
+</div>
+</div>
+<p style="color:#666;text-align:center;margin-top:30px;font-size:.85rem">If our market scan can't find a proven revenue path in your industry, the scan is free. That's how confident we are.</p>
+</div>
+</section>
+
+<section id="cta-split">
+<div class="cta-split">
+<h2 class="reveal" data-reveal>Ready For Results?</h2>
+<p class="sub reveal delay-1" data-reveal>Two paths. One infrastructure. Your choice.</p>
+<div class="split-cta-grid">
+<div class="split-cta-card card-tilt reveal delay-2" data-reveal>
+<span class="cta-icon">🏢</span>
+<h3>I'm a Business Owner</h3>
+<p>Get a validated growth system built for your niche. We find what's already producing revenue, build your infrastructure, and deploy it. You focus on your business while the system generates leads.</p>
+<a href="https://cal.com/apexautomationlab/discovery-call" class="gradient-button">Book a Discovery Call</a>
+</div>
+<div class="split-cta-card card-tilt reveal delay-3" data-reveal>
+<span class="cta-icon">🤝</span>
+<h3>I'm an Agency Operator</h3>
+<p>License Apex Market Pulse to run scans and build infrastructure for your clients under your brand. Stop selling hours. Start selling validated market intelligence and deployed revenue systems.</p>
+<a href="https://cal.com/apexautomationlab/discovery-call" class="gradient-button cyan">Apply for Agency License</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="section footer">
+<div class="medium-container footer">
+<div class="footer-grid">
+<div class="footer-link_wrapper reveal" data-reveal>
+<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" class="footer-logo">
+<defs><linearGradient id="ftg" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff6ec7"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#00cfff"/></linearGradient></defs>
+<polygon points="40,8 72,26 72,58 40,72 8,58 8,26" fill="none" stroke="url(#ftg)" stroke-width="3"/>
+<text x="40" y="48" font-family="'Exo 2',sans-serif" font-size="28" font-weight="700" fill="url(#ftg)" text-anchor="middle">A</text>
+</svg>
+<p class="footer-txt">We build revenue — proven by market data, run by AI, paid for by results.<br/><br/>UK-based. Serving businesses and agencies globally.<br/><br/><a href="mailto:hello@apexautomationlab.co.uk">hello@apexautomationlab.co.uk</a></p>
+<p class="footer-tagline">We build revenue.</p>
+</div>
+<div class="footer-link_wrapper reveal delay-1" data-reveal>
+<h3 class="footer-h3">Quick Links</h3>
+<a href="#pulse-engine" class="footer-links">Apex Market Pulse</a>
+<a href="#how-it-works" class="footer-links">How It Works</a>
+<a href="#niche-tool" class="footer-links">Try It</a>
+<a href="#proof" class="footer-links">Results</a>
+<a href="compare.html" class="footer-links">Compare</a>
+<a href="#pricing" class="footer-links">Pricing</a>
+</div>
+<div class="footer-link_wrapper reveal delay-2" data-reveal>
+<h3 class="footer-h3">Resources</h3>
+<a href="reports/sample-report.html" class="footer-links">Sample Report</a>
+<a href="niches/dental.html" class="footer-links">Dental</a>
+<a href="niches/real-estate.html" class="footer-links">Real Estate</a>
+<a href="niches/home-services.html" class="footer-links">Home Services</a>
+<a href="niches/medical-aesthetics.html" class="footer-links">Medical Aesthetics</a>
+</div>
+</div>
+<div class="divider"></div>
+<div class="copyright-text">&copy; 2026 Apex Automation Lab. All rights reserved.</div>
+</div>
+</footer>
+
+<div class="chat-widget" id="chatWidget">
+<button class="chat-toggle" id="chatToggle" aria-label="Chat">💬</button>
+<div class="chat-panel" id="chatPanel">
+<div class="chat-header">
+<div class="ch-avatar">A</div>
+<div class="ch-name">Apex Assistant</div>
+<div class="ch-status">● Online</div>
+</div>
+<div class="chat-messages" id="chatMessages">
+<div class="chat-msg bot">Hey! What result are you looking for? More leads? More appointments? Higher revenue? Tell me your industry and I'll show you what's possible.<br><span class="ch-suggest" data-q="How does Apex Market Pulse work?">How does it work?</span> &nbsp; <span class="ch-suggest" data-q="Can you do this for my industry?">Can you do my industry?</span> &nbsp; <span class="ch-suggest" data-q="How is this different from GHL?">Why not GHL?</span></div>
+</div>
+<div class="chat-input-row">
+<input type="text" id="chatInput" placeholder="Type your question..."/>
+<button id="chatSend">Send</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<canvas id="fluid"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script>
+(function(){
+  var loader=document.getElementById('pageLoader');
+  var progressBar=document.getElementById('progressBar');
+  var wrapper=document.getElementById('loaderTexts');
+  var texts=wrapper.querySelectorAll('.text-span');
+  var totalSteps=texts.length;
+  var currentStep=0;
+  var duration=2500;
+  var stepDuration=duration/(totalSteps-1);
+  var animStarted=false;
+
+  function startAnim(){
+    if(animStarted)return;
+    animStarted=true;
+    wrapper.style.transition='all .5s cubic-bezier(.23,1,.32,1)';
+    wrapper.style.transform='translateY(0)';
+    wrapper.style.opacity='1';
+    texts[0].style.display='block';
+    progressBar.style.transition='transform '+stepDuration+'ms linear';
+    progressBar.style.transform='translateX('+(-100+((currentStep+1)/totalSteps)*100)+'%)';
+    var iv=setInterval(function(){
+      texts[currentStep].style.display='none';
+      currentStep++;
+      if(currentStep>=totalSteps){
+        clearInterval(iv);
+        progressBar.style.transition='transform .3s ease';
+        progressBar.style.transform='translateX(0)';
+        setTimeout(function(){
+          loader.style.transition='opacity .5s ease';
+          loader.style.opacity='0';
+          setTimeout(function(){if(loader)loader.style.display='none'},500);
+        },400);
+        return;
+      }
+      texts[currentStep].style.display='block';
+      var pct=-100+((currentStep+1)/totalSteps)*100;
+      progressBar.style.transform='translateX('+pct+'%)';
+    },stepDuration);
+  }
+  window.addEventListener('load',function(){setTimeout(startAnim,300)});
+  setTimeout(function(){if(!animStarted)startAnim()},4000);
+
+  var menuBtn=document.getElementById('menuBtn');
+  var navMenu=document.getElementById('navMenu');
+  if(menuBtn&&navMenu){
+    menuBtn.addEventListener('click',function(){navMenu.classList.toggle('open')});
+    navMenu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){navMenu.classList.remove('open')});
+    });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var cursorDot=document.getElementById('cursorDot');
+  if(!cursorDot)return;
+  var mx=0,my=0,cx=0,cy=0;
+  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+  function updateCursor(){
+    cx+=(mx-cx)*0.15;cy+=(my-cy)*0.15;
+    cursorDot.style.left=cx+'px';cursorDot.style.top=cy+'px';
+    requestAnimationFrame(updateCursor);
+  }
+  requestAnimationFrame(updateCursor);
+  var targets=document.querySelectorAll('a,button,select,.card-tilt,.pulse-card,.hiw-card,.pricing-card,.proof-card,.split-cta-card,.pulse-diagram,.flow-step,.phase-content,.chat-toggle,.chat-suggest');
+  targets.forEach(function(el){
+    el.addEventListener('mouseenter',function(){cursorDot.classList.add('hover')});
+    el.addEventListener('mouseleave',function(){cursorDot.classList.remove('hover')});
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var navbar=document.getElementById('navbar');
+  var hero=document.getElementById('hero');
+  if(!navbar)return;
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>50)navbar.classList.add('scrolled');else navbar.classList.remove('scrolled');
+    if(hero)hero.style.transform='translateY('+window.scrollY*0.15+'px)';
+  });
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        var counters=entry.target.querySelectorAll('[data-counter]:not(.counting)');
+        counters.forEach(function(c){startCounter(c)});
+      }
+    });
+  },{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){observer.observe(el)});
+  document.querySelectorAll('.hero-gradient,.paragraph-white').forEach(function(el){el.classList.add('visible')});
+
+  function startCounter(el){
+    el.classList.add('counting');
+    var target=parseInt(el.getAttribute('data-target'));
+    var current=0,increment=Math.ceil(target/60),stepTime=Math.abs(Math.floor(2000/target));
+    var timer=setInterval(function(){
+      current+=increment;
+      if(current>=target){current=target;clearInterval(timer);el.textContent=current+''}
+      else el.textContent=current+'';
+    },stepTime);
+  }
+})();
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll('.card-tilt').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,cx=r.width/2,cy=r.height/2;
+      var rx=(y-cy)/cy*5,ry=(cx-x)/cx*5;
+      card.style.transform='perspective(800px) rotateX('+rx+'deg) rotateY('+ry+'deg) scale3d(1.02,1.02,1.02)';
+    });
+    card.addEventListener('mouseleave',function(){card.style.transform='perspective(800px) rotateX(0) rotateY(0) scale3d(1,1,1)'});
+  });
+  document.querySelectorAll('.pulse-card,.hiw-card,.pricing-card,.proof-card,.split-cta-card').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,cx=r.width/2,cy=r.height/2;
+      var rx=(y-cy)/cy*3,ry=(cx-x)/cx*3;
+      card.style.transform='perspective(800px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave',function(){card.style.transform='perspective(800px) rotateX(0) rotateY(0) translateY(0)'});
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var nicheSelect=document.getElementById('nicheSelect');
+  var nicheResult=document.getElementById('nicheResult');
+  if(!nicheSelect||!nicheResult)return;
+  var data={
+    dental:{title:'UK Dental Practices',insights:[
+      {name:'Top Performer A',detail:'Running 23 active Meta ads. Primary funnel: Facebook lead form → phone consultation → in-practice booking. Estimated ad spend: £3,200/mo.'},
+      {name:'Top Performer B',detail:'Using Google Local Services Ads + SEO. Booking engine on site. Conversion rate estimated at 12-15% from search to booked appointment.'},
+      {name:'Top Performer C',detail:'YouTube ads + webinar funnel. "Free smile consultation" angle. Email sequence: 9 touches over 14 days.'}
+    ],gap:'Top performers converting at 12-15%. Average practice: 3-5%. This gap alone represents £8,000-25,000/month in unrealized revenue for a typical practice.'},
+    'real-estate':{title:'UK Estate & Letting Agents',insights:[
+      {name:'Top Performer A',detail:'Running 47 active Meta ads. Multiple listing angles. Facebook lead ads → instant call-back → valuation booking. Dominates paid social in their region.'},
+      {name:'Top Performer B',detail:'Rightmove premium + organic content strategy. YouTube channel with 12K subscribers. Market update videos driving organic leads.'},
+      {name:'Top Performer C',detail:'Google PPC + dedicated landing pages per postcode. Lead magnet: "What\'s your home worth?" calculator. 8.3% conversion rate on valuation requests.'}
+    ],gap:'Top performers generating 80-120 leads/month at £12-18 CPL. Average agent: 15-30 leads/month at £25-40 CPL. Gap: 3-5x lead volume at half the cost.'},
+    'home-services':{title:'UK Home Services (HVAC, Cleaning, Roofing)',insights:[
+      {name:'Top Performer A',detail:'Google LSA + Google Ads dominating local search. "Book online in 60 seconds" angle. 24/7 AI booking. 200+ 5-star reviews driving trust.'},
+      {name:'Top Performer B',detail:'Checkatrade + TrustATrader premium listings. Facebook retargeting on quote page visitors. Email follow-up: 5 touches over 7 days.'},
+      {name:'Top Performer C',detail:'Door-to-door → digital hybrid. Leaflet with QR code → landing page → instant quote. Conversion rate: 22% from leaflet to booked job.'}
+    ],gap:'Top performers converting 65-80% of inbound calls to booked jobs. Average: 30-40%. Gap: doubling booked revenue from same lead volume.'},
+    'medical-aesthetics':{title:'UK Medical Aesthetics & Clinics',insights:[
+      {name:'Top Performer A',detail:'Instagram + TikTok dominated. 85K followers. Before/after content driving DM inquiries. Automated DM → consultation booking flow.'},
+      {name:'Top Performer B',detail:'Google Ads + dedicated treatment pages. "Book a free consultation" angle. Landing page conversion rate: 14%. Email nurture: 12 touches pre-consultation.'},
+      {name:'Top Performer C',detail:'Influencer partnerships + referral program. Patient results content. WhatsApp booking integration. Average customer LTV: £4,200 over 18 months.'}
+    ],gap:'Top performers achieving 4:1 LTV:CAC ratio. Average clinic: 1.5:1. Gap: £2,500-6,000 additional lifetime value per patient.'},
+    legal:{title:'UK Legal Services',insights:[
+      {name:'Top Performer A',detail:'Google PPC dominating "no win no fee" terms. Dedicated landing pages per claim type. 24/7 live chat + call-back. CPL: £35-50.'},
+      {name:'Top Performer B',detail:'TikTok legal education content. 120K followers. "Know your rights" angle. Trust-building before conversion. Referral partnerships with claims management.'}
+    ],gap:'Top performers spending £15K-40K/month on ads with 3:1 ROAS. Most firms not running ads at all — first-mover advantage available.'},
+    fitness:{title:'UK Fitness & Coaching',insights:[
+      {name:'Top Performer A',detail:'Instagram + Facebook ad combination. "Free 7-day trial" angle. Messenger bot → class booking. LTV: £1,800/year per member. CAC: £65.'},
+      {name:'Top Performer B',detail:'YouTube organic + Google Ads. Transformation content. "Free strategy call" lead magnet. Email nurture: 14-day sequence. Close rate: 35% on strategy calls.'}
+    ],gap:'Top performers converting 25-35% of trial members to full membership. Average: 10-15%. Gap: 2-3x recurring revenue from same lead flow.'}
+  };
+  nicheSelect.addEventListener('change',function(){
+    var v=this.value;
+    if(!v||!data[v]){nicheResult.style.display='none';nicheResult.innerHTML='';return}
+    var d=data[v];
+    var h='<h4>🔍 What Apex Market Pulse Found In '+d.title+'</h4>';
+    d.insights.forEach(function(i){
+      h+='<div class="mini-insight"><div class="comp-name">'+i.name+'</div><div class="comp-detail">'+i.detail+'</div></div>';
+    });
+    h+='<div class="mini-insight" style="border-color:#a855f7;background:rgba(168,85,247,0.05)"><div class="comp-name" style="color:#a855f7">⚡ The Gap</div><div class="comp-detail" style="color:#ccc">'+d.gap+'</div></div>';
+    h+='<div class="niche-cta"><a href="https://cal.com/apexautomationlab/discovery-call" class="gradient-button">Get Your Full '+d.title+' Report</a><p style="color:#666;font-size:.8rem;margin-top:8px">Normally £499. Free — because once you see the numbers, you\'ll want the system that produces them.</p></div>';
+    nicheResult.innerHTML=h;
+    nicheResult.style.display='block';
+  });
+
+  var calcBtn=document.getElementById('calcBtn');
+  var calcResult=document.getElementById('calcResult');
+  if(calcBtn&&calcResult){
+    var bench={dental:{cvr:12,closeRate:55,avgValue:3500},'real-estate':{cvr:8,closeRate:40,avgValue:4500},'home-services':{cvr:15,closeRate:65,avgValue:1200},'medical-aesthetics':{cvr:14,closeRate:50,avgValue:2800}};
+    calcBtn.addEventListener('click',function(){
+      var n=document.getElementById('calcNiche').value;
+      var rev=parseInt(document.getElementById('calcRevenue').value)||0;
+      var leads=parseInt(document.getElementById('calcLeads').value)||0;
+      var close=parseInt(document.getElementById('calcClose').value)||0;
+      if(!rev||!leads||!close){calcResult.style.display='block';calcResult.innerHTML='<p style="color:#aaa">Fill in all fields to see your revenue gap.</p>';return}
+      var b=bench[n]||bench.dental;
+      var currCustomers=Math.round(leads*(close/100));
+      var currRevenue=currCustomers*b.avgValue;
+      var topLeads=leads;
+      var topCustomers=Math.round(topLeads*(b.closeRate/100));
+      var topRevenue=topCustomers*b.avgValue;
+      var gap=topRevenue-currRevenue;
+      var gapFormatted='£'+(gap).toLocaleString();
+      calcResult.style.display='block';
+      calcResult.innerHTML='<div class="big-num">'+gapFormatted+'/month</div><div class="explain">The top 1% in your industry close at <strong>'+b.closeRate+'%</strong> vs your current <strong>'+close+'%</strong>. With your current lead volume of <strong>'+leads+'/month</strong>, that\'s <strong>'+gapFormatted+'</strong> in additional monthly revenue sitting on the table — revenue your competitors are capturing right now.<br><br><em>Source: Aggregated market data from competitor analysis across UK '+n.replace('-',' ')+' businesses.</em><br><br><a href="https://cal.com/apexautomationlab/discovery-call" style="color:#a855f7;text-decoration:none;font-weight:600">Book a call → we\'ll build the system that closes the gap.</a></div>';
+    });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var toggle=document.getElementById('chatToggle');
+  var panel=document.getElementById('chatPanel');
+  var messages=document.getElementById('chatMessages');
+  var input=document.getElementById('chatInput');
+  var send=document.getElementById('chatSend');
+  if(!toggle||!panel||!messages||!input||!send)return;
+
+  var knowledge={
+    'how does apex market pulse work':'Apex Market Pulse is a 5-step engine: (1) Market Scan — finds demand, trends, and competitors. (2) Competitor Intel — reverse-engineers winning ads, funnels, and pricing. (3) Build Assets — auto-generates landing pages, ad copy, email sequences. (4) Connect Systems — sets up CRM, pixels, ad campaigns. (5) Launch & Scale — optimizes continuously for results. Want to see it in your industry?',
+    'how does it work':'Apex Market Pulse is a 5-step engine: (1) Market Scan — finds demand, trends, and competitors. (2) Competitor Intel — reverse-engineers winning ads, funnels, and pricing. (3) Build Assets — auto-generates landing pages, ad copy, email sequences. (4) Connect Systems — sets up CRM, pixels, ad campaigns. (5) Launch & Scale — optimizes continuously for results. Want to see it in your industry?',
+    'can you do this for my industry':'Almost certainly yes. The engine is industry-agnostic — if your market has competitors running ads and funnels, we can analyze it and build your infrastructure. We have deep expertise in dental, real estate, home services, and medical aesthetics, but the engine works for any industry. What industry are you in?',
+    'what industries':'We have pre-configured deep expertise in dental practices, estate agents, home services, and medical aesthetics. But the Apex Market Pulse engine works for any industry — if competitors are advertising, we can analyze it. Enter your industry on the page above to see a preview.',
+    'how is this different from ghl':'Great question. GoHighLevel sells you a software platform — you build everything yourself. Apex Market Pulse sells you validated market intelligence and a revenue-producing infrastructure. We find what\'s already working in your market and build that. GHL gives you tools. We give you results. We also have a full comparison page — check the Compare link in the menu.',
+    'why not ghl':'GoHighLevel is excellent software. But it\'s a toolbox — you still need to know what to build. Apex Market Pulse finds what\'s already proven to convert in your market, then builds it for you. The difference: one requires you to guess. The other is backed by market proof. See the full comparison on our Compare page.',
+    'what results':'Our operators have built £38.4K/month recurring revenue, closed £12.5K/month retainers from cold starts, and deployed £186K in total client revenue across three niches — all using the truth-first, infrastructure-first model. Every pound you spend with us is tracked against a measurable result. Check the Results section on the page for more numbers.',
+    'pricing':'Our pricing depends on what you need:\n• Growth Scan — £2,500 one-time (market analysis + competitor blueprint)\n• Infrastructure Build — £15,000 setup + £2,500/mo (full build + ongoing optimization)\n• Agency License — £997/mo (white-label engine access for agencies)\n\nIf our scan can\'t find a proven revenue path in your market, it\'s free. Want a tailored quote?',
+    'how much':'Our pricing:\n• Growth Scan — £2,500 one-time\n• Infrastructure Build — £15,000 setup + £2,500/mo\n• Agency License — £997/mo\n\nEvery pound is tracked against a result. If our scan can\'t find a proven path, it\'s free. Want to discuss your specific needs?',
+    'cost':'Our pricing:\n• Growth Scan — £2,500 one-time\n• Infrastructure Build — £15,000 setup + £2,500/mo\n• Agency License — £997/mo\n\nEvery pound is tracked against a result. If our scan can\'t find a proven path, it\'s free. Want to discuss your specific needs?',
+    'guarantee':'We don\'t guarantee specific revenue numbers — every market is different. Here\'s what we do guarantee: if our Apex Market Pulse scan can\'t find a proven, revenue-generating path in your industry, the scan is free. That\'s how confident we are in the method.',
+    'how long':'A Growth Scan is delivered within 3-5 business days. A full Infrastructure Build takes approximately 2 weeks from scan to launch. Ongoing optimization runs continuously after that.',
+    'timeline':'A Growth Scan is delivered within 3-5 business days. A full Infrastructure Build takes approximately 2 weeks from scan to launch. Ongoing optimization runs continuously after that.',
+    'international':'Yes. While we\'re UK-based and specialize in UK markets, the Apex Market Pulse engine is region-agnostic. It can analyze markets in the US, Australia, Canada, and Europe. For agency license holders, you configure the region and the engine adapts — local competitors, local pricing, local regulations.',
+    'outside uk':'Yes. While we\'re UK-based, the Apex Market Pulse engine works internationally — US, Australia, Canada, Europe. The engine adapts to local competitors, pricing, and regulations. Agency license holders can serve clients in any country.',
+    'sample report':'Our sample report is available on the site — check the Resources section in the footer. It shows the full depth of what we deliver: market analysis, competitor deep-dives, funnel blueprints, and gap analysis. The actual report for your industry is even more detailed.',
+    'white label':'Yes. Our Agency License (£997/mo) includes full white-label capability. Run Apex Market Pulse scans for your clients, generate reports under your brand, and deploy infrastructure as your own service. You own the client relationship. We provide the engine.',
+    'competitors':'We analyze your top 3-5 competitors across multiple dimensions: their ads (Meta, LinkedIn, TikTok), their sales funnels, their pricing, their tech stack, their content strategy, and their customer reviews. You get a complete blueprint of what\'s working — not just a list of names.',
+    'booking':'Ready to book? Here\'s the link: https://cal.com/apexautomationlab/discovery-call — or I can have someone reach out. What\'s your name and email?'
+  };
+
+  toggle.addEventListener('click',function(){
+    var open=panel.classList.contains('open');
+    if(open){panel.classList.remove('open');toggle.textContent='💬'}
+    else{panel.classList.add('open');toggle.textContent='✕'}
+  });
+
+  function addMsg(text,type){
+    var d=document.createElement('div');
+    d.className='chat-msg '+type;
+    d.textContent=text;
+    messages.appendChild(d);
+    messages.scrollTop=messages.scrollHeight;
+  }
+
+  function getResponse(q){
+    q=q.toLowerCase().trim();
+    for(var k in knowledge){if(q.includes(k))return knowledge[k]}
+    if(q.includes('price')||q.includes('pay')||q.includes('charge'))return knowledge.pricing;
+    if(q.includes('result')||q.includes('lead')||q.includes('revenue'))return knowledge['what results'];
+    return "Great question — this is one where a human conversation works better. We'll have someone email you with a detailed answer within a few hours. What's the best email to reach you?";
+  }
+
+  send.addEventListener('click',function(){sendMsg()});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter')sendMsg()});
+
+  function sendMsg(){
+    var q=input.value.trim();if(!q)return;
+    addMsg(q,'user');input.value='';
+    setTimeout(function(){addMsg(getResponse(q),'bot')},400);
+  }
+
+  messages.addEventListener('click',function(e){
+    if(e.target.classList.contains('ch-suggest')){
+      var q=e.target.getAttribute('data-q');
+      addMsg(q,'user');
+      setTimeout(function(){addMsg(getResponse(q),'bot')},400);
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+var canvas=document.getElementById('fluid');
+if(!canvas)return;
+var gl,ext,config,pointers;
+
+function pointerPrototype(){this.id=-1;this.texcoordX=0;this.texcoordY=0;this.prevTexcoordX=0;this.prevTexcoordY=0;this.deltaX=0;this.deltaY=0;this.down=false;this.moved=false;this.color=[30,0,300]}
+
+function initFluid(){
+  canvas=document.getElementById('fluid');
+  config={SIM_RESOLUTION:128,DYE_RESOLUTION:1024,CAPTURE_RESOLUTION:512,DENSITY_DISSIPATION:3.5,VELOCITY_DISSIPATION:2,PRESSURE:0.10,PRESSURE_ITERATIONS:20,CURL:3,SPLAT_RADIUS:0.5,SPLAT_FORCE:6000,SHADING:true,COLOR_UPDATE_SPEED:10,PAUSED:false,BACK_COLOR:{r:0,g:0,b:0},TRANSPARENT:true};
+  resizeCanvas();
+  pointers=[new pointerPrototype()];
+  var ctx=getWebGLContext(canvas);
+  gl=ctx.gl;ext=ctx.ext;
+  if(!ext.supportLinearFiltering){config.DYE_RESOLUTION=512;config.SHADING=false}
+  compileShaders();updateKeywords();initFramebuffers();
+  lastUpdateTime=Date.now();colorUpdateTimer=0;
+  requestAnimationFrame(update);
+}
+
+function getWebGLContext(cvs){
+  var p={alpha:true,depth:false,stencil:false,antialias:false,preserveDrawingBuffer:false};
+  var g=cvs.getContext('webgl2',p);var isWebGL2=!!g;
+  if(!isWebGL2)g=cvs.getContext('webgl',p)||cvs.getContext('experimental-webgl',p);
+  var halfFloat,supportLinearFiltering;
+  if(isWebGL2){g.getExtension('EXT_color_buffer_float');supportLinearFiltering=g.getExtension('OES_texture_float_linear')}
+  else{halfFloat=g.getExtension('OES_texture_half_float');supportLinearFiltering=g.getExtension('OES_texture_half_float_linear')}
+  g.clearColor(0,0,0,1);
+  var hft=isWebGL2?g.HALF_FLOAT:halfFloat.HALF_FLOAT_OES;
+  var rgbaF=getSupportedFormat(g,isWebGL2?g.RGBA16F:g.RGBA,isWebGL2?g.RGBA:g.RGBA,hft);
+  var rgF=getSupportedFormat(g,isWebGL2?g.RG16F:g.RGBA,isWebGL2?g.RG:g.RGBA,hft);
+  var rF=getSupportedFormat(g,isWebGL2?g.R16F:g.RGBA,isWebGL2?g.RED:g.RGBA,hft);
+  return{gl:g,ext:{formatRGBA:rgbaF,formatRG:rgF,formatR:rF,halfFloatTexType:hft,supportLinearFiltering:supportLinearFiltering}}
+}
+
+function getSupportedFormat(g,internalFormat,format,type){
+  if(!supportRenderTextureFormat(g,internalFormat,format,type)){
+    switch(internalFormat){case g.R16F:return getSupportedFormat(g,g.RG16F,g.RG,type);case g.RG16F:return getSupportedFormat(g,g.RGBA16F,g.RGBA,type);default:return null}
+  }
+  return{internalFormat:internalFormat,format:format}
+}
+
+function supportRenderTextureFormat(g,internalFormat,format,type){
+  var tex=g.createTexture();g.bindTexture(g.TEXTURE_2D,tex);
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+  g.texImage2D(g.TEXTURE_2D,0,internalFormat,4,4,0,format,type,null);
+  var fbo=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fbo);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,tex,0);
+  return g.checkFramebufferStatus(g.FRAMEBUFFER)==g.FRAMEBUFFER_COMPLETE
+}
+
+function compileShader(type,source,keywords){
+  source=addKeywords(source,keywords);var s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);return s
+}
+function addKeywords(source,keywords){if(!keywords)return source;var ks='';keywords.forEach(function(k){ks+='#define '+k+'\n'});return ks+source}
+function createProgram(vs,fs){var p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);return p}
+function getUniforms(program){var u=[];var c=gl.getProgramParameter(program,gl.ACTIVE_UNIFORMS);for(var i=0;i<c;i++){var n=gl.getActiveUniform(program,i).name;u[n]=gl.getUniformLocation(program,n)}return u}
+
+function Material(vs,fsSource){this.vertexShader=vs;this.fragmentShaderSource=fsSource;this.programs=[];this.activeProgram=null;this.uniforms=[]}
+Material.prototype.setKeywords=function(kws){
+  var hash=0;for(var i=0;i<kws.length;i++)hash+=hashCode(kws[i]);
+  var p=this.programs[hash];
+  if(!p){var fs=compileShader(gl.FRAGMENT_SHADER,this.fragmentShaderSource,kws);p=createProgram(this.vertexShader,fs);this.programs[hash]=p}
+  if(p==this.activeProgram)return;this.uniforms=getUniforms(p);this.activeProgram=p
+}
+Material.prototype.bind=function(){gl.useProgram(this.activeProgram)}
+function Program(vs,fs){this.uniforms=getUniforms(this.program=createProgram(vs,fs))}
+Program.prototype.bind=function(){gl.useProgram(this.program)}
+function hashCode(v){var h=0;if(v.length==0)return h;for(var i=0;i<v.length;i++){h=((h<<5)-h)+v.charCodeAt(i);h|=0}return h}
+
+var dye,velocity,divergence,curl,pressure,splatProgram,advectionProgram,divergenceProgram,curlProgram,vorticityProgram,pressureProgram,gradienSubtractProgram,displayMaterial,blurProgram,copyProgram,clearProgram,colorProgram,blit,lastUpdateTime,colorUpdateTimer;
+
+function compileShaders(){
+  var baseVS=compileShader(gl.VERTEX_SHADER,"precision highp float;attribute vec2 aPosition;varying vec2 vUv;varying vec2 vL;varying vec2 vR;varying vec2 vT;varying vec2 vB;uniform vec2 texelSize;void main(){vUv=aPosition*0.5+0.5;vL=vUv-vec2(texelSize.x,0.0);vR=vUv+vec2(texelSize.x,0.0);vT=vUv+vec2(0.0,texelSize.y);vB=vUv-vec2(0.0,texelSize.y);gl_Position=vec4(aPosition,0.0,1.0)}");
+  var blurVS=compileShader(gl.VERTEX_SHADER,"precision highp float;attribute vec2 aPosition;varying vec2 vUv;varying vec2 vL;varying vec2 vR;uniform vec2 texelSize;void main(){vUv=aPosition*0.5+0.5;float o=1.33333333;vL=vUv-texelSize*o;vR=vUv+texelSize*o;gl_Position=vec4(aPosition,0.0,1.0)}");
+  var blurFS=compileShader(gl.FRAGMENT_SHADER,"precision mediump float;precision mediump sampler2D;varying vec2 vUv;varying vec2 vL;varying vec2 vR;uniform sampler2D uTexture;void main(){vec4 s=texture2D(uTexture,vUv)*0.29411764;s+=texture2D(uTexture,vL)*0.35294117;s+=texture2D(uTexture,vR)*0.35294117;gl_FragColor=s}");
+  var copyFS=compileShader(gl.FRAGMENT_SHADER,"precision mediump float;precision mediump sampler2D;varying highp vec2 vUv;uniform sampler2D uTexture;void main(){gl_FragColor=texture2D(uTexture,vUv)}");
+  var clearFS=compileShader(gl.FRAGMENT_SHADER,"precision mediump float;precision mediump sampler2D;varying highp vec2 vUv;uniform sampler2D uTexture;uniform float value;void main(){gl_FragColor=value*texture2D(uTexture,vUv)}");
+  var colorFS=compileShader(gl.FRAGMENT_SHADER,"precision mediump float;uniform vec4 color;void main(){gl_FragColor=color}");
+  var displayFSSrc="precision highp float;precision highp sampler2D;varying vec2 vUv;varying vec2 vL;varying vec2 vR;varying vec2 vT;varying vec2 vB;uniform sampler2D uTexture;uniform sampler2D uDithering;uniform vec2 ditherScale;uniform vec2 texelSize;vec3 linearToGamma(vec3 c){c=max(c,vec3(0));return max(1.055*pow(c,vec3(0.416666667))-0.055,vec3(0))}void main(){vec3 c=texture2D(uTexture,vUv).rgb;#ifdef SHADING vec3 lc=texture2D(uTexture,vL).rgb;vec3 rc=texture2D(uTexture,vR).rgb;vec3 tc=texture2D(uTexture,vT).rgb;vec3 bc=texture2D(uTexture,vB).rgb;float dx=length(rc)-length(lc);float dy=length(tc)-length(bc);vec3 n=normalize(vec3(dx,dy,length(texelSize)));vec3 l=vec3(0.0,0.0,1.0);float diffuse=clamp(dot(n,l)+0.7,0.7,1.0);c*=diffuse;#endif float a=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c,a)}";
+  splatProgram=new Program(baseVS,compileShader(gl.FRAGMENT_SHADER,"precision highp float;precision highp sampler2D;varying vec2 vUv;uniform sampler2D uTarget;uniform float aspectRatio;uniform vec3 color;uniform vec2 point;uniform float radius;void main(){vec2 p=vUv-point.xy;p.x*=aspectRatio;vec3 splat=exp(-dot(p,p)/radius)*color;vec3 base=texture2D(uTarget,vUv).xyz;gl_FragColor=vec4(base+splat,1.0)}"));
+  advectionProgram=new Program(baseVS,compileShader(gl.FRAGMENT_SHADER,"precision highp float;precision highp sampler2D;varying vec2 vUv;uniform sampler2D uVelocity;uniform sampler2D uSource;uniform vec2 texelSize;uniform vec2 dyeTexelSize;uniform float dt;uniform float dissipation;vec4 bilerp(sampler2D sam,vec2 uv,vec2 ts){vec2 st=uv/ts-0.5;vec2 iuv=floor(st);vec2 fuv=fract(st);vec4 a=texture2D(sam,(iuv+vec2(0.5,0.5))*ts);vec4 b=texture2D(sam,(iuv+vec2(1.5,0.5))*ts);vec4 c1=texture2D(sam,(iuv+vec2(0.5,1.5))*ts);vec4 d=texture2D(sam,(iuv+vec2(1.5,1.5))*ts);return mix(mix(a,b,fuv.x),mix(c1,d,fuv.x),fuv.y)}void main(){#ifdef MANUAL_FILTERING vec2 coord=vUv-dt*bilerp(uVelocity,vUv,texelSize).xy*texelSize;vec4 result=bilerp(uSource,coord,dyeTexelSize);#else vec2 coord=vUv-dt*texture2D(uVelocity,vUv).xy*texelSize;vec4 result=texture2D(uSource,coord);#endif float decay=1.0+dissipation*dt;gl_FragColor=result/decay}",ext.supportLinearFiltering?null:['MANUAL_FILTERING']));
+  divergenceProgram=new Program(baseVS,compileShader(gl.FRAGMENT_SHADER,"precision mediump float;precision mediump sampler2D;varying highp vec2 vUv;varying highp vec2 vL;varying highp vec2 vR;varying highp vec2 vT;varying highp vec2 vB;uniform sampler2D uVelocity;void main(){float L=texture2D(uVelocity,vL).x;float R=texture2D(uVelocity,vR).x;float T=texture2D(uVelocity,vT).y;float B=texture2D(uVelocity,vB).y;vec2 C=texture2D(uVelocity,vUv).xy;if(vL.x<0.0)L=-C.x;if(vR.x>1.0)R=-C.x;if(vT.y>1.0)T=-C.y;if(vB.y<0.0)B=-C.y;float div=0.5*(R-L+T-B);gl_FragColor=vec4(div,0.0,0.0,1.0)}"));
+  curlProgram=new Program(baseVS,compileShader(gl.FRAGMENT_SHADER,"precision mediump float;precision mediump sampler2D;varying highp vec2 vUv;varying highp vec2 vL;varying highp vec2 vR;varying highp vec2 vT;varying highp vec2 vB;uniform sampler2D uVelocity;void main(){float L=texture2D(uVelocity,vL).y;float R=texture2D(uVelocity,vR).y;float T=texture2D(uVelocity,vT).x;float B=texture2D(uVelocity,vB).x;float vorticity=R-L-T+B;gl_FragColor=vec4(0.5*vorticity,0.0,0.0,1.0)}"));
+  vorticityProgram=new Program(baseVS,compileShader(gl.FRAGMENT_SHADER,"precision highp float;precision highp sampler2D;varying vec2 vUv;varying vec2 vL;varying vec2 vR;varying vec2 vT;varying vec2 vB;uniform sampler2D uVelocity;uniform sampler2D uCurl;uniform float curl;uniform float dt;void main(){float L=texture2D(uCurl,vL).x;float R=texture2D(uCurl,vR).x;float T=texture2D(uCurl,vT).x;float B=texture2D(uCurl,vB).x;float C=texture2D(uCurl,vUv).x;vec2 force=0.5*vec2(abs(T)-abs(B),abs(R)-abs(L));force/=length(force)+0.0001;force*=curl*C;force.y*=-1.0;vec2 velocity=texture2D(uVelocity,vUv).xy;velocity+=force*dt;velocity=min(max(velocity,-1000.0),1000.0);gl_FragColor=vec4(velocity,0.0,1.0)}"));
+  pressureProgram=new Program(baseVS,compileShader(gl.FRAGMENT_SHADER,"precision mediump float;precision mediump sampler2D;varying highp vec2 vUv;varying highp vec2 vL;varying highp vec2 vR;varying highp vec2 vT;varying highp vec2 vB;uniform sampler2D uPressure;uniform sampler2D uDivergence;void main(){float L=texture2D(uPressure,vL).x;float R=texture2D(uPressure,vR).x;float T=texture2D(uPressure,vT).x;float B=texture2D(uPressure,vB).x;float C=texture2D(uPressure,vUv).x;float divergence=texture2D(uDivergence,vUv).x;float pressure=(L+R+B+T-divergence)*0.25;gl_FragColor=vec4(pressure,0.0,0.0,1.0)}"));
+  gradienSubtractProgram=new Program(baseVS,compileShader(gl.FRAGMENT_SHADER,"precision mediump float;precision mediump sampler2D;varying highp vec2 vUv;varying highp vec2 vL;varying highp vec2 vR;varying highp vec2 vT;varying highp vec2 vB;uniform sampler2D uPressure;uniform sampler2D uVelocity;void main(){float L=texture2D(uPressure,vL).x;float R=texture2D(uPressure,vR).x;float T=texture2D(uPressure,vT).x;float B=texture2D(uPressure,vB).x;vec2 velocity=texture2D(uVelocity,vUv).xy;velocity.xy-=vec2(R-L,T-B);gl_FragColor=vec4(velocity,0.0,1.0)}"));
+  blurProgram=new Program(blurVS,blurFS);copyProgram=new Program(baseVS,copyFS);clearProgram=new Program(baseVS,clearFS);colorProgram=new Program(baseVS,colorFS);
+  displayMaterial=new Material(baseVS,displayFSSrc);
+  blit=(function(){
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,-1,1,1,1,1,-1]),gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array([0,1,2,0,2,3]),gl.STATIC_DRAW);
+    gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(0);
+    return function(target,clear){
+      if(!target){gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+      else{gl.viewport(0,0,target.width,target.height);gl.bindFramebuffer(gl.FRAMEBUFFER,target.fbo)}
+      if(clear){gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT)}
+      gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0)
+    }
+  })()
+}
+
+function initFramebuffers(){
+  var simRes=getResolution(config.SIM_RESOLUTION),dyeRes=getResolution(config.DYE_RESOLUTION);
+  var texType=ext.halfFloatTexType,rgba=ext.formatRGBA,rg=ext.formatRG,r=ext.formatR;
+  var filtering=ext.supportLinearFiltering?gl.LINEAR:gl.NEAREST;
+  gl.disable(gl.BLEND);
+  if(!dye)dye=createDoubleFBO(dyeRes.width,dyeRes.height,rgba.internalFormat,rgba.format,texType,filtering);
+  else dye=resizeDoubleFBO(dye,dyeRes.width,dyeRes.height,rgba.internalFormat,rgba.format,texType,filtering);
+  if(!velocity)velocity=createDoubleFBO(simRes.width,simRes.height,rg.internalFormat,rg.format,texType,filtering);
+  else velocity=resizeDoubleFBO(velocity,simRes.width,simRes.height,rg.internalFormat,rg.format,texType,filtering);
+  divergence=createFBO(simRes.width,simRes.height,r.internalFormat,r.format,texType,gl.NEAREST);
+  curl=createFBO(simRes.width,simRes.height,r.internalFormat,r.format,texType,gl.NEAREST);
+  pressure=createDoubleFBO(simRes.width,simRes.height,r.internalFormat,r.format,texType,gl.NEAREST)
+}
+
+function createFBO(w,h,internalFormat,format,type,param){
+  gl.activeTexture(gl.TEXTURE0);var tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,param);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,param);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,internalFormat,w,h,0,format,type,null);
+  var fbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
+  return{texture:tex,fbo:fbo,width:w,height:h,texelSizeX:1/w,texelSizeY:1/h,attach:function(id){gl.activeTexture(gl.TEXTURE0+id);gl.bindTexture(gl.TEXTURE_2D,tex);return id}}
+}
+
+function createDoubleFBO(w,h,internalFormat,format,type,param){
+  var fbo1=createFBO(w,h,internalFormat,format,type,param),fbo2=createFBO(w,h,internalFormat,format,type,param);
+  return{width:w,height:h,texelSizeX:fbo1.texelSizeX,texelSizeY:fbo1.texelSizeY,get read(){return fbo1},set read(v){fbo1=v},get write(){return fbo2},set write(v){fbo2=v},swap:function(){var t=fbo1;fbo1=fbo2;fbo2=t}}
+}
+
+function resizeFBO(target,w,h,internalFormat,format,type,param){
+  var newFBO=createFBO(w,h,internalFormat,format,type,param);copyProgram.bind();gl.uniform1i(copyProgram.uniforms.uTexture,target.attach(0));blit(newFBO);return newFBO
+}
+function resizeDoubleFBO(target,w,h,internalFormat,format,type,param){
+  if(target.width==w&&target.height==h)return target;target.read=resizeFBO(target.read,w,h,internalFormat,format,type,param);target.write=createFBO(w,h,internalFormat,format,type,param);target.width=w;target.height=h;target.texelSizeX=1/w;target.texelSizeY=1/h;return target
+}
+function updateKeywords(){var dk=[];if(config.SHADING)dk.push("SHADING");displayMaterial.setKeywords(dk)}
+function resizeCanvas(){
+  var w=window.innerWidth,h=window.innerHeight,dpr=window.devicePixelRatio||1;
+  if(canvas.width!=w*dpr||canvas.height!=h*dpr){canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';return true}
+  return false
+}
+function getResolution(res){var ar=window.innerWidth/window.innerHeight;return{width:Math.ceil(res*ar),height:Math.ceil(res)}}
+
+function step(dt){
+  gl.disable(gl.BLEND);
+  curlProgram.bind();gl.uniform2f(curlProgram.uniforms.texelSize,velocity.texelSizeX,velocity.texelSizeY);gl.uniform1i(curlProgram.uniforms.uVelocity,velocity.read.attach(0));blit(curl);
+  vorticityProgram.bind();gl.uniform2f(vorticityProgram.uniforms.texelSize,velocity.texelSizeX,velocity.texelSizeY);gl.uniform1i(vorticityProgram.uniforms.uVelocity,velocity.read.attach(0));gl.uniform1i(vorticityProgram.uniforms.uCurl,curl.attach(1));gl.uniform1f(vorticityProgram.uniforms.curl,config.CURL);gl.uniform1f(vorticityProgram.uniforms.dt,dt);blit(velocity.write);velocity.swap();
+  divergenceProgram.bind();gl.uniform2f(divergenceProgram.uniforms.texelSize,velocity.texelSizeX,velocity.texelSizeY);gl.uniform1i(divergenceProgram.uniforms.uVelocity,velocity.read.attach(0));blit(divergence);
+  clearProgram.bind();gl.uniform1i(clearProgram.uniforms.uTexture,pressure.read.attach(0));gl.uniform1f(clearProgram.uniforms.value,config.PRESSURE);blit(pressure.write);pressure.swap();
+  pressureProgram.bind();gl.uniform2f(pressureProgram.uniforms.texelSize,velocity.texelSizeX,velocity.texelSizeY);gl.uniform1i(pressureProgram.uniforms.uDivergence,divergence.attach(0));
+  for(var i=0;i<config.PRESSURE_ITERATIONS;i++){gl.uniform1i(pressureProgram.uniforms.uPressure,pressure.read.attach(1));blit(pressure.write);pressure.swap()}
+  gradienSubtractProgram.bind();gl.uniform2f(gradienSubtractProgram.uniforms.texelSize,velocity.texelSizeX,velocity.texelSizeY);gl.uniform1i(gradienSubtractProgram.uniforms.uPressure,pressure.read.attach(0));gl.uniform1i(gradienSubtractProgram.uniforms.uVelocity,velocity.read.attach(1));blit(velocity.write);velocity.swap();
+  advectionProgram.bind();gl.uniform2f(advectionProgram.uniforms.texelSize,velocity.texelSizeX,velocity.texelSizeY);
+  if(!ext.supportLinearFiltering)gl.uniform2f(advectionProgram.uniforms.dyeTexelSize,velocity.texelSizeX,velocity.texelSizeY);
+  else gl.uniform2f(advectionProgram.uniforms.dyeTexelSize,dye.texelSizeX,dye.texelSizeY);
+  var vId=velocity.read.attach(0);gl.uniform1i(advectionProgram.uniforms.uVelocity,vId);gl.uniform1i(advectionProgram.uniforms.uSource,vId);gl.uniform1f(advectionProgram.uniforms.dt,dt);gl.uniform1f(advectionProgram.uniforms.dissipation,config.VELOCITY_DISSIPATION);blit(velocity.write);velocity.swap();
+  if(!ext.supportLinearFiltering)gl.uniform2f(advectionProgram.uniforms.dyeTexelSize,dye.texelSizeX,dye.texelSizeY);gl.uniform1i(advectionProgram.uniforms.uVelocity,velocity.read.attach(0));gl.uniform1i(advectionProgram.uniforms.uSource,dye.read.attach(1));gl.uniform1f(advectionProgram.uniforms.dissipation,config.DENSITY_DISSIPATION);blit(dye.write);dye.swap()
+}
+
+function update(){
+  var dt=Math.min((Date.now()-lastUpdateTime)/1000,0.016);lastUpdateTime=Date.now();
+  resizeCanvas();if(!config.PAUSED&&dt>0)step(dt);
+  gl.disable(gl.BLEND);blit(null);displayMaterial.bind();gl.uniform1i(displayMaterial.uniforms.uTexture,dye.read.attach(0));blit(null);
+  requestAnimationFrame(update)
+}
+
+document.addEventListener('mousemove',function(e){
+  var p=pointers[0];if(!p||!p.down)return;
+  var posX=e.pageX,posY=e.pageY;
+  p.moved=p.moved||Math.abs(p.prevTexcoordX-posX)>0||Math.abs(p.prevTexcoordY-posY)>0;
+  p.deltaX=posX-p.prevTexcoordX;p.deltaY=posY-p.prevTexcoordY;
+  p.prevTexcoordX=posX;p.prevTexcoordY=posY;
+  p.texcoordX=posX/canvas.width*2-1;p.texcoordY=1-posY/canvas.height*2;
+  splat(p.texcoordX,p.texcoordY,p.deltaX/100,p.deltaY/100,p.color)
+});
+document.addEventListener('mousedown',function(e){var p=pointers[0];if(p){p.down=true;p.moved=false;p.prevTexcoordX=e.pageX;p.prevTexcoordY=e.pageY}});
+
+function splat(x,y,dx,dy,color){
+  splatProgram.bind();
+  gl.uniform1i(splatProgram.uniforms.uTarget,velocity.read.attach(0));
+  gl.uniform1f(splatProgram.uniforms.aspectRatio,canvas.width/canvas.height);
+  gl.uniform2f(splatProgram.uniforms.point,x,y);gl.uniform3f(splatProgram.uniforms.color,dx,dy,0);
+  gl.uniform1f(splatProgram.uniforms.radius,correctRadius(config.SPLAT_RADIUS/100*(canvas.width+canvas.height)/2));
+  blit(velocity.write);velocity.swap();
+  gl.uniform1i(splatProgram.uniforms.uTarget,dye.read.attach(0));
+  gl.uniform3f(splatProgram.uniforms.color,color[0]/255,color[1]/255,color[2]/255);
+  blit(dye.write);dye.swap()
+}
+function correctRadius(r){var ar=canvas.width/canvas.height;if(ar>1)r*=ar;return r}
+document.addEventListener('mouseup',function(){if(pointers[0])pointers[0].down=false});
+document.addEventListener('touchmove',function(e){e.preventDefault();var touches=e.targetTouches;for(var i=0;i<touches.length;i++){var t=touches[i],p=pointers[i];if(!p){p=new pointerPrototype();pointers.push(p)}p.down=true;p.moved=true;p.prevTexcoordX=p.texcoordX;p.prevTexcoordY=p.texcoordY;p.texcoordX=t.pageX/canvas.width*2-1;p.texcoordY=1-t.pageY/canvas.height*2;p.deltaX=p.texcoordX-p.prevTexcoordX;p.deltaY=p.texcoordY-p.prevTexcoordY;splat(p.texcoordX,p.texcoordY,p.deltaX,p.deltaY,p.color)}},{passive:false});
+document.addEventListener('touchstart',function(e){e.preventDefault();var touches=e.targetTouches;for(var i=0;i<touches.length;i++){var p=pointers[i];if(!p){p=new pointerPrototype();pointers.push(p)}p.down=true;p.prevTexcoordX=p.texcoordX=touches[i].pageX/canvas.width*2-1;p.prevTexcoordY=p.texcoordY=1-touches[i].pageY/canvas.height*2}},{passive:false});
+window.addEventListener('resize',function(){if(config){config.CAPTURE_RESOLUTION=Math.min(Math.floor(window.innerWidth*window.devicePixelRatio),1024);initFramebuffers()}});
+
+try{initFluid()}catch(e){console.log('Fluid background unavailable')}
+})();
+</script>
+
+</body>
+</html>

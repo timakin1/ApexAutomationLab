@@ -1,0 +1,80 @@
+{
+  "id": "dashboard",
+  "name": "Dashboard",
+  "version": "1.2.1",
+  "description": "OA-01 Dashboard is the workspace visual surface with two clear sections: Canvas for publishable artifacts/sites, and Apps for simple HTML/CSS/JS utilities that stay local and are never published.",
+  "home": {
+    "menu": ["reset", "docs"],
+    "banner": {
+      "images": [
+        "assets/banner-dashboard-1.png",
+        "assets/banner-dashboard-2.png",
+        "assets/banner-dashboard-3.png"
+      ],
+      "intervalMs": 3000,
+      "fit": "cover"
+    }
+  },
+  "icon": "dashboard",
+  "templateProfile": "system",
+  "default": true,
+  "canvasMode": "files",
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.status-chip",
+    "display.empty-state",
+    "composite.result-card",
+    "atomic.button"
+  ],
+  "references": [],
+  "appContract": {
+    "version": "2",
+    "role": "platform",
+    "intent": "Provide OA-01, the default workspace Dashboard. Canvas manages publishable artifacts and simple sites. Apps manages local-only HTML/CSS/JS utilities. Plugin-specific apps keep their own isolated dashboards and canvases.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": [
+        "input",
+        "apps",
+        "dashboard",
+        "artifact",
+        "reports",
+        "publish"
+      ]
+    },
+    "sockets": [
+      {
+        "id": "workspace-dashboard-storage",
+        "label": "Workspace Dashboard Storage",
+        "capability": "plugin:workspace-storage",
+        "status": "available",
+        "required": true,
+        "description": "Dashboard Canvas outputs, local Apps, and exports are scoped to the active workspace."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "canvas-export",
+        "label": "Canvas Export",
+        "capability": "canvas:export",
+        "status": "available",
+        "actions": [
+          "dashboard.compose_dashboard"
+        ],
+        "description": "Dashboard Canvas outputs can be rendered, exported, and published without changing another plugin's app state."
+      },
+      {
+        "id": "local-html-apps",
+        "label": "Local HTML Apps",
+        "capability": "dashboard:apps",
+        "status": "available",
+        "description": "Dashboard Apps are stored under output/dashboard/apps/<app-slug>/ as local HTML/CSS/JS utilities and are never published."
+      }
+    ]
+  }
+}

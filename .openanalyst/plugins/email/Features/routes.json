@@ -1,0 +1,52 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "artifact"
+  },
+  {
+    "id": "account",
+    "label": "Account",
+    "enabled": true,
+    "icon": "settings-gear",
+    "kind": "native"
+  },
+  {
+    "id": "campaigns",
+    "label": "Campaigns",
+    "enabled": true,
+    "icon": "mail",
+    "kind": "native",
+    "listTool": "email.list_campaigns",
+    "display": "table",
+    "titleField": "campaignId",
+    "descField": "status"
+  },
+  {
+    "id": "templates",
+    "label": "Templates",
+    "enabled": true,
+    "icon": "panels-top-left",
+    "kind": "native",
+    "listTool": "email.list_templates",
+    "display": "list",
+    "titleField": "name",
+    "descField": "subject"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  },
+  {
+    "id": "canvas",
+    "label": "Canvas",
+    "enabled": true,
+    "icon": "sparkles",
+    "kind": "artifact"
+  }
+]

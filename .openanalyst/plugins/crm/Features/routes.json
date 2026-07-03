@@ -1,0 +1,66 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "artifact"
+  },
+  {
+    "id": "account",
+    "label": "Account",
+    "enabled": true,
+    "icon": "settings-gear",
+    "kind": "native"
+  },
+  {
+    "id": "companies",
+    "label": "Companies",
+    "enabled": true,
+    "icon": "briefcase-business",
+    "kind": "native",
+    "listTool": "crm.list_companies",
+    "detailTool": "crm.get_record",
+    "display": "table",
+    "titleField": "name",
+    "descField": "domain"
+  },
+  {
+    "id": "contacts",
+    "label": "People",
+    "enabled": true,
+    "icon": "users",
+    "kind": "native",
+    "listTool": "crm.list_contacts",
+    "detailTool": "crm.get_contact",
+    "display": "table",
+    "titleField": "name",
+    "descField": "company"
+  },
+  {
+    "id": "pipeline",
+    "label": "Pipeline",
+    "enabled": true,
+    "icon": "analytics",
+    "kind": "native",
+    "listTool": "crm.list_opportunities",
+    "detailTool": "crm.get_record",
+    "display": "list",
+    "titleField": "name",
+    "descField": "stage"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  },
+  {
+    "id": "canvas",
+    "label": "Canvas",
+    "enabled": true,
+    "icon": "sparkles",
+    "kind": "artifact"
+  }
+]

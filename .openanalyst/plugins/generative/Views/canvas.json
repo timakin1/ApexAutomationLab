@@ -1,0 +1,5 @@
+{
+  "view": "canvas",
+  "source": "ts-runtime",
+  "note": "Generate, Library, and Workflows are rendered by the Generative Studio TS runtime blocks."
+}

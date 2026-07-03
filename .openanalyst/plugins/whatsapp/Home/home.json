@@ -1,0 +1,28 @@
+{
+  "title": "OA-WhatsApp",
+  "description": "Scan a WhatsApp Web QR code, keep the provider session available, cache session/message state, and send messages from the OpenAnalyst workspace.",
+  "banner": {
+    "images": ["assets/banner-whatsapp.svg"],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "tools": [
+    {
+      "label": "Connect WhatsApp",
+      "description": "Create or start a WhatsApp provider session and display the QR code for the phone to scan."
+    },
+    {
+      "label": "Sessions",
+      "description": "List, start, stop, inspect, and cache WhatsApp sessions without clearing login state."
+    },
+    {
+      "label": "Messages",
+      "description": "Send text messages and cache recent session history for the UI and AI."
+    }
+  ],
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for QR login or WhatsApp session issues."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://apexautomationlab.co.uk/schemas/pipeline-config.schema.json",
+  "$description": "Pipeline configuration — defines the 5-station execution engine, orchestrator settings, concurrency, retries, and integrations.",
+  "engine": {
+    "name": "Apex Market Pulse",
+    "version": "1.0.0-beta",
+    "pipelineMode": "5-station-sequential",
+    "maxConcurrentPipelines": 10,
+    "maxConcurrentStations": 3,
+    "stationTimeoutMs": 300000,
+    "defaultRegion": "uk",
+    "regions": ["uk", "us", "au", "ca"]
+  },
+  "stations": [
+    {
+      "order": 1,
+      "id": "market-scan",
+      "name": "Market Scan",
+      "description": "Discover competitors, scan their live ads, map their funnels, and audit their content and review strategy.",
+      "timeoutMs": 120000,
+      "dependencies": ["nicheConfig", "regionConfig"],
+      "outputs": ["competitorProfiles", "adLibrary", "funnelMaps", "contentAudit", "reviewAnalysis"],
+      "integrations": ["metaAds", "googleAds", "tiktokAds", "googleMaps"],
+      "retryPolicy": { "maxRetries": 2, "backoffMs": 5000 }
+    },
+    {
+      "order": 2,
+      "id": "gap-report",
+      "name": "Gap Report",
+      "description": "Calculate the revenue gap, identify 3-5 proven strategies being used by competitors, surface the highest-ROI opportunity.",
+      "timeoutMs": 60000,
+      "dependencies": ["marketScanResults", "regionConfig"],
+      "outputs": ["revenueGap", "strategyRankings", "opportunityScore", "recommendedNextStation"],
+      "retryPolicy": { "maxRetries": 1 }
+    },
+    {
+      "order": 3,
+      "id": "offer-build",
+      "name": "Offer Build",
+      "description": "Construct the value proposition, build landing page structure, draft ad creative briefs, and set up the offer architecture.",
+      "timeoutMs": 180000,
+      "dependencies": ["gapReportResults", "nicheConfig"],
+      "outputs": ["valueProposition", "landingPageBrief", "adCreativeBriefs", "offerArchitecture", "pricingStrategy"],
+      "retryPolicy": { "maxRetries": 2, "backoffMs": 3000 }
+    },
+    {
+      "order": 4,
+      "id": "campaign-launch",
+      "name": "Campaign Launch",
+      "description": "Deploy landing pages, launch ad campaigns, activate email/SMS sequences, and connect booking/calendar systems.",
+      "timeoutMs": 300000,
+      "dependencies": ["offerBuildResults", "clientCredentials"],
+      "outputs": ["deployedLandingPage", "activeAdCampaigns", "emailSequences", "smsTriggers", "bookingIntegration"],
+      "integrations": ["metaAdsManager", "googleAdsManager", "emailProvider", "smsProvider", "calDotCom", "shopifyIfEcom"],
+      "retryPolicy": { "maxRetries": 3, "backoffMs": 10000 }
+    },
+    {
+      "order": 5,
+      "id": "revenue-track",
+      "name": "Revenue Track",
+      "description": "Monitor conversion metrics, track booked revenue, calculate ROI, flag underperforming campaigns, and suggest optimisations.",
+      "timeoutMs": 60000,
+      "dependencies": ["campaignLaunchResults"],
+      "outputs": ["revenueDashboard", "roiReport", "optimisationFlags", "nextCycleRecommendations"],
+      "triggers": ["onSchedule:daily", "onSchedule:weekly", "onMetricThreshold"],
+      "retryPolicy": { "maxRetries": 1 }
+    }
+  ],
+  "agents": {
+    "enabled": true,
+    "maxConcurrentAgents": 6,
+    "agentDefinitions": ["content-engine", "ad-performance", "email-nurture", "social-media", "seo", "reporting-analytics"],
+    "dispatchStrategy": "station-gated",
+    "stationAgentMap": {
+      "market-scan": [],
+      "gap-report": [],
+      "offer-build": ["content-engine"],
+      "campaign-launch": ["ad-performance", "email-nurture", "social-media", "seo"],
+      "revenue-track": ["reporting-analytics"]
+    }
+  },
+  "database": {
+    "drawers": {
+      "operator": { "description": "Single client's pipeline data, results, and operational state" },
+      "client": { "description": "Aggregated client data across operators" },
+      "agency": { "description": "Agency-level data, cross-client analytics, playbook versions" },
+      "engine": { "description": "Engine state, template versions, AI prompt history, pipeline runs" }
+    }
+  }
+}

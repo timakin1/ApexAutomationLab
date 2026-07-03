@@ -1,0 +1,87 @@
+{
+  "id": "whatsapp",
+  "name": "WhatsApp",
+  "version": "1.0.22",
+  "seedVersion": "1.0.22",
+  "description": "Connect WhatsApp through a provider-specific QR/API session, keep the phone login available, and cache session/message state for OpenAnalyst UI and AI workflows.",
+  "home": {
+    "menu": ["settings", "docs"],
+    "banner": {
+      "images": ["assets/banner-whatsapp.svg"],
+      "fit": "cover"
+    }
+  },
+  "icon": "whatsapp",
+  "templateProfile": "system",
+  "default": true,
+  "publishTool": "",
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.status-chip",
+    "display.empty-state",
+    "composite.result-card",
+    "atomic.button"
+  ],
+  "references": [],
+  "appContract": {
+    "version": "2",
+    "role": "major_app",
+    "intent": "Operate WhatsApp QR login, provider session management, message sending, cached message/session state, and session status from a first-class OpenAnalyst plugin app.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": ["setup", "credentials", "input", "apps", "dashboard", "reports", "artifact"]
+    },
+    "sockets": [
+      {
+        "id": "whatsapp-connection",
+        "label": "WhatsApp connection",
+        "capability": "whatsapp:connection",
+        "status": "available",
+        "required": true,
+        "provider": "whatsapp",
+        "description": "Prepares the WhatsApp connection automatically when the app needs it."
+      },
+      {
+        "id": "whatsapp-local-auth",
+        "label": "WhatsApp phone session",
+        "capability": "whatsapp:qr-session",
+        "status": "available",
+        "required": true,
+        "provider": "whatsapp-web-js",
+        "description": "Stores the approved WhatsApp phone session for messaging, session status, and agent actions. This is a WhatsApp provider session, not a Product Suite handle."
+      },
+      {
+        "id": "whatsapp-local-cache",
+        "label": "WhatsApp Cached State",
+        "capability": "whatsapp:cached-provider-data",
+        "status": "available",
+        "required": true,
+        "provider": "whatsapp",
+        "description": "Caches session status and recent messages under output/whatsapp for the UI, dashboard, and AI workflows."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "whatsapp-messaging",
+        "label": "WhatsApp Messaging",
+        "capability": "whatsapp:messages",
+        "status": "available",
+        "actions": ["whatsapp.connect_session", "whatsapp.disconnect_session", "whatsapp.send_text", "whatsapp.send_media", "whatsapp.list_messages"],
+        "description": "Send and inspect WhatsApp messages and attachments through the connected session."
+      },
+      {
+        "id": "whatsapp-oa-agent",
+        "label": "WhatsApp OA Agent",
+        "capability": "whatsapp:bot",
+        "status": "available",
+        "actions": ["whatsapp.connection_status", "whatsapp.list_sessions", "whatsapp.list_messages", "whatsapp.send_text", "whatsapp.send_media"],
+        "description": "Bundled OpenAnalyst bot template and plugin agent for WhatsApp DB, message, media, and live-panel automation workflows."
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "canvas",
+    "label": "Canvas",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "artifact"
+  },
+  {
+    "id": "apps",
+    "label": "Apps",
+    "enabled": true,
+    "icon": "layout-grid",
+    "kind": "native"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  }
+]

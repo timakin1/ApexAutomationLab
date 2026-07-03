@@ -1,0 +1,90 @@
+{
+  "$schema": "https://apexautomationlab.co.uk/schemas/region-config.schema.json",
+  "$description": "UK region configuration — currencies, tax, compliance, regulatory bodies, default language, timezone, and market-specific defaults.",
+  "region": "uk",
+  "label": "United Kingdom",
+  "currency": {
+    "code": "GBP",
+    "symbol": "£",
+    "symbolPosition": "prefix",
+    "decimalPlaces": 2,
+    "thousandsSeparator": ","
+  },
+  "locales": {
+    "default": "en-GB",
+    "supported": ["en-GB"]
+  },
+  "timezone": "Europe/London",
+  "tax": {
+    "name": "VAT",
+    "rate": 0.20,
+    "displayAs": "exclVAT",
+    "registrationThreshold": 85000
+  },
+  "compliance": {
+    "dental": {
+      "regulator": "GDC",
+      "regulatorUrl": "https://www.gdc-uk.org",
+      "advertisingRules": "GDC Standards for the Dental Team — Principle 1.5: advertising must be legal, decent, honest and truthful",
+      "requiredDisclaimers": ["gdcRegistrationNumber", "patientTestimonialRules"],
+      "prescriptionOnly": true
+    },
+    "medical-aesthetics": {
+      "regulator": "CQC",
+      "regulatorUrl": "https://www.cqc.org.uk",
+      "advertisingRules": "CAP Code (ASA) — marketing of prescription-only medicines is prohibited; Botox/fillers require CQC registration for prescriber-led clinics",
+      "requiredDisclaimers": ["cqcRegistration", "gmcRegistration", "prescriptionDisclaimer"],
+      "prescriptionOnly": true
+    },
+    "real-estate": {
+      "regulator": "Property Ombudsman / NAEA Propertymark",
+      "regulatorUrl": "https://www.tpos.co.uk",
+      "advertisingRules": "Consumer Protection from Unfair Trading Regulations 2008; CMA guidance on estate agent fees and transparency",
+      "requiredDisclaimers": ["redressScheme", "clientMoneyProtection"]
+    },
+    "home-services": {
+      "regulator": "Various trade bodies (Gas Safe, NICEIC, NAPIT, etc.)",
+      "advertisingRules": "Consumer Rights Act 2015; CAP Code general rules on substantiation and honesty",
+      "requiredDisclaimers": ["tradeAccreditations"]
+    }
+  },
+  "advertisingPlatforms": {
+    "googleAds": {
+      "supported": true,
+      "lsaAvailable": true,
+      "notes": "Google Local Services Ads available for home services and dental"
+    },
+    "metaAds": {
+      "supported": true,
+      "specialCategories": ["dental:healthcare", "medical-aesthetics:healthcare"],
+      "notes": "Healthcare verticals require special ad category declaration"
+    },
+    "tiktokAds": {
+      "supported": true,
+      "restricted": ["dental:prescription-products", "medical-aesthetics:prescription-products"]
+    },
+    "rightmove": {
+      "supported": true,
+      "nicheSpecific": ["real-estate"]
+    },
+    "checkatrade": {
+      "supported": true,
+      "nicheSpecific": ["home-services"]
+    }
+  },
+  "defaultOfferTerms": {
+    "contractMinimum": "3 months",
+    "noticePeriod": "30 days",
+    "setupFee": {
+      "min": 3500,
+      "standard": 4500,
+      "premium": 7500
+    },
+    "monthlyPlatform": {
+      "min": 2000,
+      "standard": 2800,
+      "premium": 5000
+    },
+    "performanceGuarantee": "If our scan cannot find a proven path in your market, the gap report is free"
+  }
+}

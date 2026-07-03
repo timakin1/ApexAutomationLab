@@ -1,0 +1,35 @@
+[
+  {
+    "id": "account",
+    "label": "Dashboard",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "native"
+  },
+  {
+    "id": "calendar",
+    "label": "Calendar",
+    "enabled": true,
+    "icon": "checklist",
+    "kind": "native",
+    "listTool": "marketing.list_entries",
+    "detailTool": "marketing.get_entry",
+    "display": "calendar",
+    "titleField": "title",
+    "descField": "status"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  },
+  {
+    "id": "canvas",
+    "label": "Board",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "artifact"
+  }
+]

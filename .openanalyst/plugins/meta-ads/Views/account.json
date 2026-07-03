@@ -1,0 +1,39 @@
+{
+  "view": "account",
+  "title": "Meta Ads",
+  "sections": [
+    {
+      "id": "connection",
+      "layout": "layout.section",
+      "title": "Ad account",
+      "items": [
+        { "label": "Account", "bind": "meta_ads.connection_status", "field": "accountName" },
+        { "label": "Account ID", "bind": "meta_ads.connection_status", "field": "adAccountId" },
+        { "label": "Currency", "bind": "meta_ads.connection_status", "field": "currency" }
+      ]
+    },
+    {
+      "id": "summary",
+      "layout": "layout.section",
+      "title": "Overview",
+      "items": [
+        { "label": "Spend", "bind": "meta_ads.summary", "field": "spend" },
+        { "label": "ROAS", "bind": "meta_ads.summary", "field": "roas" },
+        { "label": "CPA", "bind": "meta_ads.summary", "field": "costPerConversion,cpa" },
+        { "label": "Campaigns", "from": "meta_ads.list_campaigns", "derive": "count" }
+      ]
+    },
+    {
+      "id": "campaigns",
+      "layout": "layout.section",
+      "title": "Campaigns",
+      "repeat": "meta_ads.list_campaigns",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "name",
+        "statusField": "status"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "No campaigns yet — connect your ad account to pull them." }
+    }
+  ]
+}

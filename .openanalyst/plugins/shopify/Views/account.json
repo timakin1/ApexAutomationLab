@@ -1,0 +1,120 @@
+{
+  "view": "account",
+  "title": "Shopify",
+  "sections": [
+    {
+      "id": "connection",
+      "layout": "layout.section",
+      "title": "Store",
+      "items": [
+        { "label": "Connection", "bind": "auth" },
+        { "label": "Store", "bind": "shopify.connection_status", "field": "shopName" },
+        { "label": "Domain", "bind": "shopify.connection_status", "field": "shopDomain" },
+        { "label": "Currency", "bind": "shopify.connection_status", "field": "currency" }
+      ]
+    },
+    {
+      "id": "sync",
+      "title": "Live sync",
+      "form": {
+        "fields": [],
+        "submitToolName": "shopify.sync",
+        "submitLabel": "Sync now",
+        "note": "Pulls live products, orders, and customers from the configured Shopify store credential and rebuilds the dashboard. Connect your store above first with shop domain, Client ID, and Client Secret."
+      }
+    },
+    {
+      "id": "summary",
+      "layout": "layout.section",
+      "title": "Overview",
+      "items": [
+        { "label": "Revenue", "bind": "shopify.summary", "field": "revenue" },
+        { "label": "Orders", "bind": "shopify.summary", "field": "orderCount,orders" },
+        { "label": "AOV", "bind": "shopify.summary", "field": "aov" },
+        { "label": "Products", "from": "shopify.list_products", "derive": "count" },
+        { "label": "Customers", "bind": "shopify.summary", "field": "customerCount" },
+        { "label": "Low stock", "bind": "shopify.summary", "field": "lowStockCount" }
+      ]
+    },
+    {
+      "id": "products",
+      "layout": "layout.section",
+      "title": "Products",
+      "repeat": "shopify.list_products",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "title",
+        "statusField": "status"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "No products yet — connect your store above, then click Sync now (or ask OpenAnalyst to sync)." }
+    },
+    {
+      "id": "dashboard-focus",
+      "title": "Dashboard focus",
+      "form": {
+        "fields": [
+          {
+            "key": "focus",
+            "label": "Focus",
+            "type": "select",
+            "options": [
+              { "label": "Overview", "value": "overview" },
+              { "label": "Revenue", "value": "revenue" },
+              { "label": "Products", "value": "products" },
+              { "label": "Customers", "value": "customers" },
+              { "label": "Campaigns", "value": "campaigns" },
+              { "label": "Actions", "value": "actions" }
+            ]
+          },
+          {
+            "key": "rangeDays",
+            "label": "Range",
+            "type": "select",
+            "options": [
+              { "label": "Last 7 days", "value": "7" },
+              { "label": "Last 30 days", "value": "30" },
+              { "label": "Last 90 days", "value": "90" }
+            ]
+          }
+        ],
+        "submitToolName": "shopify.set_focus",
+        "submitLabel": "Apply focus",
+        "note": "Re-derives the dashboard view from the existing snapshot — no refetch. Use Sync now above for a fresh live pull."
+      }
+    },
+    {
+      "id": "questions",
+      "layout": "layout.section",
+      "title": "Analysis questions",
+      "repeat": "shopify.list_questions",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "title",
+        "statusField": "focus"
+      },
+      "itemActions": [
+        {
+          "id": "question-load",
+          "label": "Load",
+          "toolName": "shopify.set_focus",
+          "input": {
+            "questionId": { "source": "row", "path": "id" }
+          }
+        }
+      ],
+      "empty": { "componentId": "display.empty-state", "label": "No analysis questions." }
+    },
+    {
+      "id": "history",
+      "layout": "layout.section",
+      "title": "Recent dashboard questions",
+      "repeat": "shopify.list_events",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "question",
+        "statusField": "focus"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "No dashboard questions yet — ask OpenAnalyst to analyze your store." }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Understand",
+  "description": "Scan the open project locally, build a project graph, and explain manifests, agents, prompts, skills, workflows, templates, artifacts, and memory lanes.",
+  "banner": {
+    "images": ["assets/banner-understand.svg"],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "tools": [
+    {
+      "label": "Scan project",
+      "description": "Build or refresh the local project graph."
+    },
+    {
+      "label": "Explain",
+      "description": "Summarize workflows, prompt roles, status, and project structure."
+    },
+    {
+      "label": "Read graph",
+      "description": "Return the stored project graph for AI grounding."
+    }
+  ],
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for local graph, scan, or explanation issues."
+  }
+}

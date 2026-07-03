@@ -1,0 +1,25 @@
+[
+  {
+    "id": "account",
+    "label": "Studio",
+    "route": "account",
+    "enabled": true,
+    "icon": "palette",
+    "kind": "native"
+  },
+  {
+    "id": "canvas",
+    "label": "Preview",
+    "route": "canvas",
+    "enabled": true,
+    "icon": "sparkles",
+    "kind": "artifact"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  }
+]

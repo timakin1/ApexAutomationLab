@@ -1,0 +1,93 @@
+{
+  "id": "email",
+  "name": "10x Email",
+  "version": "1.2.2",
+  "description": "Campaign-first 10x email operations on the active project's Product Suite handle: campaigns, domain email-identity health, sender profiles, templates, per-campaign email rules, delivery timeline, and campaign dashboards. Every read/write uses the project-bound Product Suite handle; all writes are confirmed-gated before they touch the control plane. There is deliberately no send tool. Live responses are normalized into output/email state, SQLite, and dashboard artifacts for UI and AI reuse.",
+  "home": {
+    "menu": ["settings", "reset", "docs"],
+    "banner": {
+      "images": ["assets/banner-email.svg"],
+      "fit": "cover"
+    }
+  },
+  "icon": "mail",
+  "templateProfile": "system",
+  "default": true,
+  "publishTool": "",
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.status-chip",
+    "display.empty-state",
+    "composite.result-card",
+    "atomic.button"
+  ],
+  "references": [],
+  "appContract": {
+    "version": "2",
+    "role": "major_app",
+    "intent": "Operate campaign email through the active project's Product Suite handle without inventing a separate auth path. Reads and writes are gated by the plugin's existing confirmation and validation tools and cached into output/email state/artifacts.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": [
+        "setup",
+        "credentials",
+        "input",
+        "apps",
+        "dashboard",
+        "reports",
+        "artifact"
+      ]
+    },
+    "sockets": [
+      {
+        "id": "10x-email-control-plane",
+        "label": "10x Email Control Plane",
+        "capability": "10x:email",
+        "status": "available",
+        "required": true,
+        "provider": "10x",
+        "description": "Campaign, domain, sender, template, rule, and event operations use only the active project's Product Suite handle."
+      },
+      {
+        "id": "email-selected-campaign",
+        "label": "Selected Campaign State",
+        "capability": "email:workspace-state",
+        "status": "available",
+        "required": true,
+        "description": "Selected campaign id, UI state, normalized rows, and dashboard context are persisted locally in output/email state, workspace SQLite, or dashboard artifacts."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "email-confirmation-gates",
+        "label": "Email Confirmation Gates",
+        "capability": "email:write-gates",
+        "status": "available",
+        "required": true,
+        "actions": [
+          "email.gate_campaign_create",
+          "email.gate_campaign_status",
+          "email.gate_rule_write",
+          "email.gate_sender_upsert",
+          "email.gate_template_write"
+        ],
+        "description": "All campaign email writes stay behind existing validation and confirmation gates."
+      },
+      {
+        "id": "email-dashboard-canvas",
+        "label": "10x Email Dashboard",
+        "capability": "dashboard:compose",
+        "status": "available",
+        "actions": [
+          "email.compose_dashboard"
+        ],
+        "description": "10x Email can compose its own dashboard canvas from normalized live campaign data."
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "meta-ads",
+  "name": "Meta Ads",
+  "version": "1.0.4",
+  "description": "Connect a provider-specific Meta ad account and read its performance. Fetched campaigns, ad sets, ads, audiences, account profiles, images, and analytics are cached under output/meta-ads so the account view, campaign views, dashboard, and AI reuse the same data.",
+  "home": {
+    "menu": ["settings", "reset", "docs"],
+    "banner": {
+      "images": ["assets/banner-meta-ads.svg"],
+      "fit": "cover"
+    }
+  },
+  "icon": "meta-ads",
+  "templateProfile": "system",
+  "default": true,
+  "publishTool": "",
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.status-chip",
+    "display.empty-state",
+    "composite.result-card",
+    "atomic.button"
+  ],
+  "references": [],
+  "appContract": {
+    "version": "2",
+    "role": "major_app",
+    "intent": "Operate Meta Ads as a provider-account campaign performance app with Marketing API token setup, file-driven cached data, and output/meta-ads dashboard canvas.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": [
+        "setup",
+        "credentials",
+        "input",
+        "apps",
+        "dashboard",
+        "reports",
+        "artifact"
+      ]
+    },
+    "sockets": [
+      {
+        "id": "meta-ads-account",
+        "label": "Meta Ads Account",
+        "capability": "meta:ads",
+        "status": "available",
+        "required": true,
+        "provider": "meta",
+        "description": "Campaign reads use the plugin's provider-specific Meta Marketing API token and selected ad account. This is not a Product Suite handle."
+      },
+      {
+        "id": "meta-ads-cache",
+        "label": "Meta Ads Cached Data",
+        "capability": "meta:cached-provider-data",
+        "status": "available",
+        "required": true,
+        "provider": "meta",
+        "description": "Fetched campaigns, audiences, ads, account profiles, images, and analytics are normalized into output/meta-ads cached data."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "meta-ads-dashboard-canvas",
+        "label": "Meta Ads Dashboard",
+        "capability": "dashboard:compose",
+        "status": "available",
+        "actions": [
+          "meta_ads.compose_dashboard"
+        ],
+        "description": "Meta Ads composes campaign dashboards only within its own canvas."
+      }
+    ]
+  }
+}

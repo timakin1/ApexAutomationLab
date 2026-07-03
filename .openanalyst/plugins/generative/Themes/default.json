@@ -1,0 +1,12 @@
+{
+  "id": "generative.default",
+  "name": "Generative Studio",
+  "enabled": true,
+  "tokens": {
+    "accent": "#7c3aed",
+    "surface": "panel",
+    "mediaRadius": 8,
+    "thumbnailRatio": "1 / 1"
+  }
+}
+

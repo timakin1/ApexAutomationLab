@@ -1,0 +1,133 @@
+{
+  "id": "10x-publish",
+  "name": "10X Publish",
+  "version": "1.0.1",
+  "description": "End-to-end 10X Handle onboarding, page planning, live-site canvas editing, and publishing through the Product Suite handle bound to the active project.",
+  "home": {
+    "menu": ["settings", "reset", "docs"],
+    "banner": {
+      "images": ["assets/banner-1.png", "assets/banner-2.png"],
+      "intervalMs": 3000,
+      "fit": "cover"
+    }
+  },
+  "bundle": {
+    "shape": ".openanalyst/plugins/<id>/manifest.json",
+    "installPath": ".openanalyst/plugins/10x-publish",
+    "sourcePath": "packages/plugin-10x-handle/openanalyst-plugin",
+    "ui": "packages/plugin-apps/publish/dist",
+    "fileDriven": {
+      "agents": "Agents/*.md",
+      "skills": "Skills/*.md",
+      "tools": "Tools/*.md",
+      "mcp": "MCP/*.md",
+      "views": "Views/*.json",
+      "schedules": "Schedule/*.md",
+      "scripts": "Scripts/*",
+      "resources": "Resources/*",
+      "migrations": "Migrations/*.sql"
+    },
+    "engineOwnedFolders": ["Context", "Knowledge", "Memory", "Learnings"]
+  },
+  "runtime": {
+    "credentials": "central-product-suite",
+    "context": "experimental_openanalyst.tenxControlPlane",
+    "handle": "project-bound-product-suite-handle",
+    "perPluginCredentialStore": false
+  },
+  "icon": "link",
+  "templateProfile": "system",
+  "liveUrl": "https://{handle}.10x.in/",
+  "publishTool": "handle.publish",
+  "default": true,
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.status-chip",
+    "display.empty-state",
+    "composite.result-card",
+    "atomic.button"
+  ],
+  "references": [],
+  "appContract": {
+    "version": "2",
+    "role": "major_app",
+    "intent": "Operate the end-to-end 10X Handle app: onboard a user, resolve the Product Suite handle bound to the active project, generate a static HTML/CSS/JS site, edit it in Canvas, and publish it live through the configured 10X platform account.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": ["setup", "input", "apps", "dashboard", "artifact", "publish"]
+    },
+    "sockets": [
+      {
+        "id": "active-10x-handle",
+        "label": "Active 10X Handle",
+        "capability": "10x:handle",
+        "status": "available",
+        "required": true,
+        "provider": "10x",
+        "description": "The Product Suite handle bound to the active project is used for preview, live URL resolution, MCP calls, and publish commands. This app must not silently fall back to another account handle."
+      },
+      {
+        "id": "10x-platform-account",
+        "label": "10X Platform Account",
+        "capability": "10x:account",
+        "status": "available",
+        "required": true,
+        "provider": "10x",
+        "description": "The central Product Suite account discovers handles and stores JWT/PAT context. Live handle MCP calls use the saved handle PAT when required."
+      },
+      {
+        "id": "workspace-plugin-storage",
+        "label": "Workspace Plugin Storage",
+        "capability": "plugin:workspace-storage",
+        "status": "available",
+        "required": true,
+        "description": "Plans, page records, canvas artifacts, annotations, and local state stay isolated under output/10x-publish."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "design-library",
+        "label": "OpenAnalyst Designs",
+        "appId": "10x-design",
+        "capability": "design:templates",
+        "status": "available",
+        "description": "Theme, layout, rules, and template references can guide generated static pages."
+      },
+      {
+        "id": "canvas-annotations",
+        "label": "Canvas Annotations",
+        "capability": "artifact:annotations",
+        "status": "available",
+        "description": "User annotations on the HTML artifact are converted into editable feedback for republish cycles."
+      },
+      {
+        "id": "publish-mcp",
+        "label": "10X Publish MCP",
+        "capability": "10x:publish",
+        "status": "available",
+        "required": true,
+        "actions": ["handle.publish", "handle.publish_html"],
+        "description": "Approved page HTML is published through the active project's handle MCP/tool route without AI in the final publish step."
+      }
+    ],
+    "orchestrates": [
+      {
+        "pluginId": "10x-design",
+        "label": "10X Design",
+        "capability": "design:templates",
+        "description": "Provides reusable design rules and template references for Handle pages."
+      },
+      {
+        "pluginId": "10x-memory",
+        "label": "10X Memory",
+        "capability": "10xmemory:workspace",
+        "description": "Supplies trusted project, company, and workspace context when available."
+      }
+    ]
+  }
+}

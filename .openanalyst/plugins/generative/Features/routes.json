@@ -1,0 +1,33 @@
+[
+  {
+    "id": "generate",
+    "label": "Generate",
+    "route": "generate",
+    "enabled": true,
+    "icon": "sparkles",
+    "kind": "artifact"
+  },
+  {
+    "id": "library",
+    "label": "Library",
+    "route": "library",
+    "enabled": true,
+    "icon": "photo",
+    "kind": "artifact"
+  },
+  {
+    "id": "account",
+    "label": "Account",
+    "route": "account",
+    "enabled": true,
+    "icon": "settings-gear",
+    "kind": "native"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  }
+]

@@ -1,0 +1,233 @@
+{
+  "view": "account",
+  "title": "CRM",
+  "sections": [
+    {
+      "id": "summary",
+      "layout": "layout.section",
+      "title": "Overview",
+      "items": [
+        { "label": "Companies", "bind": "crm.summary", "field": "companyCount" },
+        { "label": "People", "bind": "crm.summary", "field": "personCount" },
+        { "label": "Open deals", "bind": "crm.summary", "field": "openOpportunities" },
+        { "label": "Pipeline", "bind": "crm.summary", "field": "pipelineValue" },
+        { "label": "Won", "bind": "crm.summary", "field": "wonValue" }
+      ]
+    },
+    {
+      "id": "tenx-platform-sync",
+      "title": "Project-bound Product Suite MCP",
+      "form": {
+        "fields": [
+          { "key": "filter", "label": "Tool filter", "type": "text", "placeholder": "crm, pages, analytics, contacts" },
+          { "key": "limit", "label": "Tool limit", "type": "text", "placeholder": "200" }
+        ],
+        "submitToolName": "crm.tenx_platform_tools",
+        "submitLabel": "Discover project tools",
+        "note": "Uses only the active project's Product Suite handle from Product Suite Settings. CRM does not ask for separate 10X auth; it snapshots returned MCP tools into CRM-owned state. To import handle CRM/contact/company/opportunity data, discover tools here, then call only exact returned tool names through crm.tenx_platform_call and normalize returned records into CRM."
+      }
+    },
+    {
+      "id": "projects",
+      "layout": "layout.section",
+      "title": "Projects",
+      "repeat": "crm.list_projects",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "name",
+        "statusField": "status"
+      },
+      "itemActions": [
+        {
+          "id": "project-open",
+          "label": "Open",
+          "toolName": "crm.switch_project",
+          "input": { "projectId": { "source": "row", "path": "id" } }
+        }
+      ],
+      "empty": { "componentId": "display.empty-state", "label": "No projects yet — create one below." }
+    },
+    {
+      "id": "new-project",
+      "title": "New project",
+      "form": {
+        "fields": [
+          { "key": "name", "label": "Project name", "type": "text", "required": true },
+          { "key": "icon", "label": "Icon", "type": "text", "placeholder": "crm" },
+          { "key": "currency", "label": "Currency", "type": "text", "placeholder": "USD" }
+        ],
+        "submitToolName": "crm.create_project",
+        "submitLabel": "Create project",
+        "note": "Seeds the standard Companies / People / Pipeline objects and default views, then makes it active."
+      }
+    },
+    {
+      "id": "objects",
+      "layout": "layout.section",
+      "title": "Objects",
+      "repeat": "crm.list_objects",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "label",
+        "statusField": "singular"
+      },
+      "itemActions": [
+        {
+          "id": "object-open",
+          "label": "Open table",
+          "toolName": "crm.set_object_active",
+          "input": {
+            "object": { "source": "row", "path": "key" },
+            "makeActive": { "source": "args", "path": "", "fallback": true }
+          }
+        },
+        {
+          "id": "object-deactivate",
+          "label": "Deactivate",
+          "toolName": "crm.set_object_active",
+          "input": {
+            "object": { "source": "row", "path": "key" },
+            "active": { "source": "args", "path": "", "fallback": false }
+          }
+        }
+      ],
+      "empty": { "componentId": "display.empty-state", "label": "No objects yet." }
+    },
+    {
+      "id": "new-object",
+      "title": "New object",
+      "form": {
+        "fields": [
+          { "key": "label", "label": "Plural label", "type": "text", "required": true, "placeholder": "Properties" },
+          { "key": "singular", "label": "Singular", "type": "text", "required": true, "placeholder": "Property" },
+          { "key": "icon", "label": "Icon", "type": "text", "placeholder": "crm" },
+          { "key": "titleField", "label": "Title field key", "type": "text", "placeholder": "name" }
+        ],
+        "submitToolName": "crm.create_object",
+        "submitLabel": "Create object",
+        "note": "Adds a custom object with a seeded title field; records are addable immediately."
+      }
+    },
+    {
+      "id": "add-field",
+      "title": "Add a field",
+      "form": {
+        "fields": [
+          { "key": "object", "label": "Object key", "type": "text", "required": true, "placeholder": "company" },
+          { "key": "label", "label": "Field label", "type": "text", "required": true },
+          {
+            "key": "type",
+            "label": "Type",
+            "type": "select",
+            "options": [
+              { "label": "Text", "value": "text" },
+              { "label": "Long text", "value": "textarea" },
+              { "label": "Select", "value": "select" },
+              { "label": "Currency", "value": "currency" },
+              { "label": "Date", "value": "date" },
+              { "label": "Number", "value": "number" },
+              { "label": "Boolean", "value": "boolean" },
+              { "label": "Relation", "value": "relation" }
+            ]
+          },
+          { "key": "metaType", "label": "Rich type (optional)", "type": "text", "placeholder": "RATING, EMAILS, MULTI_SELECT, FORMULA…" },
+          { "key": "options", "label": "Select options (Label:value, …)", "type": "text", "placeholder": "New:new, Won:won, Lost:lost" },
+          { "key": "relationTo", "label": "Relation target object", "type": "text", "placeholder": "company" },
+          { "key": "formula", "label": "Formula (computed)", "type": "text", "placeholder": "amount * probability / 100" },
+          { "key": "currencyCode", "label": "Currency code", "type": "text", "placeholder": "INR" },
+          { "key": "required", "label": "Required", "type": "toggle" },
+          { "key": "unique", "label": "Unique", "type": "toggle" }
+        ],
+        "submitToolName": "crm.add_field",
+        "submitLabel": "Add field",
+        "note": "Adds a custom column to an object. A rich metaType is mapped down to a base render type; relationTo / formula build relation / computed fields."
+      }
+    },
+    {
+      "id": "fields",
+      "layout": "layout.section",
+      "title": "Fields (active object)",
+      "repeat": "crm.list_records",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "title",
+        "statusField": "object"
+      },
+      "itemActions": [
+        {
+          "id": "field-remove",
+          "label": "Remove",
+          "toolName": "crm.remove_field",
+          "risk": "destructive",
+          "input": {
+            "object": { "source": "row", "path": "object" },
+            "key": { "source": "row", "path": "key" }
+          },
+          "confirm": { "title": "Remove this field?", "description": "This strips its values from existing records." }
+        }
+      ],
+      "empty": { "componentId": "display.empty-state", "label": "No records yet for the active object." }
+    },
+    {
+      "id": "add-record",
+      "title": "Add a record",
+      "form": {
+        "fields": [
+          {
+            "key": "object",
+            "label": "Object",
+            "type": "select",
+            "required": true,
+            "options": [
+              { "label": "Company", "value": "company" },
+              { "label": "Contact", "value": "person" },
+              { "label": "Deal", "value": "opportunity" }
+            ]
+          },
+          { "key": "values", "label": "Values (JSON: { \"name\": \"Acme\", \"amount\": 50000 })", "type": "textarea", "placeholder": "{ \"name\": \"Acme Renewal\", \"stage\": \"new\", \"amount\": 50000, \"company\": \"Acme\" }" }
+        ],
+        "submitToolName": "crm.add_record",
+        "submitLabel": "Add record",
+        "note": "Creates related rows (e.g. company) on the fly; enforces required + unique fields."
+      }
+    },
+    {
+      "id": "import",
+      "title": "Import records",
+      "form": {
+        "fields": [
+          {
+            "key": "object",
+            "label": "Into object",
+            "type": "select",
+            "required": true,
+            "options": [
+              { "label": "Company", "value": "company" },
+              { "label": "Contact", "value": "person" },
+              { "label": "Deal", "value": "opportunity" }
+            ]
+          },
+          {
+            "key": "data",
+            "label": "Paste CSV (header row) or a JSON array",
+            "type": "textarea",
+            "placeholder": "name,email,company,jobTitle\nMaya Chen,maya@northwind.com,Northwind,VP Marketing"
+          },
+          { "key": "dedupeOn", "label": "Dedupe on field", "type": "text", "placeholder": "email" }
+        ],
+        "submitToolName": "crm.import_records",
+        "submitLabel": "Import",
+        "note": "Bulk-import into any object. Creates related rows as needed; saved locally to CRM runtime storage/output."
+      }
+    },
+    {
+      "id": "crm-surface",
+      "title": "Table & Kanban",
+      "crm": {
+        "from": "crm.render_block",
+        "submitToolName": "crm.command"
+      },
+      "note": "The rich object table + drag-drop kanban board. Requires the one resolveAccountBlocks `crm` branch (see plugin gaps); until then the panel is fully functional via the forms/cards/stats above."
+    }
+  ]
+}

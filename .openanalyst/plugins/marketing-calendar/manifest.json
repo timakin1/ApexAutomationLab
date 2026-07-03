@@ -1,0 +1,79 @@
+{
+  "id": "marketing-calendar",
+  "name": "Marketing Calendar",
+  "version": "1.5.1",
+  "description": "Plan campaigns across a marketing calendar - channels, audiences, offers, and timing in one place. The account view shows the schedule; the canvas composes a calendar view on request. Calendar entries, imports, media references, and dashboard artifacts normalize into output/marketing-calendar files and SQLite.",
+  "home": {
+    "menu": ["settings", "reset", "docs"],
+    "banner": {
+      "images": ["assets/banner-marketing-calendar.svg"],
+      "fit": "cover"
+    }
+  },
+  "icon": "task",
+  "templateProfile": "system",
+  "default": true,
+  "publishTool": "",
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.status-chip",
+    "display.empty-state",
+    "composite.result-card",
+    "atomic.button"
+  ],
+  "references": [],
+  "appContract": {
+    "version": "2",
+    "role": "major_app",
+    "intent": "Operate a workspace-local marketing calendar with optional external calendar synchronization and an isolated campaign planning canvas.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": [
+        "setup",
+        "credentials",
+        "input",
+        "apps",
+        "dashboard",
+        "reports",
+        "artifact"
+      ]
+    },
+    "sockets": [
+      {
+        "id": "marketing-calendar-state",
+        "label": "Marketing Calendar State",
+        "capability": "marketing:workspace-state",
+        "status": "available",
+        "required": true,
+        "description": "Campaign calendar entries, imported calendar data, media references, and local links are stored inside the active workspace."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "google-calendar-sync",
+        "label": "Google Calendar Sync",
+        "capability": "calendar:external-sync",
+        "status": "available",
+        "actions": [
+          "marketing.upsert_external"
+        ],
+        "description": "External Google Calendar links are handled through the plugin's declared MCP and upsert flow."
+      },
+      {
+        "id": "marketing-dashboard-canvas",
+        "label": "Marketing Calendar Dashboard",
+        "capability": "dashboard:compose",
+        "status": "available",
+        "actions": [
+          "marketing.compose_calendar"
+        ],
+        "description": "Marketing Calendar can compose its own campaign calendar board."
+      }
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "view": "account",
+  "title": "10x Email",
+  "sections": [
+    {
+      "id": "summary",
+      "layout": "layout.section",
+      "title": "Campaigns",
+      "items": [
+        { "label": "Campaigns", "from": "email.list_campaigns", "derive": "count", "arrayField": "campaigns" },
+        { "label": "Active", "from": "email.list_campaigns", "derive": "count", "arrayField": "campaigns", "where": "status=ACTIVE" },
+        { "label": "Drafts", "from": "email.list_campaigns", "derive": "count", "arrayField": "campaigns", "where": "status=DRAFT" },
+        { "label": "Senders", "from": "email.list_senders", "derive": "count", "arrayField": "senders" },
+        { "label": "Templates", "from": "email.list_templates", "derive": "count", "arrayField": "templates" }
+      ]
+    },
+    {
+      "id": "campaigns",
+      "layout": "layout.section",
+      "title": "Campaign Operations",
+      "repeat": "email.list_campaigns",
+      "field": "campaigns",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "campaignId",
+        "statusField": "status"
+      },
+      "itemActions": [
+        {
+          "id": "campaign-open",
+          "label": "Open",
+          "toolName": "email.open_campaign",
+          "input": { "campaignId": { "source": "row", "path": "campaignId" } }
+        }
+      ],
+      "empty": { "componentId": "display.empty-state", "label": "No campaigns yet — create one below." }
+    },
+    {
+      "id": "create-campaign",
+      "title": "Create Campaign",
+      "form": {
+        "fields": [
+          { "key": "campaignId", "label": "Campaign ID", "type": "text", "required": true },
+          {
+            "key": "goalType",
+            "label": "Goal Type",
+            "type": "select",
+            "required": true,
+            "options": [
+              { "label": "Product sale", "value": "PRODUCT_SALE" },
+              { "label": "Lead capture", "value": "LEAD_CAPTURE" },
+              { "label": "Newsletter", "value": "NEWSLETTER" },
+              { "label": "Affiliate clickout", "value": "AFFILIATE_CLICKOUT" },
+              { "label": "App install", "value": "APP_INSTALL" }
+            ]
+          },
+          {
+            "key": "status",
+            "label": "Status",
+            "type": "select",
+            "required": true,
+            "options": [
+              { "label": "Draft", "value": "DRAFT" },
+              { "label": "Active", "value": "ACTIVE" },
+              { "label": "Paused", "value": "PAUSED" }
+            ]
+          },
+          { "key": "trackingPreset", "label": "Tracking Preset", "type": "text" },
+          { "key": "conversionEventType", "label": "Conversion Event", "type": "text" },
+          { "key": "primarySlug", "label": "Primary Slug", "type": "text" },
+          { "key": "primaryLink", "label": "Primary Link", "type": "text" },
+          { "key": "confirmed", "label": "Confirmed", "type": "toggle" }
+        ],
+        "submitToolName": "email.gate_campaign_create",
+        "submitLabel": "Create Campaign",
+        "note": "Confirmed-gated. The gate validates + builds the body; only on ok:true does OpenAnalyst call the live email.create_campaign route."
+      }
+    },
+    {
+      "id": "domain-health",
+      "layout": "layout.section",
+      "title": "Domain Identity",
+      "repeat": "email.list_domains",
+      "field": "domains",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "domain",
+        "statusField": "status"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "No domains on this account yet." }
+    },
+    {
+      "id": "domain-reconcile",
+      "title": "Reconcile Domain Identity",
+      "form": {
+        "fields": [
+          { "key": "domain", "label": "Domain", "type": "text", "required": true, "placeholder": "example.com" },
+          { "key": "confirmed", "label": "Confirmed", "type": "toggle" }
+        ],
+        "submitToolName": "email.gate_domain_reconcile",
+        "submitLabel": "Reconcile Domain",
+        "note": "Confirmed-gated. On ok:true OpenAnalyst calls the live email.reconcile_domain route (account-scoped, empty body)."
+      }
+    },
+    {
+      "id": "sender-upsert",
+      "title": "Create or Update Sender",
+      "form": {
+        "fields": [
+          { "key": "senderId", "label": "Sender ID", "type": "text", "required": true },
+          { "key": "domain", "label": "Domain", "type": "text", "required": true, "placeholder": "example.com" },
+          {
+            "key": "localPart",
+            "label": "Local Part",
+            "type": "select",
+            "required": true,
+            "options": [
+              { "label": "noreply", "value": "noreply" },
+              { "label": "notifications", "value": "notifications" },
+              { "label": "calendar", "value": "calendar" },
+              { "label": "support", "value": "support" },
+              { "label": "hello", "value": "hello" }
+            ]
+          },
+          { "key": "displayName", "label": "Display Name", "type": "text" },
+          { "key": "replyTo", "label": "Reply To", "type": "text" },
+          { "key": "purposesJson", "label": "Purposes JSON", "type": "textarea", "placeholder": "[\"PRODUCT_NOTIFICATION\"]" },
+          { "key": "enabled", "label": "Enabled", "type": "toggle" },
+          { "key": "confirmed", "label": "Confirmed", "type": "toggle" }
+        ],
+        "submitToolName": "email.gate_sender_upsert",
+        "submitLabel": "Save Sender",
+        "note": "Confirmed-gated; the local part must be one of the 10x allowed set. On ok:true OpenAnalyst calls the live email.upsert_sender route."
+      }
+    },
+    {
+      "id": "senders",
+      "layout": "layout.section",
+      "title": "Sender Profiles",
+      "repeat": "email.list_senders",
+      "field": "senders",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "senderId",
+        "statusField": "status"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "No sender profiles yet — add one above." }
+    },
+    {
+      "id": "template-create",
+      "title": "Create Template",
+      "form": {
+        "fields": [
+          { "key": "templateId", "label": "Template ID", "type": "text", "required": true },
+          { "key": "name", "label": "Name", "type": "text", "required": true },
+          { "key": "subject", "label": "Subject", "type": "text", "required": true },
+          { "key": "html", "label": "HTML", "type": "textarea", "required": true },
+          { "key": "text", "label": "Text", "type": "textarea", "required": true },
+          { "key": "confirmed", "label": "Confirmed", "type": "toggle" }
+        ],
+        "submitToolName": "email.gate_template_write",
+        "submitLabel": "Create Template",
+        "note": "Confirmed-gated. On ok:true OpenAnalyst calls the live email.create_template route."
+      }
+    },
+    {
+      "id": "template-update",
+      "title": "Update Template",
+      "form": {
+        "fields": [
+          { "key": "templateId", "label": "Template ID", "type": "text", "required": true },
+          { "key": "name", "label": "Name", "type": "text", "required": true },
+          { "key": "subject", "label": "Subject", "type": "text", "required": true },
+          { "key": "html", "label": "HTML", "type": "textarea", "required": true },
+          { "key": "text", "label": "Text", "type": "textarea", "required": true },
+          { "key": "confirmed", "label": "Confirmed", "type": "toggle" }
+        ],
+        "submitToolName": "email.gate_template_write",
+        "submitLabel": "Update Template",
+        "note": "Confirmed-gated. On ok:true OpenAnalyst calls the live email.update_template route with the existing templateId."
+      }
+    },
+    {
+      "id": "templates",
+      "layout": "layout.section",
+      "title": "Templates",
+      "repeat": "email.list_templates",
+      "field": "templates",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "name",
+        "statusField": "subject"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "No templates yet — create one above." }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Presentations",
+  "description": "Create, edit, preview, reorder, and export slide decks from workspace-local state with a live canvas preview.",
+  "banner": {
+    "images": ["assets/banner-presentations.svg"],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "tools": [
+    {
+      "label": "Decks",
+      "description": "Create, list, open, update, and delete decks."
+    },
+    {
+      "label": "Slides",
+      "description": "Add, update, delete, reorder, and build slides from outlines."
+    },
+    {
+      "label": "Export",
+      "description": "Export decks from the plugin's local state and preview canvas."
+    }
+  ],
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for deck, slide, preview, or export issues."
+  }
+}

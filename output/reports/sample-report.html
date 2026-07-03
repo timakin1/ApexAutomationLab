@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Sample Market Intelligence Report — UK Dental Practices | Apex Automation Lab" name="title"/>
+<meta content="See the depth of an Apex Market Pulse report. 8 sections of market intelligence — competitor analysis, funnel blueprints, gap analysis, and revenue projections." name="description"/>
+<title>Sample Report: UK Dental Market Intelligence | Apex Automation Lab</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff6ec7'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2300cfff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='16,2 30,13 30,27 16,22 2,27 2,13' fill='url(%23g)'/%3E%3C/svg%3E"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700&family=Geist:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;font-family:sans-serif}
+body{margin:0;color:#333;background:#08080c;min-height:100%;font-family:'Inter',Arial,sans-serif;font-size:14px;line-height:20px;cursor:none}
+a,button{cursor:none}
+.page-wrapper{position:relative;z-index:1}
+.cursor-dot{pointer-events:none;z-index:10002;position:fixed;top:0;left:0;width:20px;height:20px;border-radius:50%;mix-blend-mode:difference;background:#fff;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+.cursor-dot.hover{width:40px;height:40px}
+
+/* Report layout */
+.report-container{max-width:860px;margin:0 auto;padding:60px 24px}
+.report-cover{text-align:center;padding:100px 20px 60px;border-bottom:1px solid #222;margin-bottom:60px}
+.report-cover .badge{display:inline-block;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.3);border-radius:20px;color:#a855f7;font-family:'Geist',sans-serif;font-size:.75rem;padding:6px 16px;margin-bottom:24px;letter-spacing:.1em;text-transform:uppercase}
+.report-cover h1{font-family:'Geist',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.15;margin:0 0 16px;background:linear-gradient(90deg,#ff6ec7,#00cfff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.report-cover .meta{color:#666;font-size:.85rem;margin-bottom:12px}
+.report-cover .price-tag{display:inline-block;background:rgba(255,110,199,0.08);border:1px dashed rgba(255,110,199,0.3);border-radius:8px;color:#ff6ec7;font-family:'Geist',sans-serif;font-size:1rem;font-weight:600;padding:10px 24px;margin-top:20px}
+
+.report-section{margin-bottom:64px;padding:32px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.report-section:last-child{border-bottom:none}
+.report-section h2{color:#fff;font-family:'Geist',sans-serif;font-size:1.6rem;margin:0 0 12px}
+.report-section .section-num{font-family:'Exo 2',sans-serif;font-size:.75rem;letter-spacing:.15em;color:#a855f7;text-transform:uppercase;margin-bottom:8px}
+.report-section p{color:#ccc;font-size:.95rem;line-height:1.75;margin:0 0 16px}
+.report-section .insight-box{background:#0d0d12;border-left:3px solid #a855f7;border-radius:0 8px 8px 0;padding:20px 24px;margin:20px 0}
+.report-section .insight-box h4{color:#fff;font-family:'Geist',sans-serif;font-size:1rem;margin:0 0 8px}
+.report-section .insight-box p{color:#bbb;font-size:.9rem;margin:0}
+
+.metric-grid{display:flex;flex-wrap:wrap;gap:20px;margin:24px 0}
+.metric-card{background:#0d0d12;border:1px solid #222;border-radius:10px;padding:24px;flex:1;min-width:180px;text-align:center}
+.metric-card .num{font-size:2rem;font-weight:800;font-family:'Geist',sans-serif;background:linear-gradient(90deg,#ff6ec7,#00cfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.metric-card .lbl{color:#888;font-size:.8rem;margin-top:6px}
+
+.comp-card{background:#0d0d12;border:1px solid #222;border-radius:12px;padding:28px;margin:20px 0}
+.comp-card h4{color:#a855f7;font-family:'Geist',sans-serif;font-size:1.05rem;margin:0 0 4px}
+.comp-card .comp-sub{color:#666;font-size:.8rem;margin-bottom:16px}
+.comp-card .comp-row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}
+.comp-card .comp-tag{background:rgba(255,255,255,0.04);border-radius:6px;padding:8px 12px;font-size:.82rem;color:#ccc}
+.comp-card .comp-tag strong{color:#fff}
+
+.gated{background:rgba(0,0,0,0.3);border:1px dashed #333;border-radius:12px;padding:36px 28px;text-align:center;margin:30px 0;position:relative}
+.gated::before{content:'🔒';font-size:2rem;display:block;margin-bottom:12px}
+.gated h4{color:#a855f7;font-family:'Geist',sans-serif;font-size:1.1rem;margin:0 0 8px}
+.gated p{color:#888;font-size:.9rem;margin:0 0 20px;line-height:1.6}
+
+.gradient-button{background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;border-radius:10px;padding:16px 40px;font-family:'Geist',sans-serif;font-size:.95rem;font-weight:600;text-decoration:none;transition:all .3s;display:inline-block;position:relative;overflow:hidden}
+.gradient-button::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent,rgba(255,255,255,0.1),transparent);transform:rotate(45deg) translate(-100%,-100%);transition:transform .6s}
+.gradient-button:hover::after{transform:rotate(45deg) translate(100%,100%)}
+.gradient-button:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(168,85,247,0.3)}
+
+.gradient-button.outline{background:transparent;color:#a855f7;border:2px solid #a855f7}
+.gradient-button.outline:hover{background:rgba(168,85,247,0.1)}
+.gradient-button.outline::after{display:none}
+
+.report-footer-cta{background:rgba(168,85,247,0.03);border:1px solid rgba(168,85,247,0.15);border-radius:16px;padding:48px 32px;text-align:center;margin:60px 0 0}
+.report-footer-cta h2{color:#fff;font-family:'Geist',sans-serif;font-size:1.6rem;margin:0 0 12px}
+.report-footer-cta p{color:#999;margin:0 0 28px;font-size:.95rem}
+
+/* Back nav */
+.report-nav{background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 24px;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:16px}
+.report-nav a{color:#a855f7;text-decoration:none;font-family:'Geist',sans-serif;font-size:.85rem;font-weight:500;transition:color .2s}
+.report-nav a:hover{color:#c084fc}
+.report-nav .rn-sep{color:#333}
+
+/* Chat widget */
+.chat-widget{position:fixed;bottom:24px;right:24px;z-index:10001;font-family:'Inter',sans-serif}
+.chat-toggle{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#7c3aed);border:none;color:#fff;font-size:1.4rem;cursor:none;box-shadow:0 4px 20px rgba(168,85,247,0.3);transition:all .2s;display:flex;align-items:center;justify-content:center}
+.chat-toggle:hover{transform:scale(1.08)}
+.chat-panel{display:none;position:absolute;bottom:72px;right:0;width:340px;max-height:480px;background:rgba(12,12,18,0.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.chat-panel.open{display:flex;flex-direction:column}
+.chat-header{background:rgba(168,85,247,0.1);padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:10px}
+.chat-header .ch-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#fff}
+.chat-header .ch-name{color:#fff;font-family:'Geist',sans-serif;font-size:.9rem;font-weight:600}.chat-header .ch-status{color:#4ade80;font-size:.7rem}
+.chat-messages{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;max-height:300px}
+.chat-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:.85rem;line-height:1.5}
+.chat-msg.bot{background:rgba(168,85,247,0.1);color:#ddd;align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:rgba(255,255,255,0.06);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-input-row{display:flex;border-top:1px solid rgba(255,255,255,0.06);padding:12px 16px;gap:8px}
+.chat-input-row input{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;outline:none}
+.chat-input-row input:focus{border-color:#a855f7}
+.chat-input-row button{background:linear-gradient(135deg,#a855f7,#7c3aed);border:none;border-radius:8px;padding:10px 16px;color:#fff;font-family:'Geist',sans-serif;font-size:.8rem;font-weight:600;cursor:none}
+
+@media (max-width:767px){body{cursor:auto}a,button{cursor:pointer}.cursor-dot{display:none}.report-container{padding:40px 16px}.chat-panel{width:calc(100vw - 48px);right:-8px}}
+</style>
+</head>
+<body>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="page-wrapper">
+
+<div class="report-nav">
+<a href="index.html">← Back to Apex</a><span class="rn-sep">|</span><span style="color:#888;font-size:.8rem">Sample Report — UK Dental Market</span>
+</div>
+
+<div class="report-container">
+
+<div class="report-cover">
+<span class="badge">Apex Market Pulse</span>
+<h1>UK Dental Market<br>Intelligence Report</h1>
+<p class="meta">Confidential | Prepared July 2026</p>
+<div class="price-tag">This report normally costs £499. Yours is free — because once you see the numbers, you'll want the system that produces them.</div>
+</div>
+
+<div class="report-section">
+<div class="section-num">Section 1</div>
+<h2>Executive Summary</h2>
+<div class="metric-grid">
+<div class="metric-card"><div class="num">87/100</div><div class="lbl">Market Viability Score</div></div>
+<div class="metric-card"><div class="num">£5.2B</div><div class="lbl">UK Private Dental Market</div></div>
+<div class="metric-card"><div class="num">8.4%</div><div class="lbl">Annual Growth Rate</div></div>
+<div class="metric-card"><div class="num">3</div><div class="lbl">Dominant Players Identified</div></div>
+</div>
+<div class="insight-box">
+<h4>Top Finding</h4>
+<p>The highest-performing UK private dental practices use a specific funnel combination: Facebook lead ads → phone consultation → in-practice booking. Practices using this model report 12-15% conversion from lead to booked patient, compared to the industry average of 3-5%. The gap between top performers and the average practice represents an estimated £8,000-25,000/month in unrealized revenue for a typical single-location practice. The market is growing, the competitors are active, and the playbook to replicate their success is fully mapped in this report.</p>
+</div>
+</div>
+
+<div class="report-section">
+<div class="section-num">Section 2</div>
+<h2>Market Snapshot</h2>
+<p>The UK private dental market is valued at approximately £5.2 billion with consistent 8.4% annual growth driven by NHS waiting list migration, cosmetic dentistry demand, and increased patient willingness to pay for premium care. Demand peaks in Q1 (New Year health resolutions) and Q3 (pre-summer cosmetic work), with predictable seasonal dips in August and late December.</p>
+<div class="metric-grid">
+<div class="metric-card"><div class="num">58%</div><div class="lbl">Patients willing to switch for better experience</div></div>
+<div class="metric-card"><div class="num">£2,800</div><div class="lbl">Average patient LTV (private practice)</div></div>
+<div class="metric-card"><div class="num">34%</div><div class="lbl">Growth in cosmetic dentistry searches (YoY)</div></div>
+</div>
+<p style="color:#888;font-size:.85rem;margin-top:12px">Sources: Google Trends 5-year trajectory, GDC registrant data, industry reports, public financial filings of listed dental groups.</p>
+</div>
+
+<div class="report-section">
+<div class="section-num">Section 3</div>
+<h2>Top Competitor Deep-Dives</h2>
+<p>We analyzed three top-performing UK private dental practices with the strongest digital presence and highest estimated patient acquisition volumes. Identities anonymized for this sample report — <strong>full names and direct URLs unlocked in the complete report.</strong></p>
+
+<div class="comp-card">
+<h4>Competitor A — "The Facebook Dominator"</h4>
+<p class="comp-sub">Estimated patient volume: 35-50 new patients/month via digital channels</p>
+<div class="comp-row">
+<span class="comp-tag"><strong>23</strong> active Meta ads</span>
+<span class="comp-tag"><strong>Webinar + consult</strong> funnel</span>
+<span class="comp-tag">Ad spend est. <strong>£3,200/mo</strong></span>
+<span class="comp-tag">Uses <strong>Typeform → Calendly → [CRM REDACTED]</strong></span>
+</div>
+<p style="color:#ccc;font-size:.88rem;margin-top:12px">Primary acquisition channel: Facebook Lead Ads. Ad angle: "Free Smile Consultation." Landing page: dedicated microsite with before/after gallery. Email sequence: 9 touches over 14 days — educational content, social proof, urgency (limited slots). Estimated conversion: 12-14% from lead to booked consultation. <strong>Full ad creatives, exact email copy, and complete funnel architecture unlocked in the paid report.</strong></p>
+</div>
+
+<div class="comp-card">
+<h4>Competitor B — "The Google Dominator"</h4>
+<p class="comp-sub">Estimated patient volume: 25-40 new patients/month via digital channels</p>
+<div class="comp-row">
+<span class="comp-tag"><strong>Google LSA + PPC</strong> primary</span>
+<span class="comp-tag"><strong>Booking engine</strong> on site</span>
+<span class="comp-tag">Ad spend est. <strong>£4,800/mo</strong></span>
+<span class="comp-tag">Uses <strong>WordPress → [BOOKING TOOL REDACTED]</strong></span>
+</div>
+<p style="color:#ccc;font-size:.88rem;margin-top:12px">Dominates local search with 200+ Google reviews (4.8★). Google Local Services Ads + Google Ads covering "private dentist [location]" and "cosmetic dentist near me." Landing page conversion estimated at 8-10% from search to booked appointment. Retargeting: Facebook and display network for visitors who viewed specific treatment pages. <strong>Exact keyword portfolio, ad copy, and retargeting setup unlocked in the paid report.</strong></p>
+</div>
+
+<div class="comp-card">
+<h4>Competitor C — "The Content Authority"</h4>
+<p class="comp-sub">Estimated patient volume: 20-30 new patients/month via digital channels</p>
+<div class="comp-row">
+<span class="comp-tag"><strong>YouTube + Instagram</strong> primary</span>
+<span class="comp-tag"><strong>DM → consult</strong> funnel</span>
+<span class="comp-tag">Content: <strong>3x/week</strong></span>
+<span class="comp-tag">Uses <strong>Shopify → [CHAT REDACTED] → [CRM REDACTED]</strong></span>
+</div>
+<p style="color:#ccc;font-size:.88rem;margin-top:12px">YouTube channel with 12K subscribers — treatment explainers, patient journeys, behind-the-scenes. Instagram: 85K followers — before/after content, Q&A stories, patient testimonials. Automated DM response → consultation booking. Average customer LTV: £4,200 over 18 months. Email nurture: 12 touches pre-consultation. <strong>Content calendar, DM automation flow, and full email sequence unlocked in the paid report.</strong></p>
+</div>
+</div>
+
+<div class="report-section">
+<div class="section-num">Section 4</div>
+<h2>Positioning Map</h2>
+<p>The UK dental market reveals a clear underserved segment: premium experience at accessible pricing (£2,500-4,000 treatment range). Most competitors cluster in "basic NHS-adjacent" or "luxury cosmetic" — the middle ground has fewer than 3 strong competitors in most regions.</p>
+<div class="insight-box">
+<h4>Key Insight</h4>
+<p>Competitor A (Facebook Dominator) and Competitor B (Google Dominator) occupy distinct acquisition channels with minimal overlap. This means a practice entering the market can dominate a single channel rather than fighting both — and the playbook for each channel is now fully documented. A multi-channel strategy combining Facebook lead ads + Google LSA would capture patients both actively searching AND passively browsing — a gap none of the current top performers have closed.</p>
+</div>
+<p style="color:#888;font-size:.85rem">Full positioning quadrant with pricing × quality matrix and competitor placement unlocked in the paid report.</p>
+</div>
+
+<div class="report-section">
+<div class="section-num">Section 5</div>
+<h2>The Funnel Blueprint</h2>
+<p>Based on the aggregate data from the top 3 performers, here is the funnel architecture producing the highest patient acquisition volumes:</p>
+<div class="insight-box">
+<h4>Highest-Performing Funnel Pattern</h4>
+<p><strong>Facebook Lead Ad → Instant Phone Consultation → In-Practice Booking</strong><br><br>
+Step 1: Lead ad with "Free Smile Consultation" or "See Your New Smile in 60 Seconds" angle.<br>
+Step 2: Instant call-back (within 5 minutes) via AI receptionist or trained front desk.<br>
+Step 3: Phone consultation — qualification + value-building + appointment booking.<br>
+Step 4: Email/SMS confirmation + pre-appointment nurture (3 touches over 48 hours).<br>
+Step 5: In-practice consultation → treatment plan presentation → close.<br><br>
+Estimated funnel math: 1,000 ad clicks → 80-120 leads → 40-55 phone consultations → 12-18 booked appointments → 8-12 treatment plans accepted.<br><br>
+<strong>Full conversion rate data per stage, exact ad copy, phone consultation script, and email sequence unlocked in the paid report.</strong></p>
+</div>
+</div>
+
+<div class="report-section">
+<div class="section-num">Section 6</div>
+<h2>The Gap Analysis</h2>
+<div class="metric-grid">
+<div class="metric-card"><div class="num">3-5%</div><div class="lbl">Average practice conversion (lead to booked)</div></div>
+<div class="metric-card"><div class="num">12-15%</div><div class="lbl">Top performer conversion (lead to booked)</div></div>
+<div class="metric-card"><div class="num">£8K-25K</div><div class="lbl">Monthly revenue gap (single practice)</div></div>
+</div>
+<p>For a practice currently generating 50 leads/month with a 4% conversion rate and £3,500 average treatment value: closing the gap to 12% conversion would represent an additional £14,000/month — £168,000/year — from the same lead volume and ad spend. The gap is not in getting more leads. It's in converting the leads you already have, using the same funnel architecture your top competitors already rely on.</p>
+</div>
+
+<div class="report-section">
+<div class="gated">
+<h4>Section 7 — Recommended Build</h4>
+<p>This section contains the specific infrastructure recommendation: what to replicate from each competitor, what to improve, and what to ignore — prioritized by ROI. It includes the exact landing page structure, ad angles, and campaign configuration.</p>
+<a href="https://cal.com/apexautomationlab/discovery-call" class="gradient-button">Unlock the Full Report — Book a Call</a>
+</div>
+</div>
+
+<div class="report-section">
+<div class="section-num">Section 8</div>
+<h2>The Investment</h2>
+<div class="metric-grid">
+<div class="metric-card"><div class="num">£15K-40K</div><div class="lbl">DIY cost (3-6 months, trial & error)</div></div>
+<div class="metric-card"><div class="num">£15K</div><div class="lbl">Apex Infrastructure Build</div></div>
+<div class="metric-card"><div class="num">2 weeks</div><div class="lbl">Time to launch (Apex)</div></div>
+</div>
+<p>Building this yourself: 3-6 months of trial and error, £15K-40K in wasted ad spend while learning, a full-time hire or agency retainer for execution, and no guarantee of results. With Apex: the research is already done. The blueprint is built on live market data, not guesswork. The infrastructure is deployed in 2 weeks. Your ad spend becomes investment, not experimentation.</p>
+</div>
+
+<div class="report-footer-cta">
+<h2>You've seen the market intelligence.<br>Now get the infrastructure that turns it into revenue.</h2>
+<p>The report told you what to do. We build it. The scan that proves it works is the first thing you buy.</p>
+<a href="https://cal.com/apexautomationlab/discovery-call" class="gradient-button">Book Your Discovery Call</a>
+<a href="index.html" class="gradient-button outline" style="margin-left:12px">Back to Apex</a>
+</div>
+
+</div>
+
+<div class="chat-widget" id="chatWidget">
+<button class="chat-toggle" id="chatToggle">💬</button>
+<div class="chat-panel" id="chatPanel">
+<div class="chat-header"><div class="ch-avatar">A</div><div class="ch-name">Apex Assistant</div><div class="ch-status">● Online</div></div>
+<div class="chat-messages" id="chatMessages">
+<div class="chat-msg bot">Want a report like this for your industry?</div>
+</div>
+<div class="chat-input-row"><input type="text" id="chatInput" placeholder="Type here..."/><button id="chatSend">Send</button></div>
+</div>
+</div>
+
+</div>
+<script>
+(function(){var cd=document.getElementById('cursorDot');if(!cd)return;var mx=0,my=0,cx=0,cy=0;document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});function uc(){cx+=(mx-cx)*0.15;cy+=(my-cy)*0.15;cd.style.left=cx+'px';cd.style.top=cy+'px';requestAnimationFrame(uc)}requestAnimationFrame(uc);document.querySelectorAll('a,button,.comp-card,.metric-card,.chat-toggle').forEach(function(e){e.addEventListener('mouseenter',function(){cd.classList.add('hover')});e.addEventListener('mouseleave',function(){cd.classList.remove('hover')})})})();
+</script>
+<script>
+(function(){var t=document.getElementById('chatToggle'),p=document.getElementById('chatPanel'),m=document.getElementById('chatMessages'),i=document.getElementById('chatInput'),s=document.getElementById('chatSend');if(!t||!p)return;t.addEventListener('click',function(){var o=p.classList.contains('open');if(o){p.classList.remove('open');t.textContent='💬'}else{p.classList.add('open');t.textContent='✕'}});function am(tx,ty){var d=document.createElement('div');d.className='chat-msg '+ty;d.textContent=tx;m.appendChild(d);m.scrollTop=m.scrollHeight}s.addEventListener('click',function(){var q=i.value.trim();if(!q)return;am(q,'user');i.value='';setTimeout(function(){am("Great — we'll have someone reach out about your industry. What's your email?",'bot')},400)});i.addEventListener('keydown',function(e){if(e.key==='Enter')s.click()})})();
+</script>
+</body>
+</html>

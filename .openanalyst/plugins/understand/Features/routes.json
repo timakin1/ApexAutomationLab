@@ -1,0 +1,16 @@
+[
+  {
+    "id": "account",
+    "label": "Project Graph",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "native"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  }
+]

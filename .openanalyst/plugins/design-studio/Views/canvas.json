@@ -1,0 +1,11 @@
+{
+  "view": "canvas",
+  "title": "Design Preview",
+  "blank": true,
+  "empty": {
+    "componentId": "display.empty-state",
+    "label": "Start a design run in the Studio tab (or ask OpenAnalyst). A validated run's HTML renders here with Preview, Code, Export, and Publish controls.",
+    "composeTool": "design_studio.preview"
+  },
+  "sections": []
+}

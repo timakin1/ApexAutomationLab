@@ -1,0 +1,43 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "native"
+  },
+  {
+    "id": "account",
+    "label": "Account",
+    "enabled": true,
+    "icon": "settings-gear",
+    "kind": "native"
+  },
+  {
+    "id": "products",
+    "label": "Products",
+    "enabled": true,
+    "icon": "storefront",
+    "kind": "native",
+    "listTool": "shopify.list_products",
+    "detailTool": "shopify.get_product",
+    "display": "cards",
+    "titleField": "title",
+    "descField": "status",
+    "imageField": "image"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  },
+  {
+    "id": "canvas",
+    "label": "Canvas",
+    "enabled": true,
+    "icon": "sparkles",
+    "kind": "artifact"
+  }
+]

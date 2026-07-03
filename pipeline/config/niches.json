@@ -1,0 +1,290 @@
+{
+  "$schema": "https://apexautomationlab.co.uk/schemas/niches.schema.json",
+  "$version": "1.0.0",
+  "$description": "Niche definitions for Apex Market Pulse pipeline. Each niche defines the business vertical, its personas, revenue levers, competitor discovery parameters, and what Apex tracks and builds.",
+  "niches": {
+    "dental": {
+      "id": "dental",
+      "displayName": "Dental Practices",
+      "icon": "tooth",
+      "shortName": "Dental",
+      "description": "UK private and mixed dental practices looking to fill appointment books with high-value treatment plan patients.",
+      "regions": ["uk", "us", "au", "ca"],
+      "defaultRegion": "uk",
+      "personas": [
+        {
+          "id": "practice-owner",
+          "label": "Practice Owner / Principal Dentist",
+          "painPoints": [
+            "Too many NHS patients, not enough private revenue",
+            "Marketing agencies that don't understand dentistry",
+            "Can't measure ROI on ad spend",
+            "Treatment plan conversion is stuck at 30-40%"
+          ],
+          "triggerPhrases": [
+            "need more implant patients",
+            "how do I get more private patients",
+            "dental marketing that actually works",
+            "competitors getting all the invisalign cases"
+          ]
+        },
+        {
+          "id": "practice-manager",
+          "label": "Practice Manager",
+          "painPoints": [
+            "Overwhelmed managing multiple marketing vendors",
+            "Can't prove marketing ROI to the principal",
+            "Treatment coordinator underperforming",
+            "Gap between new patient calls and actual bookings"
+          ]
+        }
+      ],
+      "revenueLevers": {
+        "primaryMetric": "treatment-plan-value",
+        "primaryUnit": "£",
+        "calculations": {
+          "monthlyRevenue": "newPatients * conversionRate * avgTreatmentValue",
+          "targetGap": "topCompetitorRevenue - currentRevenue",
+          "roiMultiplier": "monthlyRevenue / monthlyPlatformCost"
+        }
+      },
+      "competitorDiscovery": {
+        "sources": ["metaAds", "googleAds", "tiktokAds", "googleMaps", "nhsWebsite", "gdcRegister"],
+        "searchTerms": [
+          "private dentist near me",
+          "dental implants {city}",
+          "invisalign provider {city}",
+          "cosmetic dentist {city}",
+          "emergency dentist {city}"
+        ],
+        "reviewPlatforms": ["google", "nhsChoices", "trustpilot", "whatclinic"],
+        "rankingSignals": [
+          "cqcRating",
+          "gdcSpecialistRegistration",
+          "googleReviewCount",
+          "googleReviewScore",
+          "websiteSpeed",
+          "socialFollowing"
+        ]
+      },
+      "pipelineTemplate": "standard-5-station",
+      "reportTemplate": "dental-report",
+      "marketMultiplier": 1.15,
+      "defaultMonthlyPlatformCost": 2500,
+      "defaultSetupCost": 4500
+    },
+    "real-estate": {
+      "id": "real-estate",
+      "displayName": "Estate & Letting Agents",
+      "icon": "building",
+      "shortName": "Real Estate",
+      "description": "UK estate and letting agents looking to win more instructions and command higher fees through data-backed marketing infrastructure.",
+      "regions": ["uk", "us", "au", "ca"],
+      "defaultRegion": "uk",
+      "personas": [
+        {
+          "id": "agency-owner",
+          "label": "Agency Owner / Director",
+          "painPoints": [
+            "Fee pressure from online/hybrid agents",
+            "Can't compete with Purplebricks on marketing spend",
+            "Valuation-to-instruction conversion is dropping",
+            "Local competitors are outspending on Rightmove and social"
+          ],
+          "triggerPhrases": [
+            "how do I get more valuations",
+            "competing with online estate agents",
+            "estate agent marketing that works",
+            "need more instructions this quarter"
+          ]
+        },
+        {
+          "id": "branch-manager",
+          "label": "Branch / Sales Manager",
+          "painPoints": [
+            "Listings pipeline drying up",
+            "Can't prove marketing ROI to the director",
+            "Negotiators spending too much time on cold outreach",
+            "Falling behind competitor who's everywhere on social"
+          ]
+        }
+      ],
+      "revenueLevers": {
+        "primaryMetric": "instructions-per-month",
+        "primaryUnit": "instructions",
+        "calculations": {
+          "monthlyRevenue": "newInstructions * avgFee * completionRate",
+          "targetGap": "topCompetitorRevenue - currentRevenue",
+          "roiMultiplier": "monthlyRevenue / monthlyPlatformCost"
+        }
+      },
+      "competitorDiscovery": {
+        "sources": ["metaAds", "googleAds", "rightmove", "zoopla", "onthemarket", "googleMaps"],
+        "searchTerms": [
+          "estate agent {city}",
+          "sell my house {city}",
+          "property valuation {city}",
+          "letting agent {city}",
+          "best estate agent {area}"
+        ],
+        "reviewPlatforms": ["google", "trustpilot", "allagents", "feefo"],
+        "rankingSignals": [
+          "rightmoveListings",
+          "googleReviewScore",
+          "googleReviewCount",
+          "timeToSell",
+          "percentageOfAskingPrice",
+          "socialFollowing"
+        ]
+      },
+      "pipelineTemplate": "standard-5-station",
+      "reportTemplate": "estate-agent-report",
+      "marketMultiplier": 1.1,
+      "defaultMonthlyPlatformCost": 3000,
+      "defaultSetupCost": 5000
+    },
+    "home-services": {
+      "id": "home-services",
+      "displayName": "Home Services & Trades",
+      "icon": "wrench",
+      "shortName": "Home Services",
+      "description": "UK home service businesses — HVAC, plumbing, roofing, electrical, cleaning, landscaping — looking to fill job schedules with qualified, high-value leads.",
+      "regions": ["uk", "us", "au", "ca"],
+      "defaultRegion": "uk",
+      "personas": [
+        {
+          "id": "business-owner",
+          "label": "Business Owner / Director",
+          "painPoints": [
+            "Paying for leads that don't convert to jobs",
+            "Checkatrade / Rated People eating margins",
+            "Can't scale because owner does everything",
+            "Competitors underpricing and winning on price alone"
+          ],
+          "triggerPhrases": [
+            "need more leads for my trade business",
+            "tired of paying for bad leads",
+            "how do I get more 5-star reviews",
+            "competitor is always booked, how do they do it"
+          ]
+        },
+        {
+          "id": "operations-manager",
+          "label": "Operations / Office Manager",
+          "painPoints": [
+            "Phone ringing with tyre-kickers, not real jobs",
+            "Engineers sitting idle between jobs",
+            "Can't track where leads come from",
+            "Manual booking process losing customers"
+          ]
+        }
+      ],
+      "revenueLevers": {
+        "primaryMetric": "jobs-completed-per-month",
+        "primaryUnit": "jobs",
+        "calculations": {
+          "monthlyRevenue": "jobsCompleted * avgJobValue",
+          "targetGap": "topCompetitorRevenue - currentRevenue",
+          "roiMultiplier": "monthlyRevenue / monthlyPlatformCost"
+        }
+      },
+      "competitorDiscovery": {
+        "sources": ["googleAds", "googleLSA", "metaAds", "checkatrade", "trustatrader", "ratedPeople", "googleMaps"],
+        "searchTerms": [
+          "plumber near me",
+          "boiler repair {city}",
+          "emergency electrician {city}",
+          "roofer {city}",
+          "cleaner near me",
+          "landscape gardener {city}",
+          "hvac repair {city}"
+        ],
+        "reviewPlatforms": ["google", "checkatrade", "trustatrader", "trustpilot", "ratedPeople"],
+        "rankingSignals": [
+          "googleReviewScore",
+          "googleReviewCount",
+          "checkatradeReviews",
+          "googleLSAStatus",
+          "responseTime",
+          "websiteSpeed"
+        ]
+      },
+      "pipelineTemplate": "standard-5-station",
+      "reportTemplate": "home-services-report",
+      "marketMultiplier": 1.05,
+      "defaultMonthlyPlatformCost": 2000,
+      "defaultSetupCost": 3500
+    },
+    "medical-aesthetics": {
+      "id": "medical-aesthetics",
+      "displayName": "Medical Aesthetics & Clinics",
+      "icon": "sparkles",
+      "shortName": "Medical Aesthetics",
+      "description": "UK medical aesthetics clinics, medspas, and practitioners looking to fill consultation calendars with high-LTV treatment patients.",
+      "regions": ["uk", "us", "au", "ca"],
+      "defaultRegion": "uk",
+      "personas": [
+        {
+          "id": "clinic-owner",
+          "label": "Clinic Owner / Medical Director",
+          "painPoints": [
+            "Instagram followers don't convert to bookings",
+            "Competing on price in a race to the bottom",
+            "Marketing agencies that don't understand aesthetics regulation",
+            "Patient retention is poor after first treatment"
+          ],
+          "triggerPhrases": [
+            "need more aesthetics patients",
+            "how to market a medical aesthetics clinic",
+            "social media not bringing in bookings",
+            "competitor clinic always fully booked"
+          ]
+        },
+        {
+          "id": "clinic-manager",
+          "label": "Clinic / Practice Manager",
+          "painPoints": [
+            "Can't track which content drives consultations",
+            "DMs taking too much time, low conversion",
+            "No structured follow-up for unconverted enquiries",
+            "Seasonal dips killing revenue"
+          ]
+        }
+      ],
+      "revenueLevers": {
+        "primaryMetric": "consultation-to-treatment-rate",
+        "primaryUnit": "conversion %",
+        "calculations": {
+          "monthlyRevenue": "newConsultations * consultationToTreatmentRate * avgTreatmentValue",
+          "patientLTV": "avgTreatmentValue * treatmentsPerYear * retentionYears",
+          "targetGap": "topCompetitorRevenue - currentRevenue",
+          "roiMultiplier": "monthlyRevenue / monthlyPlatformCost"
+        }
+      },
+      "competitorDiscovery": {
+        "sources": ["instagram", "tiktok", "metaAds", "googleAds", "googleMaps"],
+        "searchTerms": [
+          "aesthetics clinic near me",
+          "botox {city}",
+          "dermal fillers {city}",
+          "skin clinic {city}",
+          "medical aesthetics {city}"
+        ],
+        "reviewPlatforms": ["google", "trustpilot", "realself", "instagram"],
+        "rankingSignals": [
+          "instagramFollowers",
+          "instagramEngagement",
+          "googleReviewScore",
+          "googleReviewCount",
+          "cqcRegistration",
+          "tiktokFollowing"
+        ]
+      },
+      "pipelineTemplate": "standard-5-station",
+      "reportTemplate": "aesthetics-report",
+      "marketMultiplier": 1.2,
+      "defaultMonthlyPlatformCost": 2800,
+      "defaultSetupCost": 4800
+    }
+  }
+}

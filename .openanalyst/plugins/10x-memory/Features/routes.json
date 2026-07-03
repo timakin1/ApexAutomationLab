@@ -1,0 +1,61 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "artifact"
+  },
+  {
+    "id": "account",
+    "label": "Account",
+    "route": "account",
+    "enabled": true,
+    "icon": "settings",
+    "kind": "native"
+  },
+  {
+    "id": "projects",
+    "label": "Projects",
+    "route": "projects",
+    "enabled": true,
+    "icon": "folder",
+    "kind": "native",
+    "listTool": "10xmemory.projects",
+    "display": "table",
+    "titleField": "projectName",
+    "descField": "projectId"
+  },
+  {
+    "id": "files",
+    "label": "Memory Files",
+    "route": "files",
+    "enabled": true,
+    "icon": "file-text",
+    "kind": "native",
+    "listTool": "10xmemory.files",
+    "display": "table",
+    "titleField": "title",
+    "descField": "content"
+  },
+  {
+    "id": "knowledge",
+    "label": "Knowledge",
+    "route": "knowledge",
+    "enabled": true,
+    "icon": "brain",
+    "kind": "native",
+    "listTool": "10xmemory.knowledge",
+    "display": "table",
+    "titleField": "title",
+    "descField": "content"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "route": "tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  }
+]

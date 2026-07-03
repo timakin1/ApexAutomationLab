@@ -1,0 +1,42 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "artifact"
+  },
+  {
+    "id": "account",
+    "label": "Account",
+    "enabled": true,
+    "icon": "settings-gear",
+    "kind": "native"
+  },
+  {
+    "id": "decks",
+    "label": "Decks",
+    "enabled": true,
+    "icon": "panels-top-left",
+    "kind": "native",
+    "listTool": "deck.list_decks",
+    "detailTool": "deck.get_deck",
+    "display": "list",
+    "titleField": "title",
+    "descField": "status"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  },
+  {
+    "id": "canvas",
+    "label": "Preview",
+    "enabled": true,
+    "icon": "document",
+    "kind": "artifact"
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "view": "account",
+  "title": "Marketing Calendar",
+  "sections": [
+    {
+      "id": "overview",
+      "layout": "layout.section",
+      "title": "Overview",
+      "items": [
+        { "label": "Today", "from": "marketing.dashboard", "derive": "count", "arrayField": "today" },
+        { "label": "Next 7 days", "from": "marketing.dashboard", "derive": "count", "arrayField": "upcoming" },
+        { "label": "This month", "bind": "marketing.summary", "field": "thisMonth" },
+        { "label": "Published", "bind": "marketing.summary", "field": "published" }
+      ]
+    },
+    {
+      "id": "today",
+      "layout": "layout.section",
+      "title": "Today",
+      "repeat": "marketing.dashboard",
+      "field": "today",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "title",
+        "statusField": "status"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "Nothing scheduled for today." }
+    },
+    {
+      "id": "upcoming",
+      "layout": "layout.section",
+      "title": "Next 7 days",
+      "repeat": "marketing.dashboard",
+      "field": "upcoming",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "title",
+        "statusField": "when"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "Nothing in the next 7 days — plan a campaign to fill the week." }
+    },
+    {
+      "id": "future",
+      "layout": "layout.section",
+      "title": "Later",
+      "repeat": "marketing.dashboard",
+      "field": "future",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "title",
+        "statusField": "when"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "No entries scheduled further out yet." }
+    },
+    {
+      "id": "recommendations",
+      "layout": "layout.section",
+      "title": "Recommendations",
+      "repeat": "marketing.dashboard",
+      "field": "recommendations",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "title",
+        "statusField": "status"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "You're all caught up — no planning suggestions right now." }
+    }
+  ]
+}

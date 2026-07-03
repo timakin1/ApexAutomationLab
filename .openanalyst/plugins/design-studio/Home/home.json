@@ -1,0 +1,32 @@
+{
+  "title": "10x Design Studio",
+  "description": "Generate non-templated, production-quality web pages — pick a macrostructure, dress it in one of 20 themes, pass a 57-gate slop test. Build from a brief, redesign, audit, extract design DNA, or port an existing page onto a new theme in one click.",
+  "banner": {
+    "images": ["assets/banner-design-studio.svg"],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "tools": [
+    {
+      "label": "Build",
+      "description": "Design a new page from a brief — macrostructure + theme + quality gates, no template look."
+    },
+    {
+      "label": "Port a page",
+      "description": "Bring an existing HTML page or a 10x handle page and re-skin it with a chosen theme in one click — your content, a new design."
+    },
+    {
+      "label": "Redesign / Audit",
+      "description": "Redesign an existing page's visual layer, or audit it against the anti-pattern list for a ranked punch list."
+    },
+    {
+      "label": "Preview & export",
+      "description": "Preview the generated HTML on the canvas, then export a ZIP or publish it back to your handle."
+    }
+  ],
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for design, port, preview, or export issues."
+  }
+}

@@ -1,0 +1,132 @@
+{
+    "id":  "generative",
+    "name":  "Generative Studio",
+    "version":  "1.1.2",
+    "description":  "OpenAnalyst media studio for image, video, lip sync, cinema, Brand DNA, recipes, workflows, uploads, live polling, inline chat media cards, thumbnails, rich previews, folders, and workspace-local asset libraries.",
+    "home":  {
+                 "menu":  [
+                              "settings",
+                              "docs"
+                          ],
+                 "banner":  {
+                                "images":  [
+                                               "assets/banner-generative.svg"
+                                           ],
+                                "fit":  "cover"
+                            }
+             },
+    "icon":  "generative-studio",
+    "templateProfile":  "system",
+    "default":  true,
+    "componentIds":  [
+                         "layout.card",
+                         "layout.section",
+                         "display.heading",
+                         "display.kpi-stat",
+                         "display.empty-state",
+                         "data.table",
+                         "media.gallery",
+                         "media.preview",
+                         "form.input",
+                         "visual.pipeline"
+                     ],
+    "references":  [
+                       "10x-memory",
+                       "10x-publish"
+                   ],
+    "appContract":  {
+                        "version":  "2",
+                        "role":  "major_app",
+                        "intent":  "Operate the end-to-end generative media workspace: create outputs from chat, poll jobs, preview results, organize assets into folders, reuse references, run recipes, manage Brand DNA, and keep all data workspace-local.",
+                        "shell":  {
+                                      "titleLocked":  true,
+                                      "sidebarLocked":  true,
+                                      "footerLocked":  true,
+                                      "zones":  [
+                                                    "setup",
+                                                    "input",
+                                                    "apps",
+                                                    "dashboard",
+                                                    "artifact"
+                                                ]
+                                  },
+                        "sockets":  [
+                                        {
+                                            "id":  "openanalyst-session",
+                                            "label":  "OpenAnalyst Account Session",
+                                            "capability":  "openanalyst:auth",
+                                            "status":  "available",
+                                            "required":  true,
+                                            "provider":  "OpenAnalyst",
+                                            "description":  "Generation uses the user\u0027s existing app session and never exposes raw provider credentials."
+                                        },
+                                        {
+                                            "id":  "workspace-sqlite",
+                                            "label":  "Workspace SQLite Storage",
+                                            "capability":  "sqlite:workspace",
+                                            "status":  "available",
+                                            "required":  true,
+                                            "description":  "Assets, jobs, recipes, pipelines, Brand DNA, campaigns, and folders are scoped to the active workspace."
+                                        },
+                                        {
+                                            "id":  "managed-generative-engine",
+                                            "label":  "Managed Generative Engine",
+                                            "capability":  "generative:openanalyst-models",
+                                            "status":  "available",
+                                            "required":  true,
+                                            "description":  "Visible models are OpenAnalyst-I1 (image) and OpenAnalyst-V1 (video); backend model keys stay internal."
+                                        }
+                                    ],
+                        "plugs":  [
+                                      {
+                                          "id":  "plugin-chat",
+                                          "label":  "Plugin Chat",
+                                          "capability":  "chat:context",
+                                          "status":  "available",
+                                          "actions":  [
+                                                          "generate_image",
+                                                          "generate_video",
+                                                          "animate_asset"
+                                                      ],
+                                          "description":  "Chat prompts use the core generation capabilities and the active project runtime. Image/video generation goes through the engine, not a prose-invented plugin command name."
+                                      },
+                                      {
+                                          "id":  "asset-library",
+                                          "label":  "Asset Library",
+                                          "capability":  "generative:library",
+                                          "status":  "available",
+                                          "actions":  [
+                                                          "use_as_reference",
+                                                          "animate_asset",
+                                                          "collection_create",
+                                                          "asset_move"
+                                                      ],
+                                          "description":  "Generated and uploaded assets are previewed, saved, moved, reused, animated, and opened from the Library tab through the app runtime."
+                                      },
+                                      {
+                                          "id":  "live-preview",
+                                          "label":  "Live Preview and Polling",
+                                          "capability":  "generative:polling",
+                                          "status":  "available",
+                                          "actions":  [
+                                                          "view_asset"
+                                                      ],
+                                          "description":  "Running jobs are owned by the engine/runtime adapter, then surfaced in preview, gallery, chat media output, and history."
+                                      }
+                                  ],
+                        "orchestrates":  [
+                                             {
+                                                 "pluginId":  "10x-memory",
+                                                 "label":  "10X Memory",
+                                                 "capability":  "chat:memory",
+                                                 "description":  "Use memory to ground brand, campaign, and creative generation context."
+                                             },
+                                             {
+                                                 "pluginId":  "10x-publish",
+                                                 "label":  "10X Publish",
+                                                 "capability":  "10x:publish",
+                                                 "description":  "Generated HTML or campaign creative can be handed to 10X Publish when the user asks to make it live."
+                                             }
+                                         ]
+                    }
+}

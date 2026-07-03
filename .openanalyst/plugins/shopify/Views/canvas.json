@@ -1,0 +1,11 @@
+{
+  "view": "canvas",
+  "title": "Shopify",
+  "blank": true,
+  "empty": {
+    "componentId": "display.empty-state",
+    "label": "A blank canvas — ask OpenAnalyst in chat to build your Shopify store dashboard.",
+    "composeTool": "shopify.compose_dashboard"
+  },
+  "sections": []
+}

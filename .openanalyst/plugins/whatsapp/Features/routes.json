@@ -1,0 +1,45 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "native"
+  },
+  {
+    "id": "sessions",
+    "label": "Sessions",
+    "enabled": true,
+    "icon": "speech-bubble",
+    "kind": "native",
+    "listTool": "whatsapp.list_sessions",
+    "display": "table",
+    "titleField": "name",
+    "descField": "status"
+  },
+  {
+    "id": "messages",
+    "label": "Messages",
+    "enabled": true,
+    "icon": "bubble-5",
+    "kind": "native",
+    "listTool": "whatsapp.list_messages",
+    "display": "table",
+    "titleField": "body",
+    "descField": "chatId"
+  },
+  {
+    "id": "tools",
+    "label": "Skills",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  },
+  {
+    "id": "account",
+    "label": "Accounts",
+    "enabled": true,
+    "icon": "settings-gear",
+    "kind": "native"
+  }
+]

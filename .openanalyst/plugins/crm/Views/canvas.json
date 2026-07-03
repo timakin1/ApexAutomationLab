@@ -1,0 +1,11 @@
+{
+  "view": "canvas",
+  "title": "CRM",
+  "blank": true,
+  "empty": {
+    "componentId": "display.empty-state",
+    "label": "A blank canvas — ask OpenAnalyst in chat to build your CRM pipeline dashboard.",
+    "composeTool": "crm.compose_dashboard"
+  },
+  "sections": []
+}

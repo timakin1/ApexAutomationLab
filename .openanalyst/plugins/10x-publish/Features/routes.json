@@ -1,0 +1,44 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "artifact"
+  },
+  {
+    "id": "account",
+    "label": "Account",
+    "route": "account",
+    "enabled": true,
+    "icon": "settings-gear",
+    "kind": "native"
+  },
+  {
+    "id": "pages",
+    "label": "Pages",
+    "route": "pages",
+    "enabled": true,
+    "icon": "panels-top-left",
+    "kind": "native",
+    "listTool": "handle.list_pages",
+    "display": "list",
+    "titleField": "title",
+    "descField": "status"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  },
+  {
+    "id": "canvas",
+    "label": "Canvas",
+    "route": "canvas",
+    "enabled": true,
+    "icon": "sparkles",
+    "kind": "artifact"
+  }
+]

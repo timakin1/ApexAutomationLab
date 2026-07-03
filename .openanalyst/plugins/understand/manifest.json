@@ -1,0 +1,72 @@
+{
+  "id": "understand",
+  "name": "Understand",
+  "version": "1.1.1",
+  "description": "A pure-local project-graph scanner. It scans the OPEN project (no external I/O), builds a node/edge ProjectGraph of its manifest, configs, agents, commands, instructions, skills, knowledge/vault, templates, workflows, prompts, artifacts and memory lanes, writes it to .openanalyst/understand/project-graph.json (+ meta.json), and explains it as a summary / workflow / prompt-roles / status report. Ground the agent in the project before it reasons about the project's agents, workflows, and prompts. connection = none — everything runs locally; no account required.",
+  "home": {
+    "menu": ["settings", "docs"],
+    "banner": {
+      "images": ["assets/banner-understand.svg"],
+      "fit": "cover"
+    }
+  },
+  "icon": "share",
+  "templateProfile": "system",
+  "default": true,
+  "publishTool": "",
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.empty-state",
+    "composite.result-card"
+  ],
+  "references": [],
+  "appContract": {
+    "version": "2",
+    "role": "platform",
+    "intent": "Provide a pure-local project understanding surface that indexes .openanalyst, agents, skills, commands, prompts, workflows, templates, artifacts, and memory lanes before the AI reasons about the project.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": [
+        "setup",
+        "reports"
+      ]
+    },
+    "sockets": [
+      {
+        "id": "local-project-files",
+        "label": "Local Project Files",
+        "capability": "project:read",
+        "status": "available",
+        "required": true,
+        "description": "Understand scans only the currently open local project."
+      },
+      {
+        "id": "openanalyst-system-folder",
+        "label": ".openanalyst System Folder",
+        "capability": "openanalyst:system-folder",
+        "status": "available",
+        "required": true,
+        "description": "Graph output is written under .openanalyst/understand for trusted AI grounding."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "project-graph-report",
+        "label": "Project Graph Report",
+        "capability": "project:graph",
+        "status": "available",
+        "actions": [
+          "understand.scan",
+          "understand.explain",
+          "understand.get"
+        ],
+        "description": "The project graph can be scanned, read, and explained without external I/O."
+      }
+    ]
+  }
+}

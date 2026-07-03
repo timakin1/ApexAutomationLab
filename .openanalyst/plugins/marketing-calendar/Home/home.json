@@ -1,0 +1,28 @@
+{
+  "title": "Marketing Calendar",
+  "description": "Plan campaign timing, channels, audiences, offers, external calendar links, and marketing dashboards in one workspace-local calendar app.",
+  "banner": {
+    "images": ["assets/banner-marketing-calendar.svg"],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "tools": [
+    {
+      "label": "Plan entries",
+      "description": "Add, schedule, update, list, and delete campaign calendar entries."
+    },
+    {
+      "label": "Campaign planning",
+      "description": "Create campaign schedules and coordinate offers, channels, and dates."
+    },
+    {
+      "label": "Calendar dashboard",
+      "description": "Compose a calendar board on the plugin canvas from current entries."
+    }
+  ],
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for marketing calendar, campaign schedule, or calendar sync issues."
+  }
+}

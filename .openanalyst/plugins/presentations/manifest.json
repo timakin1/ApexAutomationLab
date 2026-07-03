@@ -1,0 +1,77 @@
+{
+  "id": "presentations",
+  "name": "Presentations",
+  "version": "1.1.2",
+  "description": "Author, edit, and export presentations as a deck of slides. The agent drafts slide content (titles, bullets, speaker notes) directly; the deck renders as a live HTML artifact on the canvas. Decks lists every presentation; open one to see its slides. All state lives in output/presentations/state/decks.json — no sidecar runtime, no external auth.",
+  "home": {
+    "menu": ["settings", "reset", "docs"],
+    "banner": {
+      "images": ["assets/banner-presentations.svg"],
+      "fit": "cover"
+    }
+  },
+  "icon": "document",
+  "templateProfile": "system",
+  "default": true,
+  "publishTool": "",
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.status-chip",
+    "display.empty-state",
+    "composite.result-card",
+    "atomic.button"
+  ],
+  "references": [],
+  "appContract": {
+    "version": "2",
+    "role": "major_app",
+    "intent": "Operate a local presentation authoring app with deck list, slide editing, live canvas preview, and export flows.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": [
+        "input",
+        "apps",
+        "dashboard",
+        "reports",
+        "artifact"
+      ]
+    },
+    "sockets": [
+      {
+        "id": "presentation-workspace-state",
+        "label": "Presentation Workspace State",
+        "capability": "presentation:workspace-state",
+        "status": "available",
+        "required": true,
+        "description": "Decks, slides, notes, and preview state stay in the active workspace."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "presentation-preview-canvas",
+        "label": "Presentation Preview Canvas",
+        "capability": "artifact:preview",
+        "status": "available",
+        "actions": [
+          "deck.compose_canvas"
+        ],
+        "description": "Decks render as live preview artifacts in the plugin canvas."
+      },
+      {
+        "id": "presentation-export",
+        "label": "Presentation Export",
+        "capability": "presentation:export",
+        "status": "available",
+        "actions": [
+          "deck.export"
+        ],
+        "description": "Deck exports are generated from local plugin state."
+      }
+    ]
+  }
+}

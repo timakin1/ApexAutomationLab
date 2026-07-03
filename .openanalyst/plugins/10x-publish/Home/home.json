@@ -1,0 +1,28 @@
+{
+  "title": "10X Publish",
+  "description": "Author, preview, and publish live handle pages from static HTML/CSS/JS artifacts.",
+  "menu": ["settings", "reset", "docs"],
+  "banner": {
+    "images": ["assets/banner-1.png", "assets/banner-2.png"],
+    "intervalMs": 3000
+  },
+  "about": {
+    "title": "About 10X Publish",
+    "description": "Author, preview, and publish live handle pages. The plugin uses the central Product Suite account, the project-bound handle, Canvas annotations, and final publish MCP/tool calls so the approved artifact can go live without adding AI to the publish click.",
+    "tools": ["List pages", "Create page", "Publish HTML", "Schedule refresh"]
+  },
+  "tools": [
+    {
+      "label": "Product Suite handle",
+      "description": "Use the central Product Suite account and project-bound handle for publishing."
+    },
+    {
+      "label": "Plan with chat",
+      "description": "Collect page context and generate static HTML/CSS/JS content."
+    },
+    {
+      "label": "Publish live",
+      "description": "Send the approved page to the 10X platform and activate it."
+    }
+  ]
+}

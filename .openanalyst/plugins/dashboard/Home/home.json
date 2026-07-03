@@ -1,0 +1,49 @@
+{
+  "title": "Dashboard",
+  "description": "Use OA-01 Dashboard to create publishable Canvas artifacts/sites and local-only HTML/CSS/JS Apps inside the active workspace.",
+  "banner": {
+    "items": [
+      {
+        "type": "image",
+        "src": "assets/banner-dashboard-1.png",
+        "alt": "OpenAnalyst dashboard analytics workspace preview"
+      },
+      {
+        "type": "image",
+        "src": "assets/banner-dashboard-2.png",
+        "alt": "OpenAnalyst dashboard canvas preview"
+      },
+      {
+        "type": "image",
+        "src": "assets/banner-dashboard-3.png",
+        "alt": "OpenAnalyst dashboard plugin intelligence preview"
+      }
+    ],
+    "images": [],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "tools": [
+    {
+      "label": "Compose dashboard",
+      "description": "Create or refresh the default workspace dashboard canvas."
+    },
+    {
+      "label": "Preview canvas",
+      "description": "Render generated HTML, Markdown, or report content in the Canvas."
+    },
+    {
+      "label": "Create app",
+      "description": "Save a simple local HTML/CSS/JS utility under output/dashboard/apps/<app-slug>/."
+    },
+    {
+      "label": "Export",
+      "description": "Keep dashboard outputs available for PDF, HTML, Markdown, TXT, or plugin handoff flows."
+    }
+  ],
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for dashboard, canvas, or export issues."
+  }
+}

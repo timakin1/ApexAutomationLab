@@ -1,0 +1,9 @@
+{
+  "view": "canvas",
+  "title": "Preview",
+  "composeTool": "deck.compose_canvas",
+  "emptyState": {
+    "title": "No deck to preview",
+    "description": "Create a presentation in the account view or ask the agent to draft one, then preview it here."
+  }
+}

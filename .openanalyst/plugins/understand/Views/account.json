@@ -1,0 +1,52 @@
+{
+  "view": "account",
+  "title": "Understand",
+  "sections": [
+    {
+      "id": "overview",
+      "layout": "layout.section",
+      "title": "Overview",
+      "items": [
+        { "label": "Nodes", "bind": "understand.summary", "field": "nodeCount" },
+        { "label": "Edges", "bind": "understand.summary", "field": "edgeCount" },
+        { "label": "Diagnostics", "bind": "understand.summary", "field": "diagnosticCount" },
+        { "label": "Code graph", "bind": "understand.summary", "field": "codeGraph" },
+        { "label": "Memory lanes", "bind": "understand.summary", "field": "memoryLanes" },
+        { "label": "Generated", "bind": "understand.summary", "field": "generatedAt" }
+      ]
+    },
+    {
+      "id": "scan",
+      "title": "Scan the project",
+      "form": {
+        "fields": [
+          {
+            "key": "root",
+            "label": "Project root (optional)",
+            "type": "text",
+            "placeholder": "Defaults to the open project — leave blank"
+          }
+        ],
+        "submitToolName": "understand.scan",
+        "submitLabel": "Scan project",
+        "note": "Walks the open project, builds the node/edge graph, and writes it to .openanalyst/understand/project-graph.json. Leave the root blank to scan the open project; pass an absolute path only to target another directory."
+      }
+    },
+    {
+      "id": "diagnostics",
+      "layout": "layout.section",
+      "title": "Diagnostics",
+      "repeat": "understand.get",
+      "field": "graph.diagnostics",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "code",
+        "statusField": "level"
+      },
+      "empty": {
+        "componentId": "display.empty-state",
+        "label": "No diagnostics — scan the project to populate the graph."
+      }
+    }
+  ]
+}

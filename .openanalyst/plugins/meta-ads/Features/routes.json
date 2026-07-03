@@ -1,0 +1,42 @@
+[
+  {
+    "id": "dashboard",
+    "label": "Dashboard",
+    "enabled": true,
+    "icon": "dashboard",
+    "kind": "artifact"
+  },
+  {
+    "id": "account",
+    "label": "Account",
+    "enabled": true,
+    "icon": "settings-gear",
+    "kind": "native"
+  },
+  {
+    "id": "campaigns",
+    "label": "Campaigns",
+    "enabled": true,
+    "icon": "ads",
+    "kind": "native",
+    "listTool": "meta_ads.list_campaigns",
+    "detailTool": "meta_ads.get_campaign",
+    "display": "table",
+    "titleField": "name",
+    "descField": "status"
+  },
+  {
+    "id": "tools",
+    "label": "Tools",
+    "enabled": true,
+    "icon": "terminal",
+    "kind": "native"
+  },
+  {
+    "id": "canvas",
+    "label": "Canvas",
+    "enabled": true,
+    "icon": "sparkles",
+    "kind": "artifact"
+  }
+]

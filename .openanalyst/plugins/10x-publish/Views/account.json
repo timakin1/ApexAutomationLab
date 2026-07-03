@@ -1,0 +1,29 @@
+{
+  "view": "account",
+  "title": "10X Handle",
+  "sections": [
+    {
+      "id": "summary",
+      "layout": "layout.section",
+      "title": "Overview",
+      "items": [
+        { "label": "Pages", "from": "handle.list_pages", "derive": "count" },
+        { "label": "Published", "from": "handle.list_pages", "derive": "count", "where": "status=published,live" },
+        { "label": "Drafts", "from": "handle.list_pages", "derive": "count", "where": "status=draft" },
+        { "label": "Visits", "bind": "handle.summary", "field": "visits,totalVisits,views" }
+      ]
+    },
+    {
+      "id": "handles",
+      "layout": "layout.section",
+      "title": "Handles",
+      "repeat": "handle.list_pages",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "title",
+        "statusField": "status"
+      },
+      "empty": { "componentId": "display.empty-state", "label": "No pages yet — ask OpenAnalyst to create one." }
+    }
+  ]
+}

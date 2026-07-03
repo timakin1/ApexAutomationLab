@@ -1,0 +1,102 @@
+{
+  "id": "crm",
+  "name": "CRM",
+  "version": "2.0.3",
+  "description": "OA-03 CRM is the active project's customer system for companies, people, opportunities, tasks, notes, filtered audiences, and CRM automation. The primary live app state is project output SQLite at output/crm/state/crm.db via crm.view and crm.command; file scripts and Tools/Skills/Agents remain engine-readable metadata and fallback helpers. CRM can discover the active project's Product Suite MCP catalog and normalize returned contact/company/opportunity data into CRM records without a separate CRM login.",
+  "home": {
+    "menu": ["settings", "reset", "docs"],
+    "banner": {
+      "images": ["assets/banner-crm.svg"],
+      "fit": "cover"
+    }
+  },
+  "icon": "crm",
+  "templateProfile": "system",
+  "default": true,
+  "publishTool": "",
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.status-chip",
+    "display.empty-state",
+    "composite.result-card",
+    "atomic.button"
+  ],
+  "references": [
+    "10x-publish"
+  ],
+  "appContract": {
+    "version": "2",
+    "role": "major_app",
+    "intent": "Operate OA-03 CRM as the active project's workspace-local records, pipeline, audience, and CRM automation app while keeping runtime state, file context, and Product Suite handle data clearly separated.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": [
+        "setup",
+        "input",
+        "apps",
+        "dashboard",
+        "reports",
+        "artifact"
+      ]
+    },
+    "sockets": [
+      {
+        "id": "crm-workspace-state",
+        "label": "CRM Workspace State",
+        "capability": "crm:workspace-storage",
+        "status": "available",
+        "required": true,
+        "description": "Live CRM state is project output SQLite through crm.view, crm.command, and crm.data_version at output/crm/state/crm.db. Legacy output/crm/state/crm.json is migrated when present, not used as a second live source."
+      },
+      {
+        "id": "tenx-handle-pat",
+        "label": "Project-bound Product Suite Handle",
+        "capability": "10x:project-handle",
+        "status": "available",
+        "required": false,
+        "description": "CRM 10X reads and MCP calls use only the Product Suite handle bound to the active project. CRM does not create a separate 10X login."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "crm-dashboard-canvas",
+        "label": "CRM Dashboard Canvas",
+        "capability": "dashboard:compose",
+        "status": "available",
+        "actions": [
+          "crm.compose_dashboard"
+        ],
+        "description": "CRM can compose its own pipeline dashboard without modifying another plugin's canvas."
+      },
+      {
+        "id": "crm-record-import-export",
+        "label": "CRM Import Export",
+        "capability": "crm:import-export",
+        "status": "available",
+        "actions": [
+          "crm.import_contacts",
+          "crm.export_records"
+        ],
+        "description": "Legacy file import/export helpers remain CRM-owned fallback workflows. Prefer crm.command record.bulk_create for live SQLite imports when available."
+      },
+      {
+        "id": "crm-10x-platform-sync",
+        "label": "CRM 10X Platform Sync",
+        "capability": "10x:mcp-tools",
+        "status": "available",
+        "actions": [
+          "crm.tenx_platform_status",
+          "crm.tenx_platform_tools",
+          "crm.tenx_platform_call",
+          "crm.sync_10x_platform"
+        ],
+        "description": "Discovers the active project's Product Suite MCP catalog, snapshots returned tools into output/crm/state/10x-platform-sync.json, and lets CRM call only returned tool names to fetch CRM, contact, company, opportunity, audience, or source data for normalization into CRM records."
+      }
+    ]
+  }
+}

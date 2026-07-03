@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "kind": "openanalyst.project-structure",
+  "profile": "project-workspace",
+  "title": "OpenAnalyst project workspace",
+  "overview": "A lightweight project workspace organized for context, source inputs, active work, decisions, and generated outputs.",
+  "folders": [
+    {
+      "path": "context",
+      "title": "Context",
+      "description": "Project background, goals, constraints, and source material.",
+      "layer": "context",
+      "index": true,
+      "sync": true,
+      "notePath": "context/README.md"
+    },
+    {
+      "path": "knowledge",
+      "title": "Knowledge",
+      "description": "Durable reference material and learned facts OpenAnalyst should index and recall.",
+      "layer": "knowledge",
+      "index": true,
+      "sync": true,
+      "notePath": "knowledge/README.md"
+    },
+    {
+      "path": "memory",
+      "title": "Memory",
+      "description": "The user's choices, preferences, and durable recollections OpenAnalyst should recall and apply.",
+      "layer": "memory",
+      "index": true,
+      "sync": true,
+      "notePath": "memory/README.md"
+    },
+    {
+      "path": "inputs",
+      "title": "Inputs",
+      "description": "Raw files, references, data exports, screenshots, and source documents.",
+      "notePath": "inputs/README.md"
+    },
+    {
+      "path": "workstreams",
+      "title": "Workstreams",
+      "description": "Active work areas, task notes, drafts, and ongoing analysis.",
+      "notePath": "workstreams/README.md"
+    },
+    {
+      "path": "decisions",
+      "title": "Decisions",
+      "description": "Accepted decisions, tradeoffs, review notes, and rationale.",
+      "notePath": "decisions/README.md"
+    },
+    {
+      "path": "output",
+      "title": "Output",
+      "description": "Generated artifacts, reports, previews, and files OpenAnalyst should surface for review.",
+      "notePath": "output/README.md"
+    }
+  ],
+  "createdAt": 1782995105221,
+  "updatedAt": 1782995105221
+}

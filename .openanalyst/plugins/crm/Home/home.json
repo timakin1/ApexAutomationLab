@@ -1,0 +1,32 @@
+{
+  "title": "OA-03 CRM",
+  "description": "Manage workspace-local companies, people, opportunities, tasks, notes, filtered audiences, and CRM automation through the OA-03 SQLite runtime.",
+  "banner": {
+    "images": ["assets/banner-crm.svg"],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "tools": [
+    {
+      "label": "Manage records",
+      "description": "Create, update, import, search, and segment CRM companies, people, opportunities, tasks, and notes."
+    },
+    {
+      "label": "Configure fields",
+      "description": "Add fields and saved views through the CRM runtime while keeping file helpers as fallback context."
+    },
+    {
+      "label": "Compose dashboard",
+      "description": "Build a CRM-owned pipeline dashboard from current workspace records."
+    },
+    {
+      "label": "Sync 10X Platform",
+      "description": "Discover exact Product Suite MCP tools from the project-bound handle and normalize returned CRM data into CRM records."
+    }
+  ],
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for CRM records, imports, exports, or dashboard issues."
+  }
+}

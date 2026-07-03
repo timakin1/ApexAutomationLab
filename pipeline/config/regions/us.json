@@ -1,0 +1,26 @@
+{
+  "$schema": "https://apexautomationlab.co.uk/schemas/region-config.schema.json",
+  "region": "us",
+  "label": "United States",
+  "currency": { "code": "USD", "symbol": "$", "symbolPosition": "prefix", "decimalPlaces": 2 },
+  "locales": { "default": "en-US", "supported": ["en-US", "es-US"] },
+  "timezone": "America/Chicago",
+  "tax": { "name": "Sales Tax", "rate": 0.00, "displayAs": "exclTax", "registrationThreshold": null },
+  "compliance": {
+    "dental": { "regulator": "State Dental Boards / ADA", "advertisingRules": "State-specific; FTC truth-in-advertising applies", "requiredDisclaimers": ["stateLicense", "specialistDesignationRules"] },
+    "medical-aesthetics": { "regulator": "State Medical Boards", "advertisingRules": "FTC + FDA; prescription products cannot be advertised directly to consumers in most states" },
+    "real-estate": { "regulator": "State Real Estate Commissions / NAR", "advertisingRules": "State-specific; NAR Code of Ethics Article 12" },
+    "home-services": { "regulator": "State contractor licensing boards", "advertisingRules": "State-specific license requirements; FTC truth-in-advertising" }
+  },
+  "advertisingPlatforms": {
+    "googleAds": { "supported": true, "lsaAvailable": true },
+    "metaAds": { "supported": true, "specialCategories": ["dental:healthcare", "medical-aesthetics:healthcare"] },
+    "tiktokAds": { "supported": true }
+  },
+  "defaultOfferTerms": {
+    "contractMinimum": "3 months", "noticePeriod": "30 days",
+    "setupFee": { "min": 3500, "standard": 4500, "premium": 7500 },
+    "monthlyPlatform": { "min": 2000, "standard": 2800, "premium": 5000 },
+    "performanceGuarantee": "If our scan cannot find a proven path in your market, the gap report is free"
+  }
+}

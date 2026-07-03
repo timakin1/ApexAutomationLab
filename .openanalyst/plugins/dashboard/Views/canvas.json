@@ -1,0 +1,11 @@
+{
+  "view": "canvas",
+  "title": "Canvas",
+  "blank": true,
+  "empty": {
+    "componentId": "display.empty-state",
+    "label": "Ask OpenAnalyst to build a dashboard, report, page, note, or simple site. Canvas artifacts can publish through the project-bound handle when publishing is available.",
+    "composeTool": "dashboard.compose_dashboard"
+  },
+  "sections": []
+}

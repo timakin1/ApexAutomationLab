@@ -1,0 +1,98 @@
+{
+  "view": "account",
+  "title": "Presentations",
+  "sections": [
+    {
+      "id": "summary",
+      "layout": "layout.section",
+      "title": "Overview",
+      "items": [
+        { "label": "Decks", "bind": "deck.summary", "field": "deckCount" },
+        { "label": "Slides", "bind": "deck.summary", "field": "slideCount" },
+        { "label": "Active deck", "bind": "deck.summary", "field": "activeDeck" },
+        { "label": "Active slides", "bind": "deck.summary", "field": "activeSlideCount" }
+      ]
+    },
+    {
+      "id": "decks",
+      "layout": "layout.section",
+      "title": "Decks",
+      "repeat": "deck.list_decks",
+      "item": {
+        "componentId": "composite.result-card",
+        "titleField": "title",
+        "statusField": "status"
+      },
+      "itemActions": [
+        {
+          "id": "deck-open",
+          "label": "Make active",
+          "toolName": "deck.set_active",
+          "input": { "id": { "source": "row", "path": "id" } }
+        },
+        {
+          "id": "deck-delete",
+          "label": "Delete",
+          "toolName": "deck.delete_deck",
+          "risk": "destructive",
+          "input": { "id": { "source": "row", "path": "id" } },
+          "confirm": { "title": "Delete this deck?", "description": "This permanently removes the deck and its slides." }
+        }
+      ],
+      "empty": { "componentId": "display.empty-state", "label": "No decks yet — create one below." }
+    },
+    {
+      "id": "new-deck",
+      "title": "New presentation",
+      "form": {
+        "fields": [
+          { "key": "title", "label": "Title", "type": "text", "required": true, "placeholder": "Q3 Business Review" },
+          { "key": "subtitle", "label": "Subtitle", "type": "text" },
+          { "key": "audience", "label": "Audience", "type": "text", "placeholder": "Leadership team" },
+          {
+            "key": "theme",
+            "label": "Theme",
+            "type": "select",
+            "options": [
+              { "label": "Default", "value": "default" },
+              { "label": "Midnight", "value": "midnight" },
+              { "label": "Minimal", "value": "minimal" },
+              { "label": "Vibrant", "value": "vibrant" },
+              { "label": "Mono", "value": "mono" }
+            ]
+          }
+        ],
+        "submitToolName": "deck.create_deck",
+        "submitLabel": "Create deck",
+        "note": "Seeds a title slide and makes the deck active. Ask the agent to draft the full deck from a brief, or add slides below."
+      }
+    },
+    {
+      "id": "add-slide",
+      "title": "Add a slide (active deck)",
+      "form": {
+        "fields": [
+          {
+            "key": "layout",
+            "label": "Layout",
+            "type": "select",
+            "options": [
+              { "label": "Title", "value": "title" },
+              { "label": "Bullets", "value": "bullets" },
+              { "label": "Two column", "value": "two-column" },
+              { "label": "Quote", "value": "quote" },
+              { "label": "Image", "value": "image" },
+              { "label": "Section", "value": "section" }
+            ]
+          },
+          { "key": "title", "label": "Slide title", "type": "text", "required": true },
+          { "key": "bullets", "label": "Bullets (one per line)", "type": "textarea", "placeholder": "First point\nSecond point\nThird point" },
+          { "key": "notes", "label": "Speaker notes", "type": "textarea" }
+        ],
+        "submitToolName": "deck.add_slide",
+        "submitLabel": "Add slide",
+        "note": "Appends a slide to the active deck. Reorder, edit, or preview the deck from chat."
+      }
+    }
+  ]
+}

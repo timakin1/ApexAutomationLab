@@ -1,0 +1,48 @@
+{
+  "title": "10X Memory",
+  "description": "Control OA-02 shared project memory, Memory.md files, inherited project context, and 10X knowledge for the active workspace.",
+  "menu": [
+    "settings",
+    "reset",
+    "docs"
+  ],
+  "banner": {
+    "items": [
+      {
+        "type": "image",
+        "src": "assets/banner-memory.png",
+        "alt": "10X Memory workspace context map"
+      }
+    ],
+    "images": [],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "about": {
+    "title": "About 10X Memory",
+    "description": "10X Memory is the OA-02 shared context layer for OpenAnalyst. It lets the main composer and installed plugin apps search, add, list, forget, export, index Memory.md files, and federate memory across selected projects while keeping workspace/user/project boundaries explicit.",
+    "tools": [
+      {
+        "label": "Overview",
+        "description": "Read connection status, project-bound Product Suite handle, workspace, project, memory counts, and Memory.md file count."
+      },
+      {
+        "label": "Projects",
+        "description": "List projects with memory and choose which project memories are shared into the active project."
+      },
+      {
+        "label": "Memory files",
+        "description": "List saved federated memories and literal Memory.md files from the active project and installed plugin app folders."
+      },
+      {
+        "label": "Knowledge",
+        "description": "Read or export the project-bound Product Suite handle knowledge base when Product Suite is connected."
+      }
+    ]
+  },
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for memory, project federation, or 10X knowledge issues."
+  }
+}

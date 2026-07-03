@@ -1,0 +1,41 @@
+{
+  "title": "Generative Studio",
+  "description": "Create, preview, poll, organize, reuse, and export OpenAnalyst images and videos inside this workspace.",
+  "menu": [
+    "settings",
+    "reset",
+    "docs"
+  ],
+  "banner": {
+    "images": ["assets/banner-generative.svg"],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "about": {
+    "title": "About Generative Studio",
+    "description": "Generative Studio is the system app for OpenAnalyst image, video, lip sync, cinema, Brand DNA, recipes, visual workflows, uploads, previews, polling, and workspace-local asset libraries. The Generate page exposes prompt, output, reference, and advanced knobs; chat-driven generations return inline media cards in the main chat. Visible models are OpenAnalyst-I1 (image) and OpenAnalyst-V1 (video).",
+    "tools": [
+      {
+        "label": "Generate",
+        "description": "Run image and video generation with prompt, reference URL/upload, aspect, size, duration, variants, temperature, seed, safety, and camera controls."
+      },
+      {
+        "label": "Library",
+        "description": "Browse generated and uploaded assets with folders, thumbnails, rich previews, expansion, downloads, reference reuse, and animation actions."
+      },
+      {
+        "label": "Workflows",
+        "description": "Use recipes and workflow definitions for repeatable campaign and creative production runs."
+      },
+      {
+        "label": "Brand DNA",
+        "description": "Analyze design context, sync DESIGN.md sources, restore versions, and create campaign briefs."
+      }
+    ]
+  },
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for generation, billing, workspace, preview, polling, or plugin issues."
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "view": "account",
+  "source": "ts-runtime",
+  "note": "Generative Studio renders account history, previews, library, and workflows from packages/plugin-generative/src/index.ts. This JSON is catalog metadata for the system plugin template."
+}

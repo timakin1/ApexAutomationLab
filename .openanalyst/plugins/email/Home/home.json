@@ -1,0 +1,28 @@
+{
+  "title": "10x Email",
+  "description": "Operate 10x campaign email structure, sender identity, templates, rules, delivery health, and campaign dashboards from normalized output/email data.",
+  "banner": {
+    "images": ["assets/banner-email.svg"],
+    "intervalMs": 3000,
+    "fit": "cover"
+  },
+  "tools": [
+    {
+      "label": "Campaigns",
+      "description": "List, open, structure, and review campaign email state."
+    },
+    {
+      "label": "Templates and rules",
+      "description": "Create and update campaign templates and delivery rules through confirmed 10x routes."
+    },
+    {
+      "label": "Domain health",
+      "description": "Inspect sender and domain identity readiness before writes."
+    }
+  ],
+  "contact": {
+    "label": "OpenAnalyst Support",
+    "email": "support@openanalyst.com",
+    "description": "Contact support for campaign email, sender identity, template, or domain health issues."
+  }
+}

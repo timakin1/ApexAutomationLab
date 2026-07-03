@@ -1,0 +1,58 @@
+{
+  "id": "design-studio",
+  "name": "10x Design Studio",
+  "version": "1.1.0",
+  "description": "Generate non-templated, production-quality web pages with the 10x Design Studio design system: pick a macrostructure, dress it in one of 20 themes (or a custom palette), and pass a 57-gate slop test plus a pre-emit self-critique. Build from a brief, audit a design, redesign, extract design DNA from a screenshot/URL, or PORT an existing HTML or project-bound 10x handle page onto a new theme in one click - previewed on the canvas, exportable, and publishable.",
+  "home": {
+    "menu": ["reset", "docs"],
+    "banner": {
+      "images": ["assets/banner-design-studio.svg"],
+      "fit": "cover"
+    }
+  },
+  "icon": "palette",
+  "templateProfile": "system",
+  "default": true,
+  "references": [],
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.status-chip",
+    "display.empty-state",
+    "composite.result-card",
+    "atomic.button"
+  ],
+  "appContract": {
+    "version": "2",
+    "role": "major_app",
+    "intent": "Operate the 10x Design Studio: from a brief OR an existing page (pasted HTML or a project-bound 10x handle page), generate/redesign a non-templated page through the 10x Design Studio design system (macrostructure + theme + 57-gate slop test + self-critique), preview the HTML artifact on the canvas, then export or publish it. Re-theming an existing page is one click (Port). Run state is workspace-local.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": ["input", "dashboard", "reports", "artifact"]
+    },
+    "sockets": [
+      {
+        "id": "design-studio-canvas",
+        "label": "Design Studio Canvas",
+        "capability": "canvas:workspace",
+        "status": "available",
+        "required": true,
+        "description": "Generated pages render on the workspace canvas; artifacts live under the project's output folder."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "design-run",
+        "label": "Design Run",
+        "capability": "design:run",
+        "status": "available",
+        "actions": [],
+        "description": "Build, redesign, audit, study, or port a page through the 10x Design Studio design system (Skills/design-system.md + Designs/). Generation is agent-driven: the result renders on the canvas and is exported/published from there."
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "10x-memory.default",
+  "name": "Memory Control",
+  "enabled": true,
+  "tokens": {
+    "accent": "#059669",
+    "surface": "panel",
+    "cardRadius": 8,
+    "density": "comfortable"
+  }
+}
+

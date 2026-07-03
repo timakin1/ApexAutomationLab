@@ -1,0 +1,14 @@
+{
+  "sections": [
+    {
+      "id": "memory-account",
+      "title": "Memory Account",
+      "items": [
+        {
+          "label": "Connection",
+          "bind": "auth"
+        }
+      ]
+    }
+  ]
+}

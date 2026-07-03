@@ -1,0 +1,12 @@
+{
+  "card": {
+    "status": "generated",
+    "prompt": "assets/card-prompt.md",
+    "output": "assets/card.png"
+  },
+  "hero": {
+    "status": "prompted",
+    "prompt": "assets/hero-prompt.md",
+    "output": "assets/hero.png"
+  }
+}

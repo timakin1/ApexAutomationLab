@@ -1,0 +1,112 @@
+{
+  "id": "10x-memory",
+  "name": "10X Memory",
+  "version": "1.1.1",
+  "description": "OA-02 10X Memory: the always-on OpenAnalyst memory, learning, project federation, Memory.md index, and project-bound 10X knowledge control panel.",
+  "home": {
+    "menu": ["settings", "docs"],
+    "banner": {
+      "images": ["assets/banner-memory.png"],
+      "fit": "cover"
+    }
+  },
+  "icon": "brain",
+  "templateProfile": "system",
+  "default": true,
+  "componentIds": [
+    "layout.card",
+    "layout.section",
+    "display.heading",
+    "display.kpi-stat",
+    "display.empty-state",
+    "data.table",
+    "form.input"
+  ],
+  "references": [],
+  "appContract": {
+    "version": "2",
+    "role": "platform",
+    "intent": "Provide the shared memory layer for OpenAnalyst. Every plugin and the main composer can write attributed memories, search relevant context, inherit selected project memory into the active project, and inspect indexed project/plugin Memory.md files through OA-02.",
+    "shell": {
+      "titleLocked": true,
+      "sidebarLocked": true,
+      "footerLocked": true,
+      "zones": [
+        "setup",
+        "credentials",
+        "input",
+        "apps",
+        "dashboard",
+        "reports"
+      ]
+    },
+    "sockets": [
+      {
+        "id": "workspace-memory-db",
+        "label": "Workspace Memory DB",
+        "capability": "memory:workspace",
+        "status": "available",
+        "required": true,
+        "description": "The workspace SQLite store keeps project, workspace, user, canvas/output, and plugin-attributed memories."
+      },
+      {
+        "id": "memory-md-index",
+        "label": "Memory.md File Index",
+        "capability": "memory:files",
+        "status": "available",
+        "required": true,
+        "description": "OA-02 indexes root, .openanalyst, and installed plugin app Memory.md files so the engine can read exact paths with core file tools."
+      },
+      {
+        "id": "tenx-knowledge",
+        "label": "10X Knowledge",
+        "capability": "10x:knowledge",
+        "status": "available",
+        "provider": "10X",
+        "description": "When Product Suite Settings binds a handle to the active project, Memory can sync/read that project-bound handle's knowledge base and materialize fetched data into workspace SQLite, active-project memory files, or output/10x-memory cache/export files."
+      }
+    ],
+    "plugs": [
+      {
+        "id": "main-composer-memory",
+        "label": "Main Composer Memory",
+        "capability": "chat:memory",
+        "status": "available",
+        "actions": [
+          "10xmemory",
+          "10xmemory.files",
+          "10xmemory.projects",
+          "10xmemory.set_shared"
+        ],
+        "description": "The main composer uses memory search/list/add and Memory.md file indexing to ground cross-plugin work in the active project."
+      },
+      {
+        "id": "memory-hooks",
+        "label": "Memory Hooks",
+        "capability": "chat:memory-hooks",
+        "status": "available",
+        "actions": [
+          "experimental.chat.system.transform",
+          "experimental.session.compacting",
+          "memory.schedule_tick",
+          "memory.due_passes"
+        ],
+        "description": "Lifecycle hooks inject recall, compact summaries, and schedule reflective maintenance. Hooks are not model-invented tools."
+      },
+      {
+        "id": "plugin-attribution",
+        "label": "Plugin Attribution",
+        "capability": "plugin:memory",
+        "status": "available",
+        "description": "Each plugin can write memories through the shared provider while preserving plugin attribution."
+      },
+      {
+        "id": "canvas-output-memory",
+        "label": "Canvas Output Memory",
+        "capability": "memory:canvas-output",
+        "status": "available",
+        "description": "Canvas selections and generated output can be saved as trusted project memory when the user asks for it."
+      }
+    ]
+  }
+}
